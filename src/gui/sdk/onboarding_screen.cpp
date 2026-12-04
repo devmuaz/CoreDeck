@@ -417,9 +417,13 @@ namespace CoreDeck::Gui {
                 anyValid = anyValid || jdk.IsValid;
                 const bool selected = jdk.IsValid && Core::SameJdkHome(jdk.JavaHome, context.Host.Jdk.JavaHome);
                 const std::string title = Core::JavaRuntimeLabel(jdk);
-                const std::string body = jdk.IsValid
-                                             ? jdk.JavaHome
-                                             : Platform::TrFormat("Older than JDK {0}. {1}", std::to_string(Core::JDK_MINIMUM_MAJOR), jdk.JavaHome);
+                const Core::JdkSecurityGuidance guidance = Core::JdkSecurityUpdateGuidance(jdk);
+                std::string body = jdk.JavaHome;
+                if (!jdk.IsValid) {
+                    body = Platform::TrFormat("Older than JDK {0}. {1}", std::to_string(Core::JDK_MINIMUM_MAJOR), jdk.JavaHome);
+                } else if (!guidance.UpdateName.empty()) {
+                    body = Platform::TrFormat("Missing the {0}. {1}", guidance.UpdateName, jdk.JavaHome);
+                }
                 const std::string id = Platform::StrConcat("##jdk_", jdk.JavaHome);
                 if (SetupOptionCard(id.c_str(), title.c_str(), body.c_str(), width, selected, jdk.IsValid)) {
                     UseInstalledJdk(context, jdk);
@@ -836,6 +840,11 @@ namespace CoreDeck::Gui {
                     std::to_string(Core::JDK_MINIMUM_MAJOR)
                 );
                 StatusMessage(Tone::Negative, message.c_str());
+            } else if (const Core::JdkSecurityGuidance guidance = Core::JdkSecurityUpdateGuidance(candidate); !guidance.Message.empty()) {
+                StatusMessage(Tone::Warning, guidance.Message.c_str());
+                if (ImGui::TextLink(Platform::Tr("Download Java..."))) {
+                    Platform::OpenUrl(Core::JAVA_JDK21_DOWNLOAD_URL);
+                }
             } else {
                 const std::string message = Platform::TrFormat("Found {0}.", candidate.VersionString);
                 StatusMessage(Tone::Positive, message.c_str());

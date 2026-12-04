@@ -152,8 +152,12 @@ CheckOptions:
     value: CamelCase
   - key: readability-identifier-naming.EnumConstantCase
     value: CamelCase
+  - key: readability-identifier-naming.EnumConstantIgnoredRegexp
+    value: "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
   - key: readability-identifier-naming.ScopedEnumConstantCase
     value: CamelCase
+  - key: readability-identifier-naming.ScopedEnumConstantIgnoredRegexp
+    value: "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
 
   # Functions & methods
   # Public methods and free functions: plain PascalCase (e.g. Launch, Stop).

@@ -69,6 +69,149 @@ namespace CoreDeck::Core {
             return parts.at(0);
         }
 
+        struct JdkRelease {
+            int Part[4] = {};
+            bool Parsed = false;
+        };
+
+        JdkRelease ParseJdkRelease(const std::string_view text) {
+            std::string_view version = text;
+            const size_t quote1 = text.find('"');
+            if (quote1 != std::string_view::npos) {
+                const size_t quote2 = text.find('"', quote1 + 1);
+                if (quote2 != std::string_view::npos) {
+                    version = text.substr(quote1 + 1, quote2 - quote1 - 1);
+                }
+            }
+
+            JdkRelease release;
+            int index = 0;
+            std::string current;
+            const auto flush = [&] {
+                if (current.empty() || index >= 4) {
+                    current.clear();
+                    return;
+                }
+                release.Part[index] = static_cast<int>(std::strtol(current.c_str(), nullptr, 10));
+                current.clear();
+                index += 1;
+                release.Parsed = true;
+            };
+            for (const char c: version) {
+                if (std::isdigit(static_cast<unsigned char>(c))) {
+                    current.push_back(c);
+                } else if (c == '.') {
+                    flush();
+                } else {
+                    break;
+                }
+            }
+            flush();
+            return release;
+        }
+
+        int CompareJdkRelease(const JdkRelease &left, const JdkRelease &right) {
+            for (int index = 0; index < 4; ++index) {
+                if (left.Part[index] != right.Part[index]) {
+                    return left.Part[index] < right.Part[index] ? -1 : 1;
+                }
+            }
+            return 0;
+        }
+
+        constexpr JdkRelease MakeJdkRelease(const int major, const int minor, const int security, const int patch) {
+            JdkRelease release;
+            release.Part[0] = major;
+            release.Part[1] = minor;
+            release.Part[2] = security;
+            release.Part[3] = patch;
+            release.Parsed = true;
+            return release;
+        }
+
+        struct JdkAffectedRange {
+            JdkRelease FirstInclusive;
+            JdkRelease FixedExclusive;
+            const char *FixedRelease = nullptr;
+        };
+
+        enum class JdkSecurityCpu : uint8_t {
+            All,
+            X86_64,
+            ARM64,
+            Undefined,
+        };
+
+        struct JdkSecurityAdvisory {
+            JdkSecurityCpu Cpu = JdkSecurityCpu::All;
+            const char *(*UpdateName)() = nullptr;
+            const JdkAffectedRange *Ranges = nullptr;
+            std::size_t RangeCount = 0;
+        };
+
+        constexpr JdkAffectedRange NOVEMBER_2026_RANGES[] = {
+            {
+                .FirstInclusive = MakeJdkRelease(17, 0, 6, 0),
+                .FixedExclusive = MakeJdkRelease(17, 0, 21, 1),
+                .FixedRelease = "17.0.21.1",
+            },
+            {
+                .FirstInclusive = MakeJdkRelease(21, 0, 0, 0),
+                .FixedExclusive = MakeJdkRelease(21, 0, 13, 1),
+                .FixedRelease = "21.0.13.1",
+            },
+            {
+                .FirstInclusive = MakeJdkRelease(25, 0, 0, 0),
+                .FixedExclusive = MakeJdkRelease(25, 0, 5, 1),
+                .FixedRelease = "25.0.5.1",
+            },
+            {
+                .FirstInclusive = MakeJdkRelease(27, 0, 0, 0),
+                .FixedExclusive = MakeJdkRelease(27, 0, 1, 1),
+                .FixedRelease = "27.0.1.1",
+            },
+        };
+
+        const char *November2026UpdateName() {
+            return Platform::Tr("November 2026 Java security update");
+        }
+
+        const JdkSecurityAdvisory JDK_SECURITY_ADVISORIES[] = {
+            {
+                .Cpu = JdkSecurityCpu::X86_64,
+                .UpdateName = November2026UpdateName,
+                .Ranges = NOVEMBER_2026_RANGES,
+                .RangeCount = std::size(NOVEMBER_2026_RANGES),
+            },
+        };
+
+        const char *FixedReleaseInRanges(const JdkRelease &release, const JdkAffectedRange *ranges, const std::size_t count) {
+            if (!release.Parsed || ranges == nullptr) {
+                return nullptr;
+            }
+            for (std::size_t index = 0; index < count; ++index) {
+                const JdkAffectedRange &range = ranges[index];
+                if (CompareJdkRelease(release, range.FirstInclusive) >= 0 && CompareJdkRelease(release, range.FixedExclusive) < 0) {
+                    return range.FixedRelease;
+                }
+            }
+            return nullptr;
+        }
+
+        JdkSecurityCpu HostCpu() {
+#if defined(__x86_64__) || defined(_M_X64)
+            return JdkSecurityCpu::X86_64;
+#elif defined(__aarch64__) || defined(__arm64__) || defined(_M_ARM64)
+            return JdkSecurityCpu::ARM64;
+#else
+            return JdkSecurityCpu::Undefined;
+#endif
+        }
+
+        bool AdvisoryAppliesHere(const JdkSecurityCpu cpu) {
+            return cpu == JdkSecurityCpu::All || cpu == HostCpu();
+        }
+
         std::string JavaBinaryIn(const std::string &home) {
             return Platform::JoinPaths({home, "bin", Platform::WithExecutableExtension("java")});
         }
@@ -401,6 +544,39 @@ namespace CoreDeck::Core {
             return jdk.VersionString;
         }
         return vendor;
+    }
+
+    std::string JdkNovember2026FixedRelease(const std::string_view versionText) {
+        const char *fixed = FixedReleaseInRanges(ParseJdkRelease(versionText), NOVEMBER_2026_RANGES, std::size(NOVEMBER_2026_RANGES));
+        return fixed == nullptr ? std::string{} : std::string(fixed);
+    }
+
+    JdkSecurityGuidance JdkSecurityUpdateGuidance(const JdkInfo &jdk) {
+        if (!jdk.IsFound || !jdk.IsValid) {
+            return {};
+        }
+        const JdkRelease release = ParseJdkRelease(jdk.VersionString);
+        for (const JdkSecurityAdvisory &advisory: JDK_SECURITY_ADVISORIES) {
+            if (!AdvisoryAppliesHere(advisory.Cpu) || advisory.UpdateName == nullptr) {
+                continue;
+            }
+            const char *fixed = FixedReleaseInRanges(release, advisory.Ranges, advisory.RangeCount);
+            if (fixed == nullptr) {
+                continue;
+            }
+            const std::string updateName = advisory.UpdateName();
+            const std::string version = jdk.VersionString.empty() ? std::to_string(jdk.MajorVersion) : jdk.VersionString;
+            return {
+                .Message = Platform::TrFormat(
+                    "Found {0}. It is missing the {1}. Install JDK {2} or a newer build.",
+                    version,
+                    updateName,
+                    fixed
+                ),
+                .UpdateName = updateName,
+            };
+        }
+        return {};
     }
 
     void ApplyJdkToSdk(SdkInfo &sdk, const JdkInfo &jdk) {

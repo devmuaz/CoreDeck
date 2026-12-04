@@ -133,6 +133,35 @@ TEST_CASE("RunHealthChecks fails an outdated JDK with a configure fix", "[health
     REQUIRE(java.Fix == HealthFix::ConfigureJdk);
 }
 
+TEST_CASE("RunHealthChecks warns when the JDK is missing the November 2026 security update", "[health-check]") {
+    JdkInfo jdk = ValidJdk();
+    jdk.VersionString = "openjdk version \"21.0.13\" 2026-10-20";
+    jdk.MajorVersion = 21;
+
+    const auto items = Run(FullSdk(), jdk, AllGoodDeps());
+    const auto &java = Find(items, HealthCheckId::JdkRuntime);
+    const JdkSecurityGuidance guidance = JdkSecurityUpdateGuidance(jdk);
+    if (guidance.Message.empty()) {
+        REQUIRE(java.Status == HealthStatus::Passed);
+    } else {
+        REQUIRE(java.Status == HealthStatus::Warning);
+        REQUIRE(java.Fix == HealthFix::ConfigureJdk);
+        REQUIRE(java.Detail == guidance.Message);
+        REQUIRE(OverallHealth(items) == HealthStatus::Warning);
+    }
+}
+
+TEST_CASE("RunHealthChecks accepts a JDK that includes the November 2026 security update", "[health-check]") {
+    JdkInfo jdk = ValidJdk();
+    jdk.VersionString = "openjdk version \"21.0.13.1\" 2026-11-17";
+    jdk.MajorVersion = 21;
+
+    const auto items = Run(FullSdk(), jdk, AllGoodDeps());
+    REQUIRE(JdkSecurityUpdateGuidance(jdk).Message.empty());
+    REQUIRE(Find(items, HealthCheckId::JdkRuntime).Status == HealthStatus::Passed);
+    REQUIRE(OverallHealth(items) == HealthStatus::Passed);
+}
+
 TEST_CASE("RunHealthChecks warns when no JDK is found", "[health-check]") {
     const auto items = Run(FullSdk(), JdkInfo(), AllGoodDeps());
 

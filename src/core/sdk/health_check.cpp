@@ -233,6 +233,12 @@ namespace CoreDeck::Core {
                 result.Fix = HealthFix::ConfigureJdk;
                 return result;
             }
+            if (const JdkSecurityGuidance guidance = JdkSecurityUpdateGuidance(jdk); !guidance.Message.empty()) {
+                result.Status = HealthStatus::Warning;
+                result.Detail = guidance.Message;
+                result.Fix = HealthFix::ConfigureJdk;
+                return result;
+            }
             result.Status = HealthStatus::Passed;
             result.Detail = jdk.VersionString.empty() ? jdk.JavaHome : jdk.VersionString;
             return result;

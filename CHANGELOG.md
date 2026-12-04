@@ -1,3 +1,7 @@
+## [v0.16.2](https://github.com/devmuaz/CoreDeck/releases/tag/v0.16.2) — 2026-12-05
+
+- Warn when the JDK on an x86-64 computer is missing the November 2026 Java security update. Health Check, the main-window banner, Preferences, Java, and the setup wizard name the fixed build, such as JDK 21.0.13.1, and offer the Java download page. Apple Silicon and other ARM64 computers stay quiet. The tools still run
+
 ## [v0.16.1](https://github.com/devmuaz/CoreDeck/releases/tag/v0.16.1) — 2026-11-21
 
 - Add a Devices menu that lists USB devices, then Wi-Fi devices, then emulators, using the same names as the device list in Android Debug Bridge. An online device shows the same green status dot as that list. Choosing a device selects it for Android Debug Bridge

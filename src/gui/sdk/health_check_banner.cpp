@@ -68,12 +68,11 @@ namespace CoreDeck::Gui {
         const bool analyzerMissing = sdk.IsFound && sdk.ApkAnalyzerPath.empty();
         const bool toolsMissing = managersMissing || analyzerMissing;
         const bool jdkIncompatible = sdk.IsFound && jdk.IsFound && !jdk.IsValid;
-        const bool buildToolsMissing = sdk.IsFound && !toolsMissing && !jdkIncompatible &&
-                                       (sdk.Aapt2Path.empty() || sdk.ZipalignPath.empty() || sdk.ApksignerPath.empty());
-        const bool licensesUnaccepted =
-            notice.Known && notice.Status == Core::LicenseStatus::SomeUnaccepted && !toolsMissing && !buildToolsMissing;
+        const bool buildToolsMissing = sdk.IsFound && !toolsMissing && !jdkIncompatible && (sdk.Aapt2Path.empty() || sdk.ZipalignPath.empty() || sdk.ApksignerPath.empty());
+        const bool licensesUnaccepted = notice.Known && notice.Status == Core::LicenseStatus::SomeUnaccepted && !toolsMissing && !buildToolsMissing;
+        const Core::JdkSecurityGuidance jdkSecurityUpdate = jdk.IsValid && !jdkIncompatible ? Core::JdkSecurityUpdateGuidance(jdk) : Core::JdkSecurityGuidance{};
 
-        if (!sdkMissing && !toolsMissing && !jdkIncompatible && !buildToolsMissing && !licensesUnaccepted) {
+        if (!sdkMissing && !toolsMissing && !jdkIncompatible && !buildToolsMissing && !licensesUnaccepted && jdkSecurityUpdate.Message.empty()) {
             context.Shell.HideHealthCheckBanner = false;
             return;
         }
@@ -109,6 +108,9 @@ namespace CoreDeck::Gui {
                 "Some Android SDK package licenses have not been accepted. "
                 "Run a health check to review them and accept the terms."
             );
+        } else if (!sdkMissing && !jdkSecurityUpdate.Message.empty()) {
+            title = Platform::Tr("Java needs a security update");
+            detail = jdkSecurityUpdate.Message;
         }
 
         const std::string healthLabel = IconWithLabel(Icons::HEART_PULSE, Platform::Tr("Run Health Check"));

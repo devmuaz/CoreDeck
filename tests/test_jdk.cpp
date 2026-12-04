@@ -49,3 +49,29 @@ TEST_CASE("JavaToolEnvironment leaves the cmdline-tools version check in place f
 TEST_CASE("JavaToolEnvironment is empty without a JDK home", "[jdk]") {
     REQUIRE(JavaToolEnvironment({}).empty());
 }
+
+TEST_CASE("November 2026 Java update applies only to the published OpenJDK ranges", "[jdk]") {
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"17.0.5\" 2024-04-16") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"17.0.6\" 2024-04-16") == "17.0.21.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"17.0.21\" 2026-10-20") == "17.0.21.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"17.0.21.1\" 2026-11-17") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"17.0.22\" 2027-01-20") == "");
+
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"21\" 2023-09-19") == "21.0.13.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"21.0.13\" 2026-10-20 LTS") == "21.0.13.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"21.0.13+8\"") == "21.0.13.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"21.0.13.1+2\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"21.0.14\"") == "");
+
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"25.0.5\"") == "25.0.5.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"25.0.5.1\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"27\"") == "27.0.1.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"27.0.1\"") == "27.0.1.1");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"27.0.1.1\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"27.0.2\"") == "");
+
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"11.0.2\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"22.0.2\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("openjdk version \"1.8.0_432\"") == "");
+    REQUIRE(JdkNovember2026FixedRelease("not a version") == "");
+}

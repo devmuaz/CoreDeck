@@ -49,6 +49,19 @@ namespace CoreDeck::Core {
 
     std::string JavaRuntimeLabel(const JdkInfo &jdk);
 
+    // The release that contains the 17 November 2026 Java security update for
+    // this `java -version` text, such as "21.0.13.1". Empty when the version
+    // is outside the affected OpenJDK 17, 21, 25, and 27 ranges. This ignores
+    // the CPU; the user-facing notice is JdkSecurityUpdateGuidance.
+    std::string JdkNovember2026FixedRelease(std::string_view versionText);
+
+    struct JdkSecurityGuidance {
+        std::string Message;
+        std::string UpdateName;
+    };
+
+    JdkSecurityGuidance JdkSecurityUpdateGuidance(const JdkInfo &jdk);
+
     bool ShouldApplyJdk(const JdkInfo &jdk);
 
     Platform::EnvVars JavaToolEnvironment(const JdkInfo &jdk);
