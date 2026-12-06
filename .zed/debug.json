@@ -1,0 +1,398 @@
+[
+  {
+    "label": "[macOS · Debug] CoreDeck [Apple Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Debug] CoreDeck [Homebrew GCC 16 · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-gcc16-debug/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-gcc-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Debug] CoreDeck [Homebrew Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-clang-debug/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-llvm-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Debug] CoreDeck Tests [Apple Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Debug] CoreDeck Tests [Homebrew GCC 16 · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-gcc16-debug/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-gcc-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Debug] CoreDeck Tests [Homebrew Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-clang-debug/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-llvm-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck [Apple Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck [Homebrew GCC 16 · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-gcc16-release/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-gcc-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck [Homebrew Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-clang-release/CoreDeck.app/Contents/MacOS/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-llvm-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck Tests [Apple Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck Tests [Homebrew GCC 16 · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-gcc16-release/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-gcc-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[macOS · Release] CoreDeck Tests [Homebrew Clang · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-homebrew-clang-release/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-llvm-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Windows · Debug] CoreDeck [MSVC · Ninja · LLDB (Debug Console)]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/CoreDeck.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Debug",
+        "-Target",
+        "CoreDeck"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false,
+    "terminal": "console"
+  },
+  {
+    "label": "[Windows · Debug] CoreDeck [MSVC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/CoreDeck.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Debug",
+        "-Target",
+        "CoreDeck"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Windows · Debug] CoreDeck Tests [MSVC · Ninja · LLDB (Debug Console)]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/tests/coredeck_tests.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Debug",
+        "-Target",
+        "coredeck_tests"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false,
+    "terminal": "console"
+  },
+  {
+    "label": "[Windows · Debug] CoreDeck Tests [MSVC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/tests/coredeck_tests.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Debug",
+        "-Target",
+        "coredeck_tests"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Windows · Release] CoreDeck [MSVC · Ninja · LLDB (Debug Console)]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/CoreDeck.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Release",
+        "-Target",
+        "CoreDeck"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false,
+    "terminal": "console"
+  },
+  {
+    "label": "[Windows · Release] CoreDeck [MSVC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/CoreDeck.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Release",
+        "-Target",
+        "CoreDeck"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Windows · Release] CoreDeck Tests [MSVC · Ninja · LLDB (Debug Console)]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/tests/coredeck_tests.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Release",
+        "-Target",
+        "coredeck_tests"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false,
+    "terminal": "console"
+  },
+  {
+    "label": "[Windows · Release] CoreDeck Tests [MSVC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/tests/coredeck_tests.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/scripts/cmake-build.ps1",
+        "-BuildType",
+        "Release",
+        "-Target",
+        "coredeck_tests"
+      ],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Linux · Debug] CoreDeck [GCC · Ninja · GDB]",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-debug",
+    "stopAtBeginningOfMainSubprogram": false
+  },
+  {
+    "label": "[Linux · Debug] CoreDeck [GCC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Linux · Debug] CoreDeck Tests [GCC · Ninja · GDB]",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-debug",
+    "stopAtBeginningOfMainSubprogram": false
+  },
+  {
+    "label": "[Linux · Debug] CoreDeck Tests [GCC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-debug/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-debug",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Linux · Release] CoreDeck [GCC · Ninja · GDB]",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-release",
+    "stopAtBeginningOfMainSubprogram": false
+  },
+  {
+    "label": "[Linux · Release] CoreDeck [GCC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/CoreDeck",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-release",
+    "stopOnEntry": false
+  },
+  {
+    "label": "[Linux · Release] CoreDeck Tests [GCC · Ninja · GDB]",
+    "adapter": "GDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-release",
+    "stopAtBeginningOfMainSubprogram": false
+  },
+  {
+    "label": "[Linux · Release] CoreDeck Tests [GCC · Ninja · LLDB]",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/build-release/tests/coredeck_tests",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "build": "cmake-build-coredeck-tests-release",
+    "stopOnEntry": false
+  }
+]
