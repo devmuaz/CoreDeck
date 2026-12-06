@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-05 00:19+0300\n"
+"POT-Creation-Date: 2026-12-06 22:50+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: AbdulMuaz Aqeel <info@devmuaz.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4144,48 +4144,48 @@ msgid "About CoreDeck"
 msgstr ""
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:24
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:59
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:69
 msgid "Third-party"
 msgstr ""
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:40
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:44
 #, c++-format
-msgid "Version {0} (Build {1})"
-msgstr ""
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:55
-msgid "Author"
-msgstr ""
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:58
-msgid "License"
-msgstr ""
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:58
-msgid "MIT"
-msgstr ""
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:62
-msgid "Website"
+msgid "{0} {1} (Build {2})"
 msgstr ""
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:65
+msgid "Author"
+msgstr ""
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:68
+msgid "License"
+msgstr ""
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:68
+msgid "MIT"
+msgstr ""
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:72
+msgid "Website"
+msgstr ""
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:75
 msgid "GitHub"
 msgstr ""
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:68
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:78
 msgid "Built with"
 msgstr ""
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:68
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:78
 msgid "C++20, Dear ImGui, GLFW, OpenGL"
 msgstr ""
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:272
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:270
 msgid "Failed to initialize GLFW."
 msgstr ""
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:300
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:298
 msgid ""
 "Failed to create window.\n"
 "Your system may not support OpenGL 3.3."

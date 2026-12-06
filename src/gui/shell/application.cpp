@@ -45,11 +45,9 @@ extern "C" id glfwGetCocoaWindow(GLFWwindow *window);
 #include "gui/widgets/widgets.h"
 #include "platform/build_info.h"
 #include "platform/i18n.h"
-#include "platform/paths.h"
-#ifdef __linux__
 #include "platform/log.h"
+#include "platform/paths.h"
 #include "platform/png.h"
-#endif
 #include "app/app_paths.h"
 #include "app/version_check.h"
 #include "gui/adb/adb_workspace.h"
@@ -247,7 +245,7 @@ namespace CoreDeck::Gui {
             BuildAvdLogsPanel(m_Context);
         }
         BuildDeleteAvdDialog(m_Context);
-        BuildAboutDialog(m_Context);
+        BuildAboutDialog(m_Context, static_cast<ImTextureID>(m_AppIconTexture));
         BuildPreferencesDialog(m_Context);
         BuildUpdateDialog(m_Context);
         BuildCreateAvdDialog(m_Context);
@@ -304,18 +302,29 @@ namespace CoreDeck::Gui {
         glfwMakeContextCurrent(m_Window);
         glfwSwapInterval(1);
 
-#ifdef __linux__
         const std::string iconPath = Platform::JoinPaths({App::GetAssetsDirectory(), "icons", "icon.png"});
         if (auto icon = Platform::DecodePngFile(iconPath)) {
+#ifdef __linux__
             GLFWimage image{};
             image.width = icon->Width;
             image.height = icon->Height;
             image.pixels = icon->Rgba.data();
             glfwSetWindowIcon(m_Window, 1, &image);
-        } else {
-            Platform::Log::Warn("Window icon was not loaded: ", iconPath);
-        }
 #endif
+            glGenTextures(1, &m_AppIconTexture);
+            glBindTexture(GL_TEXTURE_2D, m_AppIconTexture);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, icon->Width, icon->Height, 0, GL_RGBA, GL_UNSIGNED_BYTE, icon->Rgba.data());
+            glBindTexture(GL_TEXTURE_2D, 0);
+            if (glGetError() != GL_NO_ERROR) {
+                glDeleteTextures(1, &m_AppIconTexture);
+                m_AppIconTexture = 0;
+                Platform::Log::Warn("About icon texture was not created: ", iconPath);
+            }
+        } else {
+            Platform::Log::Warn("App icon was not loaded: ", iconPath);
+        }
 
 #ifdef _WIN32
         HWND hwnd = glfwGetWin32Window(m_Window);
@@ -528,6 +537,10 @@ namespace CoreDeck::Gui {
             m_ImGuiContextCreated = false;
         }
         if (m_Window) {
+            if (m_AppIconTexture != 0) {
+                glDeleteTextures(1, &m_AppIconTexture);
+                m_AppIconTexture = 0;
+            }
             glfwDestroyWindow(m_Window);
             m_Window = nullptr;
         }

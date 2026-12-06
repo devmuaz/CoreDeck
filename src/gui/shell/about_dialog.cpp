@@ -14,7 +14,7 @@
 #include "platform/i18n.h"
 
 namespace CoreDeck::Gui {
-    void BuildAboutDialog(Context &context) {
+    void BuildAboutDialog(Context &context, const ImTextureID iconTexture) {
         const std::string title = Platform::TrWindow("About CoreDeck", "About CoreDeck");
         if (!context.Dialogs.About.Open && !ImGui::IsPopupOpen(title.c_str())) {
             return;
@@ -22,7 +22,7 @@ namespace CoreDeck::Gui {
 
         const ImGuiStyle &style = ImGui::GetStyle();
         const float noticesRow = ImGui::CalcTextSize(Platform::Tr("Third-party")).x + style.ItemSpacing.x +
-                                  ImGui::CalcTextSize(App::THIRD_PARTY_NOTICES_URL).x;
+                                 ImGui::CalcTextSize(App::THIRD_PARTY_NOTICES_URL).x;
         const float noticesWidth = noticesRow + (style.WindowPadding.x * 2.0F) + Em(2.0F);
         const float width = noticesWidth > Em(65.0F) ? noticesWidth : Em(65.0F);
         if (BeginCenteredModal(title.c_str(), &context.Dialogs.About.Open, ImVec2(width, 0), WINDOW_NO_RESIZE_FLAGS)) {
@@ -32,14 +32,24 @@ namespace CoreDeck::Gui {
                 );
             };
 
-            ImGui::PushFont(ImGui::GetIO().Fonts->Fonts[0]); // NOLINT(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
-            centerCursor(ImGui::CalcTextSize(Platform::BuildInfo::TITLE).x);
-            ImGui::TextColored(HexColor(Colors::TEXT_PRIMARY), "%s", Platform::BuildInfo::TITLE);
-            ImGui::PopFont();
+            if (iconTexture != ImTextureID_Invalid) {
+                const float iconSize = ImGui::GetFontSize() * 4.0F;
+                ImGui::Spacing();
+                centerCursor(iconSize);
+                ImGui::Image(iconTexture, ImVec2(iconSize, iconSize));
+                ImGui::Spacing();
+            }
 
-            const std::string version = Platform::TrFormat("Version {0} (Build {1})", Platform::BuildInfo::VERSION, Platform::BuildInfo::BUILD_NUMBER);
-            centerCursor(ImGui::CalcTextSize(version.c_str()).x);
-            ImGui::TextColored(HexColor(Colors::TEXT_MUTED), "%s", version.c_str());
+            const std::string heading = Platform::TrFormat(
+                "{0} {1} (Build {2})",
+                Platform::BuildInfo::TITLE,
+                Platform::BuildInfo::VERSION,
+                Platform::BuildInfo::BUILD_NUMBER
+            );
+            ImGui::PushFont(nullptr, style.FontSizeBase * 1.25F);
+            centerCursor(ImGui::CalcTextSize(heading.c_str()).x);
+            ImGui::TextColored(HexColor(Colors::TEXT_PRIMARY), "%s", heading.c_str());
+            ImGui::PopFont();
 
             ImGui::Spacing();
             ImGui::Separator();

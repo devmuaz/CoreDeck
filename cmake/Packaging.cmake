@@ -1,13 +1,24 @@
 if(WIN32)
-    configure_file(${CMAKE_SOURCE_DIR}/resources.rc.in ${CMAKE_BINARY_DIR}/resources.rc @ONLY)
+    configure_file(
+        ${CMAKE_SOURCE_DIR}/resources.rc.in
+        ${CMAKE_BINARY_DIR}/resources.rc
+        @ONLY
+     )
     if(MSVC)
-        target_link_options(${PROJECT_NAME} PRIVATE "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
+        target_link_options(${PROJECT_NAME} PRIVATE
+            "/SUBSYSTEM:WINDOWS"
+            "/ENTRY:mainCRTStartup"
+        )
     elseif(MINGW)
         target_link_options(${PROJECT_NAME} PRIVATE "-mwindows")
     endif()
     target_sources(${PROJECT_NAME} PRIVATE ${CMAKE_BINARY_DIR}/resources.rc)
 elseif(APPLE)
-    target_link_libraries(${PROJECT_NAME} PRIVATE "-framework Cocoa" "-framework IOKit" "-framework CoreVideo")
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        "-framework Cocoa"
+        "-framework IOKit"
+        "-framework CoreVideo"
+    )
     set_target_properties(${PROJECT_NAME} PROPERTIES
         MACOSX_BUNDLE TRUE
         MACOSX_BUNDLE_GUI_IDENTIFIER "${APP_BUNDLE_ID}"
@@ -19,7 +30,9 @@ elseif(APPLE)
         MACOSX_BUNDLE_COPYRIGHT "${APP_COPYRIGHT}"
     )
     if(EXISTS "${CMAKE_SOURCE_DIR}/assets/icons/icon.icns")
-        set_target_properties(${PROJECT_NAME} PROPERTIES MACOSX_BUNDLE_ICON_FILE icon.icns)
+        set_target_properties(${PROJECT_NAME} PROPERTIES
+            MACOSX_BUNDLE_ICON_FILE icon.icns
+        )
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy
             "${CMAKE_SOURCE_DIR}/assets/icons/icon.icns"
@@ -30,12 +43,16 @@ endif()
 
 if(WIN32)
     set(CPACK_GENERATOR "WIX;ZIP")
-    list(APPEND CPACK_PRE_BUILD_SCRIPTS "${CMAKE_SOURCE_DIR}/cpack/StripVendoredLibs.cmake")
+    list(APPEND CPACK_PRE_BUILD_SCRIPTS
+    "${CMAKE_SOURCE_DIR}/cpack/StripVendoredLibs.cmake"
+  )
 elseif(APPLE)
     set(CPACK_GENERATOR "DragNDrop")
     set(CPACK_DMG_VOLUME_NAME "${PROJECT_NAME}")
     set(CPACK_DMG_FORMAT "UDZO")
-    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_SOURCE_DIR}/cpack/dmg-setup.applescript")
+    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT
+        "${CMAKE_SOURCE_DIR}/cpack/dmg-setup.applescript"
+    )
 
     # DMG background image
     set(_dmg_bg_1x "${CMAKE_SOURCE_DIR}/cpack/dmg-background.png")
@@ -43,7 +60,8 @@ elseif(APPLE)
     if(EXISTS "${_dmg_bg_1x}" AND EXISTS "${_dmg_bg_2x}")
         set(_dmg_bg_tiff "${CMAKE_BINARY_DIR}/dmg-background.tiff")
         execute_process(
-            COMMAND tiffutil -cathidpicheck "${_dmg_bg_1x}" "${_dmg_bg_2x}" -out "${_dmg_bg_tiff}"
+        COMMAND tiffutil -cathidpicheck
+            "${_dmg_bg_1x}" "${_dmg_bg_2x}" -out "${_dmg_bg_tiff}"
             RESULT_VARIABLE _tiffutil_rc
             OUTPUT_QUIET ERROR_QUIET
         )
@@ -56,14 +74,20 @@ elseif(APPLE)
         endif()
     elseif(EXISTS "${_dmg_bg_1x}")
         set(CPACK_DMG_BACKGROUND_IMAGE "${_dmg_bg_1x}")
-        message(STATUS "DMG background: 1x PNG only (add dmg-background@2x.png for Retina)")
+        message(STATUS
+            "DMG background: 1x PNG only (add dmg-background@2x.png for Retina)"
+        )
     endif()
 
     # The DMG should only contain CoreDeck.app + an Applications symlink.
-    set(CPACK_PRE_BUILD_SCRIPTS "${CMAKE_SOURCE_DIR}/cpack/StripMacOSExtras.cmake")
+    set(CPACK_PRE_BUILD_SCRIPTS
+        "${CMAKE_SOURCE_DIR}/cpack/StripMacOSExtras.cmake"
+    )
 else()
     set(CPACK_GENERATOR "TGZ")
-    list(APPEND CPACK_PRE_BUILD_SCRIPTS "${CMAKE_SOURCE_DIR}/cpack/StripVendoredLibs.cmake")
+    list(APPEND CPACK_PRE_BUILD_SCRIPTS
+        "${CMAKE_SOURCE_DIR}/cpack/StripVendoredLibs.cmake"
+    )
 endif()
 
 set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")
@@ -89,23 +113,41 @@ if(WIN32 AND COREDECK_INTL_RUNTIME_DLLS)
 endif()
 
 if(NOT APPLE)
-    install(DIRECTORY ${CMAKE_SOURCE_DIR}/assets/fonts DESTINATION assets)
-    install(FILES ${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md DESTINATION assets)
-    install(DIRECTORY ${COREDECK_LOCALE_DIR}/ DESTINATION assets/locales)
+    install(
+        DIRECTORY ${CMAKE_SOURCE_DIR}/assets/fonts
+        DESTINATION assets
+    )
+    install(
+        FILES ${CMAKE_SOURCE_DIR}/assets/icons/icon.png
+        DESTINATION assets/icons
+    )
+    install(
+        FILES ${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md
+        DESTINATION assets
+    )
+    install(
+        DIRECTORY ${COREDECK_LOCALE_DIR}/
+        DESTINATION assets/locales
+    )
 endif()
 
 if(UNIX AND NOT APPLE)
-    install(FILES ${CMAKE_SOURCE_DIR}/assets/icons/icon.png DESTINATION assets/icons)
-
-    # Exec=coredeck expects that command on PATH (/usr/bin/coredeck). Homebrew
-    # rewrites it to an absolute path: a desktop session does not search the prefix.
+    # Exec=coredeck expects that command on PATH (/usr/bin/coredeck).
+    # Homebrew rewrites it to an absolute path: a desktop session
+    # does not search the prefix.
     configure_file(
         ${CMAKE_SOURCE_DIR}/packaging/linux/com.devmuaz.coredeck.desktop.in
         ${CMAKE_BINARY_DIR}/com.devmuaz.coredeck.desktop
         @ONLY
     )
-    install(FILES ${CMAKE_BINARY_DIR}/com.devmuaz.coredeck.desktop DESTINATION share/applications)
-    install(DIRECTORY ${CMAKE_SOURCE_DIR}/packaging/linux/hicolor DESTINATION share/icons)
+    install(
+        FILES ${CMAKE_BINARY_DIR}/com.devmuaz.coredeck.desktop
+        DESTINATION share/applications
+    )
+    install(
+        DIRECTORY ${CMAKE_SOURCE_DIR}/packaging/linux/hicolor
+        DESTINATION share/icons
+    )
 endif()
 
 if(WIN32)

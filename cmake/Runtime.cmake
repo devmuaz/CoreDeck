@@ -1,4 +1,7 @@
 if(APPLE)
+    set(_coredeck_runtime_assets
+        "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Resources/assets"
+    )
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/assets/fonts
@@ -7,7 +10,7 @@ if(APPLE)
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy
         ${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md
-        $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Resources/assets/THIRD_PARTY_NOTICES.md
+        "${_coredeck_runtime_assets}/THIRD_PARTY_NOTICES.md"
     )
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -15,6 +18,7 @@ if(APPLE)
         $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Resources/assets/locales
     )
 else()
+    set(_coredeck_runtime_assets "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets")
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/assets/fonts
@@ -33,8 +37,12 @@ else()
 endif()
 
 if(APPLE AND NOT Intl_IS_BUILT_IN)
-    set_property(TARGET ${PROJECT_NAME} APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks")
-    set_property(TARGET ${PROJECT_NAME} APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
+    set_property(TARGET ${PROJECT_NAME}
+        APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks"
+    )
+    set_property(TARGET ${PROJECT_NAME}
+        APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks"
+    )
     get_filename_component(_intl_real "${Intl_LIBRARY}" REALPATH)
     execute_process(
         COMMAND otool -D "${_intl_real}"
@@ -44,10 +52,14 @@ if(APPLE AND NOT Intl_IS_BUILT_IN)
     string(REGEX REPLACE ".*\n" "" COREDECK_INTL_INSTALL_NAME "${_intl_otool}")
     string(STRIP "${COREDECK_INTL_INSTALL_NAME}" COREDECK_INTL_INSTALL_NAME)
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks"
-        COMMAND ${CMAKE_COMMAND} -E copy "${_intl_real}" "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/libintl.8.dylib"
-        COMMAND install_name_tool -id "@rpath/libintl.8.dylib" "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/libintl.8.dylib"
-        COMMAND install_name_tool -change "${COREDECK_INTL_INSTALL_NAME}" "@rpath/libintl.8.dylib" "$<TARGET_FILE:${PROJECT_NAME}>"
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+    "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks"
+    COMMAND ${CMAKE_COMMAND} -E copy "${_intl_real}"
+    "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/libintl.8.dylib"
+    COMMAND install_name_tool -id "@rpath/libintl.8.dylib"
+    "$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/libintl.8.dylib"
+    COMMAND install_name_tool -change "${COREDECK_INTL_INSTALL_NAME}"
+    "@rpath/libintl.8.dylib" "$<TARGET_FILE:${PROJECT_NAME}>"
         VERBATIM
     )
 endif()
@@ -56,8 +68,13 @@ if(WIN32 AND NOT Intl_IS_BUILT_IN AND Intl_LIBRARY)
     # FindIntl may return a single path or an optimized/debug list. The runtime
     # DLLs live in the sibling bin directory of the import library, not in lib/.
     set(_intl_search_libs)
-    foreach(_intl_item IN ITEMS ${Intl_LIBRARY} ${Intl_LIBRARY_RELEASE} ${Intl_LIBRARY_DEBUG})
-        if(_intl_item STREQUAL "optimized" OR _intl_item STREQUAL "debug" OR _intl_item STREQUAL "general")
+    foreach(_intl_item IN ITEMS
+        ${Intl_LIBRARY} ${Intl_LIBRARY_RELEASE} ${Intl_LIBRARY_DEBUG}
+    )
+        if(_intl_item STREQUAL "optimized"
+            OR _intl_item STREQUAL "debug"
+            OR _intl_item STREQUAL "general"
+        )
             continue()
         endif()
         if(EXISTS "${_intl_item}")
@@ -112,33 +129,36 @@ if(WIN32 AND NOT Intl_IS_BUILT_IN AND Intl_LIBRARY)
     endforeach()
     if(NOT _intl_has_runtime)
         message(FATAL_ERROR
-            "CoreDeck links shared libintl (${Intl_LIBRARY}) but no intl runtime DLL "
-            "was found beside it. The Windows package would fail at startup because "
-            "intl-8.dll was not found. Install shared gettext and libiconv "
-            "(vcpkg triplet x64-windows).")
+            "CoreDeck links shared libintl (${Intl_LIBRARY}) but no intl "
+            "runtime DLL was found beside it. The Windows package would fail "
+            "at startup because intl-8.dll was not found. Install shared "
+            "gettext and libiconv (vcpkg triplet x64-windows)."
+        )
     endif()
     message(STATUS "Windows libintl runtime: ${_intl_runtime_dlls}")
 
     foreach(_dll IN LISTS _intl_runtime_dlls)
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_dll}" "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${_dll}" "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
             VERBATIM
         )
     endforeach()
     set(COREDECK_INTL_RUNTIME_DLLS ${_intl_runtime_dlls})
 endif()
 
-if(UNIX AND NOT APPLE)
-    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy
-        ${CMAKE_SOURCE_DIR}/assets/icons/icon.png
-        $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets/icons/icon.png
-    )
-endif()
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+    "${CMAKE_SOURCE_DIR}/assets/icons/icon.png"
+    "${_coredeck_runtime_assets}/icons/icon.png"
+    VERBATIM
+)
 
 if(COREDECK_SENTRY_ENABLED)
     if(APPLE)
-        target_link_options(${PROJECT_NAME} PRIVATE "-Wl,-no_warn_duplicate_libraries")
+        target_link_options(${PROJECT_NAME} PRIVATE
+            "-Wl,-no_warn_duplicate_libraries"
+        )
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy
             $<TARGET_FILE:crashpad_handler>
@@ -148,7 +168,7 @@ if(COREDECK_SENTRY_ENABLED)
         add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy
             $<TARGET_FILE:crashpad_handler>
-            $<TARGET_FILE_DIR:${PROJECT_NAME}>/$<TARGET_FILE_NAME:crashpad_handler>
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
         )
     endif()
 endif()

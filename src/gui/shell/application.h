@@ -56,6 +56,7 @@ namespace CoreDeck::Gui {
 
         Context m_Context;
         GLFWwindow *m_Window = nullptr;
+        unsigned int m_AppIconTexture = 0;
         bool m_GlfwInitialized = false;
         bool m_ImGuiContextCreated = false;
         bool m_ImGuiBackendsInitialized = false;

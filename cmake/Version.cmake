@@ -1,4 +1,6 @@
-set(COREDECK_VERSION_OVERRIDE "" CACHE STRING "Explicit version override (e.g., set by CI from a release tag)")
+set(COREDECK_VERSION_OVERRIDE "" CACHE STRING
+    "Explicit version override (e.g., set by CI from a release tag)"
+)
 
 find_package(Git QUIET)
 if(GIT_FOUND)
@@ -37,8 +39,14 @@ if(GIT_FOUND)
     endif()
 else()
     if(COREDECK_VERSION_OVERRIDE)
-        string(REGEX REPLACE "^v" "" GIT_TAG_STRIPPED "${COREDECK_VERSION_OVERRIDE}")
-        string(REGEX REPLACE "-.*$" "" PROJECT_VERSION "${GIT_TAG_STRIPPED}")
+        string(
+            REGEX REPLACE "^v" ""
+            GIT_TAG_STRIPPED "${COREDECK_VERSION_OVERRIDE}"
+        )
+        string(
+            REGEX REPLACE "-.*$" ""
+            PROJECT_VERSION "${GIT_TAG_STRIPPED}"
+        )
         set(PROJECT_VERSION_FULL "${GIT_TAG_STRIPPED}")
     else()
         set(PROJECT_VERSION "0.0.1")
