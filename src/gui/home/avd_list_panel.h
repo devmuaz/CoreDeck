@@ -9,8 +9,6 @@
 
 namespace CoreDeck::Gui {
     void BuildAvdListPanel(Context &context);
-
-    void BuildDeleteAvdDialog(Context &context);
 }
 
 #endif // COREDECK_GUI_HOME_AVD_LIST_PANEL_H

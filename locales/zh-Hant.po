@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-06 22:50+0300\n"
+"POT-Creation-Date: 2026-12-07 17:10+0300\n"
 "PO-Revision-Date: 2026-09-29 19:30+0300\n"
 "Last-Translator: CoreDeck contributors\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -973,7 +973,7 @@ msgid "The Android SDK installation failed."
 msgstr "Android SDK 安裝失敗。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/sdk_bootstrap.cpp:274
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:232
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:228
 msgid "Ready"
 msgstr "就緒"
 
@@ -1507,7 +1507,7 @@ msgid "Logcat failed to start."
 msgstr "logcat 無法啟動。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_logcat_tab.cpp:97
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:124
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:118
 msgid "Stop"
 msgstr "停止"
 
@@ -1547,7 +1547,8 @@ msgstr "清除"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_shell_tab.cpp:98
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:979
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:289
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:270
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:266
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:295
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:343
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/device_profile_dialog.cpp:177
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:440
@@ -2906,13 +2907,13 @@ msgid "Details - {0}"
 msgstr "詳細資訊 - {0}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:193
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:185
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:163
 msgid "Device"
 msgstr "裝置"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:196
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:185
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
 msgid "API Level"
 msgstr "API 級別"
 
@@ -2996,93 +2997,103 @@ msgstr "清除"
 msgid "Wiping..."
 msgstr "正在清除..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:97
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:91
 msgid "Available AVDs (Android Virtual Device)"
 msgstr "可用的 AVD（Android 虛擬裝置）"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:104
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:98
 msgid "Refresh the AVD list"
 msgstr "重新整理 AVD 清單"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:113
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:107
 msgid "Create new AVD"
 msgstr "建立新的 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:124
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:118
 msgid "Stopping..."
 msgstr "正在停止..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:133
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:127
 msgid "Run the selected AVD"
 msgstr "執行所選 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:136
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:130
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:294
 msgid "Wipe & Run"
 msgstr "清除並執行"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:150
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:146
 msgid "Delete currently selected AVD"
 msgstr "刪除目前所選 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:158
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:154
 msgid "Create AVD"
 msgstr "建立 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:161
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:157
 msgid "No Android Virtual Devices Found"
 msgstr "找不到 Android 虛擬裝置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:162
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:158
 msgid ""
 "Only Android Virtual Devices (AVDs) with a system image installed in this "
 "SDK are listed."
 msgstr "僅列出此 SDK 中已安裝系統映像的 Android 虛擬裝置 (AVD)。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:173
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:169
 msgid "Ascending"
 msgstr "升序"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:173
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:169
 msgid "Descending"
 msgstr "降序"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:185
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/device_profile_dialog.cpp:126
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:499
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/skin_dialog.cpp:70
 msgid "Name"
 msgstr "名稱"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:194
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:190
 msgid "Search AVDs..."
 msgstr "搜尋 AVD..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:220
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:216
 msgid "No matching AVDs"
 msgstr "沒有相符的 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:232
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:228
 msgid "Running..."
 msgstr "正在執行..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:262
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:258
 #, c++-format
 msgid "Delete \"{0}\"?"
 msgstr "刪除「{0}」？"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:268
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:264
 msgid ""
 "This will permanently remove the AVD and all its data. This action cannot be "
 "undone."
 msgstr "這將永久刪除該 AVD 及其所有資料。此操作無法復原。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:269
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:265
 msgid "Delete"
 msgstr "刪除"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:271
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:267
 msgid "Deleting..."
 msgstr "正在刪除..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:288
+#, c++-format
+msgid "Wipe and run \"{0}\"?"
+msgstr "清除「{0}」的資料並執行？"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:293
+msgid "This will permanently erase the AVD's user data before starting it."
+msgstr "啟動前將永久清除該 AVD 的使用者資料。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_logs_panel.cpp:18
 msgid "Output Log"
@@ -4215,11 +4226,11 @@ msgstr "所用技術"
 msgid "C++20, Dear ImGui, GLFW, OpenGL"
 msgstr "C++20, Dear ImGui, GLFW, OpenGL"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:270
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:272
 msgid "Failed to initialize GLFW."
 msgstr "初始化 GLFW 失敗。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:298
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:300
 msgid ""
 "Failed to create window.\n"
 "Your system may not support OpenGL 3.3."

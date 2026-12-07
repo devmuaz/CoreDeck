@@ -58,9 +58,13 @@ if(DEFINED ENV{VCPKG_INSTALLATION_ROOT})
     )
 endif()
 foreach(_prefix IN LISTS CMAKE_PREFIX_PATH)
-    list(APPEND _coredeck_msgfmt_hints "${_prefix}/tools/gettext/bin" "${_prefix}/bin")
+    list(APPEND _coredeck_msgfmt_hints
+        "${_prefix}/tools/gettext/bin" "${_prefix}/bin"
+    )
 endforeach()
-find_program(GETTEXT_MSGFMT_EXECUTABLE msgfmt HINTS ${_coredeck_msgfmt_hints} REQUIRED)
+find_program(
+    GETTEXT_MSGFMT_EXECUTABLE msgfmt HINTS ${_coredeck_msgfmt_hints} REQUIRED
+)
 
 add_subdirectory(src/platform)
 add_subdirectory(src/app)

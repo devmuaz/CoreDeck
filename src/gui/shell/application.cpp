@@ -237,14 +237,16 @@ namespace CoreDeck::Gui {
         }
 
         BuildMainMenuBar(m_Context);
-        if (m_Context.Shell.Workspace == WorkspacePage::Home) {
+        const bool showHome = m_Context.Shell.Workspace == WorkspacePage::Home;
+        if (showHome) {
             BuildHealthCheckBanner(m_Context);
             BuildAvdOptionsPanel(m_Context);
-            BuildAvdListPanel(m_Context);
+        }
+        BuildAvdListPanel(m_Context);
+        if (showHome) {
             BuildAvdDetailsPanel(m_Context);
             BuildAvdLogsPanel(m_Context);
         }
-        BuildDeleteAvdDialog(m_Context);
         BuildAboutDialog(m_Context, static_cast<ImTextureID>(m_AppIconTexture));
         BuildPreferencesDialog(m_Context);
         BuildUpdateDialog(m_Context);

@@ -1,3 +1,7 @@
+## Unreleased
+
+- Ask for confirmation before Wipe & Run erases an AVD's user data (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#82](https://github.com/devmuaz/CoreDeck/issues/82))
+
 ## [v0.16.2](https://github.com/devmuaz/CoreDeck/releases/tag/v0.16.2) — 2026-12-05
 
 - Warn when the JDK on an x86-64 computer is missing the November 2026 Java security update. Health Check, the main-window banner, Preferences, Java, and the setup wizard name the fixed build, such as JDK 21.0.13.1, and offer the Java download page. Apple Silicon and other ARM64 computers stay quiet. The tools still run

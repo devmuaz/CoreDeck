@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "app/app_config_types.h"
 #include "core/adb/adb_service.h"
@@ -119,6 +120,12 @@ namespace CoreDeck::Gui {
 
             DialogOpen Storage;
             DialogOpen WipeData;
+
+            struct WipeAndRunAvd {
+                bool Open = false;
+                std::string AvdName;
+                std::vector<std::string> Args;
+            } WipeAndRunAvd;
 
             struct HealthCheck {
                 bool Open = false;
