@@ -17,6 +17,7 @@ namespace CoreDeck::Core {
     constexpr int JDK_MINIMUM_MAJOR = 17;
     constexpr int JDK_RECOMMENDED_MAJOR = 21;
     constexpr const char *JAVA_JDK21_DOWNLOAD_URL = "https://www.oracle.com/java/technologies/downloads/#java21";
+    constexpr const char *TEMURIN_JDK21_DOWNLOAD_URL = "https://adoptium.net/temurin/releases/?package=jdk&version=21";
     constexpr const char *ENV_JAVA_HOME = "JAVA_HOME";
     constexpr const char *ENV_SKIP_JDK_VERSION_CHECK = "SKIP_JDK_VERSION_CHECK";
 

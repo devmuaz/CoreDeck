@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-07 17:10+0300\n"
+"POT-Creation-Date: 2026-12-07 17:43+0300\n"
 "PO-Revision-Date: 2026-09-29 09:20+0300\n"
 "Last-Translator: CoreDeck contributors\n"
 "Language-Team: French\n"
@@ -113,7 +113,7 @@ msgstr "Émulé"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/avd/emulator_options.cpp:95
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:216
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:275
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:273
 msgid "None"
 msgstr "Aucun"
 
@@ -763,7 +763,7 @@ msgid "avdmanager, sdkmanager, and apkanalyzer are available."
 msgstr "avdmanager, sdkmanager et apkanalyzer sont disponibles."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/health_check.cpp:225
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:344
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:340
 msgid ""
 "No JDK detected. The command-line tools will use whatever 'java' is on your "
 "PATH."
@@ -776,7 +776,7 @@ msgid "an unknown Java version"
 msgstr "une version de Java inconnue"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/health_check.cpp:232
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:838
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:837
 #, c++-format
 msgid "Found {0}, which is older than JDK {1}."
 msgstr "{0} a été trouvé, mais il est antérieur au JDK {1}."
@@ -925,7 +925,7 @@ msgid "OpenJDK"
 msgstr "OpenJDK"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/jdk.cpp:539
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:285
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:283
 msgid "Java"
 msgstr "Java"
 
@@ -956,8 +956,8 @@ msgid "Not enough free disk space for this install."
 msgstr "Espace disque insuffisant pour cette installation."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/sdk_bootstrap.cpp:244
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:555
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1093
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:554
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1090
 msgid "Google does not publish command-line tools for this platform."
 msgstr ""
 "Google ne publie pas d'outils en ligne de commande pour cette plateforme."
@@ -1599,9 +1599,9 @@ msgstr "Effacer"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:440
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/skin_dialog.cpp:140
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/accept_licenses_dialog.cpp:75
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:943
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:940
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1109
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1112
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1115
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1686,7 +1686,7 @@ msgstr "Choisir un fichier APK..."
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:512
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:531
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:964
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:338
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:339
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:306
 msgid "Browse..."
 msgstr "Parcourir..."
@@ -2077,9 +2077,9 @@ msgstr "Analyse de {0}"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:976
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:979
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:980
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:939
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:943
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:944
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:936
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:940
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:941
 msgid "Cancelling..."
 msgstr "Annulation..."
 
@@ -3438,8 +3438,8 @@ msgstr ""
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:418
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/accept_licenses_dialog.cpp:47
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:773
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1104
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:772
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1101
 msgid "View License Terms..."
 msgstr "Voir les conditions de licence..."
 
@@ -3449,10 +3449,10 @@ msgid "Recording acceptance with the SDK Manager..."
 msgstr "Enregistrement de l'acceptation avec le SDK Manager..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:432
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:782
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:791
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1113
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1121
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:781
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:790
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1110
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1118
 msgid "Agree & Install"
 msgstr "Accepter et installer"
 
@@ -3511,7 +3511,7 @@ msgstr "Supprimer l'image"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:657
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/storage_dialog.cpp:159
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/health_check_dialog.cpp:263
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:978
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:975
 msgid "Close"
 msgstr "Fermer"
 
@@ -3638,7 +3638,7 @@ msgid "Fix the path or validation errors before applying."
 msgstr "Corrigez le chemin ou les erreurs de validation avant d'appliquer."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:136
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:409
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:405
 msgid "Use Default Discovery"
 msgstr "Utiliser la détection par défaut"
 
@@ -3656,7 +3656,7 @@ msgid "General"
 msgstr "Général"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:37
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:329
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:325
 msgid "Java (JDK)"
 msgstr "Java (JDK)"
 
@@ -3763,7 +3763,7 @@ msgid "Select a JDK {0} or newer."
 msgstr "Sélectionnez un JDK {0} ou plus récent."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:227
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:408
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:409
 msgid "Looking for installed JDKs..."
 msgstr "Recherche des JDK installés..."
 
@@ -3774,48 +3774,41 @@ msgstr ""
 "Aucun JDK n'a été trouvé. Installez le JDK {0} séparément, ou choisissez un "
 "dossier ci-dessous."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:235
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:288
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:442
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:845
-msgid "Download Java..."
-msgstr "Télécharger Java..."
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:254
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:423
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:252
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:424
 #, c++-format
 msgid "Older than JDK {0}. {1}"
 msgstr "Antérieur au JDK {0}. {1}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:256
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:425
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:254
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:426
 #, fuzzy, c++-format
 msgid "Missing the {0}. {1}"
 msgstr "Utilisation de {0}."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:268
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:266
 msgid "Custom Path"
 msgstr "Chemin personnalisé"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:272
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:270
 msgid "Auto-Detected"
 msgstr "Détecté automatiquement"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:281
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:279
 msgid "No JDK found at this location."
 msgstr "Aucun JDK trouvé à cet emplacement."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:292
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:288
 #, c++-format
 msgid "{0} ({1})"
 msgstr "{0} ({1})"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:296
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:292
 #, c++-format
 msgid "{0} ({1}) - requires JDK {2} or newer."
 msgstr "{0} ({1}) - nécessite le JDK {2} ou plus récent."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:330
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:326
 msgid ""
 "The Android command-line tools (avdmanager, sdkmanager) run on Java and "
 "require JDK 17 or newer. Point CoreDeck at a compatible JDK if your system "
@@ -3825,51 +3818,51 @@ msgstr ""
 "avec Java et nécessitent le JDK 17 ou plus récent. Indiquez à CoreDeck un "
 "JDK compatible si celui du système est plus ancien."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:334
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:330
 msgid "Currently used"
 msgstr "Actuellement utilisé"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:360
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:356
 msgid "JDK home"
 msgstr "Dossier racine du JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:361
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:357
 msgid "Path to a JDK home directory"
 msgstr "Chemin du dossier racine d'un JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:362
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:358
 msgid "Select JDK home directory"
 msgstr "Sélectionner le dossier racine du JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:378
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:374
 msgid "Leave empty to auto-detect from JAVA_HOME or standard install paths."
 msgstr ""
 "Laissez vide pour détecter automatiquement via JAVA_HOME ou les emplacements "
 "d'installation habituels."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:381
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:377
 msgid "No 'bin/java' found in this directory."
 msgstr "Aucun « bin/java » trouvé dans ce dossier."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:384
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:380
 msgid "This is the JDK CoreDeck is using."
 msgstr "C'est le JDK utilisé par CoreDeck."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:388
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:384
 msgid "Click Apply to validate the Java version and use this JDK."
 msgstr ""
 "Cliquez sur « Appliquer le chemin du JDK » pour valider la version de Java "
 "et utiliser ce JDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:400
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:396
 msgid "Apply JDK Path"
 msgstr "Appliquer le chemin du JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:405
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:401
 msgid "Choose a directory that contains bin/java before applying."
 msgstr "Choisissez un dossier qui contient bin/java avant d'appliquer."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:414
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:410
 msgid "Forget the saved JDK and detect it from JAVA_HOME / standard paths."
 msgstr ""
 "Oublier le JDK enregistré et le détecter via JAVA_HOME ou les emplacements "
@@ -4030,7 +4023,15 @@ msgstr "Contrôle de santé"
 msgid "Run Again"
 msgstr "Relancer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:437
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/jdk_download_section.cpp:11
+msgid "Download Oracle JDK..."
+msgstr "Télécharger le JDK Oracle..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/jdk_download_section.cpp:12
+msgid "Download Temurin JDK..."
+msgstr "Télécharger le JDK Temurin..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:438
 #, c++-format
 msgid ""
 "No JDK was found. Install JDK {0} separately, then come back to this step."
@@ -4038,15 +4039,15 @@ msgstr ""
 "Aucun JDK n'a été trouvé. Installez le JDK {0} séparément, puis revenez à "
 "cette étape."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:506
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:505
 msgid "Welcome!"
 msgstr "Bienvenue !"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:506
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:505
 msgid "Your Android emulator command center."
 msgstr "Votre centre de commande pour les émulateurs Android."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:513
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:512
 msgid ""
 "CoreDeck helps you manage Android emulators faster and cleaner than the "
 "default tooling."
@@ -4054,26 +4055,26 @@ msgstr ""
 "CoreDeck vous aide à gérer les émulateurs Android plus vite et plus "
 "clairement que les outils par défaut."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:521
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:524
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:520
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:523
 msgid "Get Started"
 msgstr "Commencer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:542
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:541
 msgid "Set up the Android SDK"
 msgstr "Configurer le SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:543
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:542
 msgid "CoreDeck runs the official emulator, avdmanager, and sdkmanager tools."
 msgstr ""
 "CoreDeck exécute l'émulateur officiel ainsi que les outils avdmanager et "
 "sdkmanager."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:552
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:551
 msgid "Install Android SDK Automatically"
 msgstr "Installer le SDK Android automatiquement"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:554
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:553
 msgid ""
 "Downloads Google's official command-line tools, platform-tools, build-tools, "
 "and emulator."
@@ -4081,11 +4082,11 @@ msgstr ""
 "Télécharge les outils officiels de Google : outils en ligne de commande, "
 "platform-tools, build-tools et l'émulateur."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:568
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:567
 msgid "Use Existing Android SDK"
 msgstr "Utiliser un SDK Android existant"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:569
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:568
 msgid ""
 "Point CoreDeck to an existing SDK directory (e.g., Android Studio "
 "installation)."
@@ -4093,43 +4094,43 @@ msgstr ""
 "Indiquez à CoreDeck un dossier de SDK existant (p. ex. une installation "
 "d'Android Studio)."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:582
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:649
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:652
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:686
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:689
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:781
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:784
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:581
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:648
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:651
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:685
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:688
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:780
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:783
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:855
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:858
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:861
 msgid "Back"
 msgstr "Retour"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:608
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:607
 msgid "Locate your Android SDK"
 msgstr "Localiser votre SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:609
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:608
 msgid ""
 "Choose the folder that contains emulator, avdmanager, and your system images."
 msgstr ""
 "Choisissez le dossier qui contient emulator, avdmanager et vos images "
 "système."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:616
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1046
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:615
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1043
 msgid "SDK location"
 msgstr "Emplacement du SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:617
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:616
 msgid "e.g. /Users/you/Library/Android/sdk"
 msgstr "p. ex. /Users/you/Library/Android/sdk"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:618
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:617
 msgid "Select your Android SDK folder"
 msgstr "Sélectionner le dossier de votre SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:630
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:629
 msgid ""
 "Choose the folder containing your Android SDK (cmdline-tools, emulator, "
 "platform-tools, and so on)."
@@ -4137,11 +4138,11 @@ msgstr ""
 "Choisissez le dossier qui contient votre SDK Android (cmdline-tools, "
 "emulator, platform-tools, etc.)."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:635
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:634
 msgid "Looks good. Found the Android emulator at this location."
 msgstr "C'est bon. L'émulateur Android a été trouvé à cet emplacement."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:640
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:639
 msgid ""
 "Couldn't find the Android emulator here. Make sure this is your SDK root "
 "folder."
@@ -4149,51 +4150,51 @@ msgstr ""
 "L'émulateur Android est introuvable ici. Vérifiez qu'il s'agit bien du "
 "dossier racine du SDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:650
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:657
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:687
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:694
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:649
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:656
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:686
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:693
 msgid "Continue"
 msgstr "Continuer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:675
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:674
 #, c++-format
 msgid "The Android command-line tools run on Java. JDK {0} is recommended."
 msgstr ""
 "Les outils en ligne de commande Android s'exécutent avec Java. Le JDK {0} "
 "est recommandé."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:678
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:677
 msgid "Select a JDK"
 msgstr "Sélectionner un JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:743
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:742
 msgid "Install Android SDK"
 msgstr "Installer le SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:748
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:747
 msgid "Install Location"
 msgstr "Emplacement d'installation"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:749
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:748
 msgid "SDK install folder"
 msgstr "Dossier d'installation du SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:750
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:749
 msgid "Select where the Android SDK should be installed"
 msgstr "Sélectionner l'emplacement d'installation du SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:760
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:759
 #, c++-format
 msgid "Download: ~{0}  |  Free Space Recommended: {1}"
 msgstr "Téléchargement : ~{0}  |  Espace libre recommandé : {1}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:771
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1102
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:770
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1099
 msgid "I accept the Android SDK Terms and Conditions"
 msgstr "J'accepte les conditions d'utilisation du SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:810
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:809
 #, c++-format
 msgid ""
 "Choose a JDK {0} or newer so CoreDeck can run sdkmanager and avdmanager."
@@ -4201,23 +4202,23 @@ msgstr ""
 "Choisissez un JDK {0} ou plus récent pour que CoreDeck puisse exécuter "
 "sdkmanager et avdmanager."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:813
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:812
 msgid "Select a JDK folder"
 msgstr "Sélectionner un dossier de JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:818
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:817
 msgid "JDK location"
 msgstr "Emplacement du JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:819
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:818
 msgid "Path to a JDK 17+ installation"
 msgstr "Chemin d'une installation JDK 17 ou plus récente"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:820
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:819
 msgid "Select a JDK directory"
 msgstr "Sélectionner un dossier de JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:832
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:831
 msgid ""
 "Pick the folder that contains bin/java. Android Studio ships one under its "
 "jbr folder."
@@ -4225,54 +4226,54 @@ msgstr ""
 "Choisissez le dossier qui contient bin/java. Android Studio en fournit un "
 "dans son dossier jbr."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:835
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:834
 msgid "No Java runtime was found in this folder."
 msgstr "Aucun environnement Java n'a été trouvé dans ce dossier."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:849
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:846
 #, c++-format
 msgid "Found {0}."
 msgstr "{0} a été trouvé."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:859
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:866
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:856
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:863
 msgid "Use this JDK"
 msgstr "Utiliser ce JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:922
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:919
 msgid "Installing the Android SDK"
 msgstr "Installation du SDK Android"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:925
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:922
 msgid "Installing build-tools"
 msgstr "Installation de build-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:928
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:925
 msgid "Installing platform-tools"
 msgstr "Installation de platform-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:931
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:928
 msgid "Installing command-line tools"
 msgstr "Installation des outils en ligne de commande"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:963
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:960
 msgid "The installation didn't finish"
 msgstr "L'installation ne s'est pas terminée"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:978
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:975
 msgid "Locate an SDK instead"
 msgstr "Indiquer un SDK à la place"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:980
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:991
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:977
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:988
 msgid "Try again"
 msgstr "Réessayer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1034
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1031
 msgid "Install command-line tools"
 msgstr "Installer les outils en ligne de commande"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1035
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1032
 msgid ""
 "avdmanager and sdkmanager are missing. CoreDeck will download Google's "
 "official tools into this SDK."
@@ -4280,11 +4281,11 @@ msgstr ""
 "avdmanager et sdkmanager sont absents. CoreDeck téléchargera les outils "
 "officiels de Google dans ce SDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1037
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1034
 msgid "Install platform-tools"
 msgstr "Installer platform-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1038
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1035
 msgid ""
 "adb is missing or unusable. CoreDeck will install Google's official platform-"
 "tools into this SDK."
@@ -4292,11 +4293,11 @@ msgstr ""
 "adb est absent ou inutilisable. CoreDeck installera les platform-tools "
 "officiels de Google dans ce SDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1040
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1037
 msgid "Install build-tools"
 msgstr "Installer build-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1041
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1038
 msgid ""
 "aapt2, zipalign, or apksigner are missing. CoreDeck will install build-tools "
 "into this SDK so APK Analyzer and APK Signer can use them."
@@ -4305,35 +4306,35 @@ msgstr ""
 "dans ce SDK pour que l'analyseur d'APK et la signature d'APK puissent les "
 "utiliser."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1050
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1047
 msgid "No SDK folder is selected."
 msgstr "Aucun dossier de SDK n'est sélectionné."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1061
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1058
 #, c++-format
 msgid "Download: ~{0}"
 msgstr "Téléchargement : ~{0}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1071
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1068
 msgid ""
 "The emulator and system images already in this folder are left in place."
 msgstr ""
 "L'émulateur et les images système déjà présents dans ce dossier sont "
 "conservés."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1076
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1073
 #, c++-format
 msgid "Using {0}."
 msgstr "Utilisation de {0}."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1082
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1079
 #, c++-format
 msgid "A JDK {0} or newer is required. You'll be asked for one next."
 msgstr ""
 "Un JDK {0} ou plus récent est requis. Il vous sera demandé à l'étape "
 "suivante."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1092
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1089
 msgid "sdkmanager is not in this SDK. Install the command-line tools first."
 msgstr ""
 "sdkmanager n'est pas dans ce SDK. Installez d'abord les outils en ligne de "

@@ -29,6 +29,7 @@ add_library(coredeck_gui STATIC
     sdk/accept_licenses_dialog.cpp
     sdk/health_check_banner.cpp
     sdk/health_check_dialog.cpp
+    sdk/jdk_download_section.cpp
     sdk/onboarding_screen.cpp
     shell/about_dialog.cpp
     shell/application.cpp
@@ -54,7 +55,9 @@ if(WIN32)
     target_link_libraries(coredeck_gui PRIVATE dwmapi)
 elseif(APPLE)
     target_sources(coredeck_gui PRIVATE theme/theme_mac.mm)
-    set_source_files_properties(theme/theme_mac.mm PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+    set_source_files_properties(theme/theme_mac.mm
+        PROPERTIES SKIP_PRECOMPILE_HEADERS ON
+    )
     target_compile_definitions(coredeck_gui PRIVATE GL_SILENCE_DEPRECATION)
     target_link_libraries(coredeck_gui PRIVATE "-framework CoreFoundation")
 endif()

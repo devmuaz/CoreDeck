@@ -15,6 +15,7 @@
 #include "core/sdk/jdk.h"
 #include "core/sdk/sdk.h"
 #include "core/sdk/sdk_bootstrap.h"
+#include "gui/sdk/jdk_download_section.h"
 #include "gui/shell/application.h"
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
@@ -439,9 +440,7 @@ namespace CoreDeck::Gui {
                 );
                 StatusMessage(Tone::Negative, message.c_str());
                 ImGui::PopTextWrapPos();
-                if (ImGui::TextLink(Platform::Tr("Download Java..."))) {
-                    Platform::OpenUrl(Core::JAVA_JDK21_DOWNLOAD_URL);
-                }
+                BuildJdkDownloadSection(width);
                 ImGui::Dummy(ImVec2(0.0F, 8.0F * GetDpiScale()));
             }
 
@@ -842,9 +841,7 @@ namespace CoreDeck::Gui {
                 StatusMessage(Tone::Negative, message.c_str());
             } else if (const Core::JdkSecurityGuidance guidance = Core::JdkSecurityUpdateGuidance(candidate); !guidance.Message.empty()) {
                 StatusMessage(Tone::Warning, guidance.Message.c_str());
-                if (ImGui::TextLink(Platform::Tr("Download Java..."))) {
-                    Platform::OpenUrl(Core::JAVA_JDK21_DOWNLOAD_URL);
-                }
+                BuildJdkDownloadSection(innerWidth);
             } else {
                 const std::string message = Platform::TrFormat("Found {0}.", candidate.VersionString);
                 StatusMessage(Tone::Positive, message.c_str());

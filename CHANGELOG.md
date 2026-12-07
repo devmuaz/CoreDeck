@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Ask for confirmation before Wipe & Run erases an AVD's user data (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#82](https://github.com/devmuaz/CoreDeck/issues/82))
+- Offer Eclipse Temurin as a Java download option alongside Oracle JDK in Preferences and setup (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#80](https://github.com/devmuaz/CoreDeck/issues/80))
 
 ## [v0.16.2](https://github.com/devmuaz/CoreDeck/releases/tag/v0.16.2) — 2026-12-05
 

@@ -14,6 +14,7 @@
 
 #include "gui/preferences/preferences_java_section.h"
 #include "gui/preferences/preferences_dialog.h"
+#include "gui/sdk/jdk_download_section.h"
 #include "gui/shell/application.h"
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
@@ -21,7 +22,6 @@
 #include "app/app_config.h"
 #include "core/sdk/jdk.h"
 #include "core/sdk/sdk.h"
-#include "platform/desktop.h"
 #include "platform/i18n.h"
 #include "platform/paths.h"
 
@@ -232,9 +232,7 @@ namespace CoreDeck::Gui {
                         std::to_string(Core::JDK_RECOMMENDED_MAJOR)
                     );
                     StatusMessage(Tone::Negative, message.c_str());
-                    if (ImGui::TextLink(Platform::Tr("Download Java..."))) {
-                        Platform::OpenUrl(Core::JAVA_JDK21_DOWNLOAD_URL);
-                    }
+                    BuildJdkDownloadSection(ImGui::GetContentRegionAvail().x);
                 }
                 return;
             }
@@ -285,9 +283,7 @@ namespace CoreDeck::Gui {
             const char *version = jdk.VersionString.empty() ? Platform::Tr("Java") : jdk.VersionString.c_str();
             if (const Core::JdkSecurityGuidance guidance = Core::JdkSecurityUpdateGuidance(jdk); !guidance.Message.empty()) {
                 StatusMessage(Tone::Warning, guidance.Message.c_str());
-                if (ImGui::TextLink(Platform::Tr("Download Java..."))) {
-                    Platform::OpenUrl(Core::JAVA_JDK21_DOWNLOAD_URL);
-                }
+                BuildJdkDownloadSection(ImGui::GetContentRegionAvail().x);
             } else if (jdk.IsValid) {
                 const std::string message = Platform::TrFormat("{0} ({1})", version, JdkSourceLabel(jdk.Source));
                 StatusMessage(Tone::Positive, message.c_str());
