@@ -181,6 +181,18 @@ Hypervisor.framework on macOS, KVM on Linux). The live log viewer usually shows 
 **Does CoreDeck replace Android Studio?**
 Not in general. CoreDeck wraps the same official command-line tools that Android Studio uses, and it can install those tools for you — so for AVDs, emulators, APK inspection and signing, and keystores you don't need Android Studio at all. It is not an IDE though: writing, building, and debugging Android apps still needs Android Studio (or Gradle plus your own editor).
 
+## Project scope
+
+CoreDeck is a desktop interface for the official Android SDK tools and the JDK tools used for signing. It focuses on workflows that build directly on those tools, including managing AVDs and system images, working with devices through `adb`, checking the SDK and JDK setup, and inspecting and signing builds. This focus keeps the app small and the same workflows maintainable across Windows, macOS, and Linux.
+
+### Out of scope
+
+- **Rooting Google Play emulator images with rootAVD or Magisk.** Patching these images adds ongoing maintenance across Android versions, image layouts, and host platforms. [#78](https://github.com/devmuaz/CoreDeck/issues/78)
+- **Frida and third-party runtime instrumentation.** CoreDeck experimented with a Frida workspace and later removed it. Frida integration will stay out of scope. [Frida removal](https://github.com/devmuaz/CoreDeck/commit/a6c8750201621819c23efb8bc13a3bcca2bbefdc)
+- **Android IDE features.** Project creation, source editing, Gradle build management, and source-level debugging belong in Android Studio or a dedicated development environment.
+- **APK decompilation and repackaging.** Reconstructing source or editing an APK's code and resources goes beyond inspection and signing with the SDK tools.
+- **Custom ROM installation.** Building and flashing custom ROMs is a separate workflow from managing emulator images through the SDK.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branching model, PR guidelines, and how to get started.
