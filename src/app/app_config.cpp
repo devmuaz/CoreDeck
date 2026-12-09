@@ -149,7 +149,7 @@ namespace CoreDeck::App {
             bool ShowLogPanel = true;
             int AvdSortMode = 0;
             bool AvdSortAscending = true;
-            int Theme = static_cast<int>(ThemePreference::System);
+            int Theme = static_cast<int>(ThemeMode::System);
             std::string Language;
             bool FirstRunComplete = false;
             std::string SdkPath;

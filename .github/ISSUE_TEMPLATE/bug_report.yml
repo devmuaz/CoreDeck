@@ -74,7 +74,7 @@ body:
         - label: Storage overview
         - label: Health Check
         - label: SDK setup or onboarding
-        - label: JDK detection or Preferences
+        - label: JDK detection or Settings
         - label: ADB
         - label: APK Analyzer
         - label: APK Signer
@@ -88,7 +88,7 @@ body:
     id: environment
     attributes:
       label: JDK, SDK, and device
-      description: Whatever applies. JDK is under Preferences → Java (JDK). For emulator bugs, include the AVD name and system image.
+      description: Whatever applies. JDK is under Settings → Java (JDK). For emulator bugs, include the AVD name and system image.
       placeholder: e.g. OpenJDK 17; SDK from Health Check; Pixel 7, android-35 google_apis arm64-v8a
 
   - type: textarea

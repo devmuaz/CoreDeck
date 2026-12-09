@@ -23,8 +23,8 @@ exists. `zh-TW`, `zh-HK`, and `zh-MO` load `zh-Hant`. A Traditional catalog must
 named `zh-CN` or `zh-Hans`.
 
 The compiled catalog is copied next to the app
-(`assets/locales/<tag>/LC_MESSAGES/coredeck.mo`) on build. Preferences → General lists
-every language directory that contains that file. An empty language preference follows
+(`assets/locales/<tag>/LC_MESSAGES/coredeck.mo`) on build. Settings → General lists
+every language directory that contains that file. An empty language setting follows
 the operating system and falls back to English. French (`locales/fr.po`), German
 (`locales/de.po`), Simplified Chinese (`locales/zh-Hans.po`), and Traditional Chinese
 (`locales/zh-Hant.po`) are included.

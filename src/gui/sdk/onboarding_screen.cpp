@@ -259,70 +259,10 @@ namespace CoreDeck::Gui {
             const bool accent,
             const bool enabled
         ) {
-            const float dpi = GetDpiScale();
-            const float pad = WIZARD_PAD_PX * dpi;
-            const float rounding = WIZARD_ROUND_PX * dpi;
-            const float textWidth = std::max(1.0F, width - (pad * 2.0F));
-            const ImVec2 titleSize = ImGui::CalcTextSize(title, nullptr, false, textWidth);
-            const ImVec2 bodySize = ImGui::CalcTextSize(body, nullptr, false, textWidth);
-            const float gap = 4.0F * dpi;
-            const float height = pad + titleSize.y + gap + bodySize.y + pad;
-
-            const ImVec2 origin = ImGui::GetCursorScreenPos();
-            if (!enabled) {
-                ImGui::BeginDisabled();
-            }
-            const bool pressed = ImGui::InvisibleButton(id, ImVec2(width, height));
-            const bool hovered = enabled && ImGui::IsItemHovered();
-            if (!enabled) {
-                ImGui::EndDisabled();
-            }
-            if (hovered) {
-                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
-            }
-
-            const ImVec2 cardMax(origin.x + width, origin.y + height);
-            ImDrawList *drawList = ImGui::GetWindowDrawList();
-            const ImU32 fill = ImGui::GetColorU32(HexColor(hovered ? Colors::SURFACE2 : Colors::SURFACE1));
-            ImU32 border = ImGui::GetColorU32(HexColor(Colors::BORDER));
-            float borderPx = 1.0F * dpi;
-            if (!enabled) {
-                border = ImGui::GetColorU32(HexColor(Colors::BORDER_SUBTLE, 0.7F));
-            } else if (accent) {
-                border = ImGui::GetColorU32(HexColor(Colors::POSITIVE));
-                borderPx = 1.5F * dpi;
-            } else if (hovered) {
-                border = ImGui::GetColorU32(HexColor(Colors::BORDER_HOVER));
-            }
-            drawList->AddRectFilled(origin, cardMax, fill, rounding);
-            drawList->AddRect(origin, cardMax, border, rounding, 0, borderPx);
-
-            const float textAlpha = enabled ? 1.0F : 0.45F;
-            ImVec4 titleColor = WizardHeadingColor();
-            ImVec4 bodyColor = WizardLabelColor();
-            titleColor.w *= textAlpha;
-            bodyColor.w *= textAlpha;
-            ImFont *font = ImGui::GetFont();
-            const float fontSize = ImGui::GetFontSize();
-            drawList->AddText(
-                font,
-                fontSize,
-                ImVec2(origin.x + pad, origin.y + pad),
-                ImGui::GetColorU32(titleColor),
-                title,
-                nullptr,
-                textWidth
-            );
-            drawList->AddText(
-                font,
-                fontSize,
-                ImVec2(origin.x + pad, origin.y + pad + titleSize.y + gap),
-                ImGui::GetColorU32(bodyColor),
-                body,
-                nullptr,
-                textWidth
-            );
-            return enabled && pressed;
+            StyleColor sc;
+            sc.Push(ImGuiCol_Text, WizardHeadingColor());
+            sc.Push(ImGuiCol_TextDisabled, WizardLabelColor());
+            return ChoiceCard(id, title, body, width, accent, enabled);
         }
 
         bool WizardPathField(

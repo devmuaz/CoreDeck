@@ -214,6 +214,51 @@ namespace CoreDeck::Gui {
         draw->PopClipRect();
     }
 
+    bool ChoiceCard(const char *id, const char *title, const char *body, const float width, const bool selected, const bool enabled) {
+        const float scale = GetDpiScale();
+        const float padding = 12.0F * scale;
+        const float rounding = 8.0F * scale;
+        const float gap = 4.0F * scale;
+        const float textWidth = std::max(1.0F, width - (2.0F * padding));
+        const float titleHeight = ImGui::CalcTextSize(title, nullptr, false, textWidth).y;
+        const float bodyHeight = ImGui::CalcTextSize(body, nullptr, false, textWidth).y;
+        const float height = (2.0F * padding) + titleHeight + gap + bodyHeight;
+        const ImVec2 origin = ImGui::GetCursorScreenPos();
+
+        ImGui::BeginDisabled(!enabled);
+        const bool pressed = ImGui::InvisibleButton(id, ImVec2(width, height), ImGuiButtonFlags_EnableNav);
+        const bool hovered = ImGui::IsItemHovered();
+        ImGui::EndDisabled();
+        if (!ImGui::IsItemVisible()) {
+            return pressed;
+        }
+        if (hovered) {
+            ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        }
+
+        const ImVec2 cardMax(origin.x + width, origin.y + height);
+        ImDrawList *draw = ImGui::GetWindowDrawList();
+        const ImVec4 fill = HexColor(hovered ? Colors::SURFACE2 : Colors::SURFACE1);
+        ImVec4 border = HexColor(hovered ? Colors::BORDER_HOVER : Colors::BORDER);
+        if (!enabled) {
+            border = HexColor(Colors::BORDER_SUBTLE, 0.7F);
+        } else if (selected) {
+            border = HexColor(Colors::POSITIVE);
+        }
+        const float borderWidth = (enabled && selected ? 1.5F : 1.0F) * scale;
+        draw->AddRectFilled(origin, cardMax, ImGui::GetColorU32(fill), rounding);
+        draw->AddRect(origin, cardMax, ImGui::GetColorU32(border), rounding, 0, borderWidth);
+
+        const float opacity = enabled ? 1.0F : 0.45F;
+        ImFont *font = ImGui::GetFont();
+        const float fontSize = ImGui::GetFontSize();
+        const ImVec2 titlePos(origin.x + padding, origin.y + padding);
+        const ImVec2 bodyPos(titlePos.x, titlePos.y + titleHeight + gap);
+        draw->AddText(font, fontSize, titlePos, ImGui::GetColorU32(ImGuiCol_Text, opacity), title, nullptr, textWidth);
+        draw->AddText(font, fontSize, bodyPos, ImGui::GetColorU32(ImGuiCol_TextDisabled, opacity), body, nullptr, textWidth);
+        return pressed;
+    }
+
     bool NoticeCard(const Tone tone, const char *title, const char *body, const char *buttonLabel) {
         if (title == nullptr || title[0] == '\0') {
             return false;

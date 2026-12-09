@@ -16,9 +16,9 @@
 namespace CoreDeck::Platform {
     void SetLocalesDirectory(std::string directory);
 
-    void SetLanguage(const std::string &preference);
+    void SetLanguage(const std::string &setting);
 
-    std::string LanguagePreference();
+    std::string LanguageSetting();
 
     std::string ActiveLanguage();
 

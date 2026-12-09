@@ -47,7 +47,7 @@ body:
         - label: Emulator control or options
         - label: Storage
         - label: Health Check, SDK setup, or onboarding
-        - label: JDK or Preferences
+        - label: JDK or Settings
         - label: ADB
         - label: APK Analyzer or APK Signer
         - label: Java Keytool or Java Jar Signer

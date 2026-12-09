@@ -156,7 +156,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     config.Preferences->AutoScroll = false;
     config.Preferences->CloseBehavior = static_cast<int>(CloseBehavior::CloseToTray);
     config.Preferences->CrashReportingEnabled = false;
-    config.Preferences->Theme = static_cast<int>(ThemePreference::Dark);
+    config.Preferences->Theme = static_cast<int>(ThemeMode::Dark);
     config.Preferences->Language = "ar";
     config.Ui->Panels->ShowAvdList = false;
     config.Ui->Avd->SortMode = 2;
@@ -172,6 +172,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     REQUIRE(json.find("\"environment\"") != std::string::npos);
     REQUIRE(json.find("\"sdk_path\":\"/sdk\"") != std::string::npos);
     REQUIRE(json.find("\"jdk_path\":\"/jdk\"") != std::string::npos);
+    REQUIRE(json.find("\"preferences\":{") != std::string::npos);
     REQUIRE(json.find("\"onboarding_initialized\":true") != std::string::npos);
     REQUIRE(json.find("\"auto_scroll\":false") != std::string::npos);
     REQUIRE(json.find("\"close_behavior\":2") != std::string::npos);
@@ -194,7 +195,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     REQUIRE_FALSE(loaded.Preferences->AutoScroll.value());
     REQUIRE(loaded.Preferences->CloseBehavior.value() == static_cast<int>(CloseBehavior::CloseToTray));
     REQUIRE_FALSE(loaded.Preferences->CrashReportingEnabled.value());
-    REQUIRE(loaded.Preferences->Theme.value() == static_cast<int>(ThemePreference::Dark));
+    REQUIRE(loaded.Preferences->Theme.value() == static_cast<int>(ThemeMode::Dark));
     REQUIRE(loaded.Preferences->Language.value() == "ar");
     REQUIRE_FALSE(loaded.Ui->Panels->ShowAvdList.value());
     REQUIRE(loaded.Ui->Avd->SortMode.value() == 2);
@@ -223,7 +224,7 @@ TEST_CASE("settings.json migrates into nested config.json", "[app_config]") {
     REQUIRE_FALSE(config.Preferences->CrashReportingEnabled.value());
     REQUIRE_FALSE(config.Preferences->CheckForUpdatesOnLaunch.value());
     REQUIRE(config.Preferences->IncludeBetaReleases.value());
-    REQUIRE(config.Preferences->Theme.value() == static_cast<int>(ThemePreference::Light));
+    REQUIRE(config.Preferences->Theme.value() == static_cast<int>(ThemeMode::Light));
     REQUIRE(config.Preferences->Language.value() == "ar");
     REQUIRE_FALSE(config.Ui->Panels->ShowAvdList.value());
     REQUIRE_FALSE(config.Ui->Panels->ShowOptions.value());

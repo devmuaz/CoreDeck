@@ -1317,7 +1317,7 @@ namespace CoreDeck::Gui {
                     Platform::Tr("Keytool creates and reads keystores with the JDK's keytool."),
                     Platform::Tr("Choose a JDK...")
                 )) {
-                OpenPreferencesDialog(context, true);
+                OpenSettingsDialog(context, true);
             }
         }
 

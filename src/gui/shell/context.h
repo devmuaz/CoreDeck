@@ -68,7 +68,7 @@ namespace CoreDeck::Gui {
             bool CrashReportingEnabled = true;
             bool CheckForUpdatesOnLaunch = true;
             bool IncludeBetaReleases = false;
-            App::ThemePreference Theme = App::ThemePreference::System;
+            App::ThemeMode Theme = App::ThemeMode::System;
             std::string Language;
         } Prefs;
 
@@ -140,10 +140,10 @@ namespace CoreDeck::Gui {
                 LicenseNotice Notice;
             } AcceptLicenses;
 
-            struct Preferences {
+            struct Settings {
                 bool Open = false;
                 bool OpenToJava = false;
-            } Preferences;
+            } Settings;
 
             struct Update {
                 bool Open = false;
@@ -191,10 +191,10 @@ namespace CoreDeck::Gui {
         context.Dialogs.WipeData.Open = true;
     }
 
-    inline void OpenPreferencesDialog(Context &context, const bool javaSection = false) {
-        context.Dialogs.Preferences.Open = true;
+    inline void OpenSettingsDialog(Context &context, const bool javaSection = false) {
+        context.Dialogs.Settings.Open = true;
         if (javaSection) {
-            context.Dialogs.Preferences.OpenToJava = true;
+            context.Dialogs.Settings.OpenToJava = true;
         }
     }
 

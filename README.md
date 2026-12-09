@@ -65,11 +65,11 @@
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="media/screenshots/preferences.png" alt="Preferences" width="400" height="322" />
+      <img src="media/screenshots/settings.png" alt="Settings" width="400" height="322" />
       <br />
-      <strong>Preferences</strong>
+      <strong>Settings</strong>
       <br />
-      <em>Point CoreDeck at a JDK and the SDK</em>
+      <em>Configure app behavior, the Android SDK, and Java</em>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="media/screenshots/sdk-health-check.png" alt="Health Check" width="400" height="322" />
@@ -154,7 +154,7 @@ Each release artifact ships with a matching `.sha256` checksum for download veri
 ## Requirements
 
 - **Android SDK** with `emulator`, `avdmanager`, `sdkmanager`, `apkanalyzer`, and build-tools (`apksigner`, `zipalign`) available. CoreDeck can install these for you from the onboarding wizard, or you can use an existing SDK (for example one installed via Android Studio).
-- **JDK 17+** — the `avdmanager`, `sdkmanager`, and `keytool` command-line tools are Java programs and require JDK 17 or newer. CoreDeck auto-detects a suitable JDK (including the one bundled with Android Studio) and lets you select a specific one under **Preferences, Java (JDK)** if your system default is older.
+- **JDK 17+** — the `avdmanager`, `sdkmanager`, and `keytool` command-line tools are Java programs and require JDK 17 or newer. CoreDeck auto-detects a suitable JDK (including the one bundled with Android Studio) and lets you select a specific one under **Settings, Java (JDK)** if your system default is older.
 - **OS:** Windows 10/11, macOS 12+ (Apple Silicon and Intel), or a recent Linux distribution.
 
 ## Build from source
@@ -172,7 +172,7 @@ an SDK at all, choose **Install SDK...** and CoreDeck will download it for you.
 Yes. When no SDK is found, the onboarding wizard offers to install one. CoreDeck downloads Google's official command-line tools archive (verified against a pinned SHA-256), extracts it to a folder you choose, accepts the SDK licenses, and then installs `platform-tools`, `emulator`, and `build-tools` with `sdkmanager`. A **JDK 17 or newer** must already be present, since the command-line tools are Java programs — the wizard asks you to pick one if none is detected. The install is self-contained: CoreDeck remembers the location for itself and never modifies your `PATH`, `ANDROID_HOME`, or `JAVA_HOME`.
 
 **Creating AVDs or installing system images fails, or nothing happens.**
-`avdmanager` and `sdkmanager` require **JDK 17 or newer**. If your default `java` is older (e.g. JDK 8/1.8), these tools fail even when the SDK is fine. CoreDeck warns you when it detects an incompatible JDK — open **Preferences, Java (JDK)** and point it at a compatible JDK (the one bundled with Android Studio works well). CoreDeck runs the tools with that JDK via `JAVA_HOME` without changing your global default.
+`avdmanager` and `sdkmanager` require **JDK 17 or newer**. If your default `java` is older (e.g. JDK 8/1.8), these tools fail even when the SDK is fine. CoreDeck warns you when it detects an incompatible JDK — open **Settings, Java (JDK)** and point it at a compatible JDK (the one bundled with Android Studio works well). CoreDeck runs the tools with that JDK via `JAVA_HOME` without changing your global default.
 
 **An emulator won't launch / boots forever.**
 Make sure the matching system image is installed and that hardware acceleration is enabled (HAXM/Hyper-V on Windows,

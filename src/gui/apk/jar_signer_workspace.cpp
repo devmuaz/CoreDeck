@@ -737,7 +737,7 @@ namespace CoreDeck::Gui {
                     Platform::Tr("Java Jar Signer signs and verifies archives with the JDK's jarsigner."),
                     Platform::Tr("Choose a JDK...")
                 )) {
-                OpenPreferencesDialog(context, true);
+                OpenSettingsDialog(context, true);
             }
         }
     }

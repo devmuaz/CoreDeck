@@ -63,7 +63,7 @@ the phone and accept the USB debugging key.
 ## Logcat
 
 **Start** runs a streaming logcat and keeps the view pinned to new lines when
-auto-scroll is on in Preferences. **Stop** ends that stream only. The lines already
+auto-scroll is on in Settings. **Stop** ends that stream only. The lines already
 captured stay in the viewer.
 
 The priority menu is the logcat filter `*:V` through `*:F`. The buffer menu is

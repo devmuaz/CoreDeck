@@ -16,7 +16,7 @@ namespace CoreDeck::App {
     constexpr int CONFIG_SCHEMA_VERSION = 2;
     constexpr int RECENT_APK_LIMIT = 4;
 
-    enum class ThemePreference : uint8_t {
+    enum class ThemeMode : uint8_t {
         System = 0,
         Dark = 1,
         Light = 2,
@@ -44,7 +44,7 @@ namespace CoreDeck::App {
         rfl::Rename<"crash_reporting_enabled", bool> CrashReportingEnabled = true;
         rfl::Rename<"check_for_updates_on_launch", bool> CheckForUpdatesOnLaunch = true;
         rfl::Rename<"include_beta_releases", bool> IncludeBetaReleases = false;
-        rfl::Rename<"theme", int> Theme = static_cast<int>(ThemePreference::System);
+        rfl::Rename<"theme", int> Theme = static_cast<int>(ThemeMode::System);
         rfl::Rename<"language", std::string> Language;
     };
 

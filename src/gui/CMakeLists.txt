@@ -22,15 +22,15 @@ add_library(coredeck_gui STATIC
     home/install_image_dialog.cpp
     home/skin_dialog.cpp
     home/storage_dialog.cpp
-    preferences/preferences_android_sdk_section.cpp
-    preferences/preferences_dialog.cpp
-    preferences/preferences_general_section.cpp
-    preferences/preferences_java_section.cpp
     sdk/accept_licenses_dialog.cpp
     sdk/health_check_banner.cpp
     sdk/health_check_dialog.cpp
     sdk/jdk_download_section.cpp
     sdk/onboarding_screen.cpp
+    settings/settings_android_sdk_section.cpp
+    settings/settings_dialog.cpp
+    settings/settings_general_section.cpp
+    settings/settings_java_section.cpp
     shell/about_dialog.cpp
     shell/application.cpp
     shell/devices_menu.cpp

@@ -148,7 +148,7 @@ namespace CoreDeck::Gui {
         };
 
         ColorScheme g_Scheme = ColorScheme::Dark;
-        App::ThemePreference g_Preference = App::ThemePreference::Dark;
+        App::ThemeMode g_ThemeMode = App::ThemeMode::Dark;
         int g_ProbeTicket = 0;
         int g_LaunchedTicket = 0;
         bool g_ProbeInFlight = false;
@@ -396,7 +396,7 @@ namespace CoreDeck::Gui {
 #endif
 
         bool PublishSystemScheme(const bool dark) {
-            if (g_Preference != App::ThemePreference::System) {
+            if (g_ThemeMode != App::ThemeMode::System) {
                 return false;
             }
             return ApplyResolvedScheme(dark ? ColorScheme::Dark : ColorScheme::Light);
@@ -443,20 +443,20 @@ namespace CoreDeck::Gui {
         return g_Scheme == ColorScheme::Light;
     }
 
-    void SetThemePreference(const App::ThemePreference preference) {
-        g_Preference = preference;
+    void SetThemeMode(const App::ThemeMode mode) {
+        g_ThemeMode = mode;
         ++g_ProbeTicket;
         NextProbe() = std::chrono::steady_clock::now() + std::chrono::seconds(1);
 
-        if (preference == App::ThemePreference::System) {
+        if (mode == App::ThemeMode::System) {
             ApplyResolvedScheme(SystemPrefersDarkAppearance() ? ColorScheme::Dark : ColorScheme::Light);
             return;
         }
-        ApplyResolvedScheme(preference == App::ThemePreference::Light ? ColorScheme::Light : ColorScheme::Dark);
+        ApplyResolvedScheme(mode == App::ThemeMode::Light ? ColorScheme::Light : ColorScheme::Dark);
     }
 
     bool SyncSystemColorScheme() {
-        if (g_Preference != App::ThemePreference::System) {
+        if (g_ThemeMode != App::ThemeMode::System) {
             return false;
         }
 

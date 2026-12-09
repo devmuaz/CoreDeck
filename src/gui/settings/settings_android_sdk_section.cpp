@@ -8,11 +8,11 @@
 
 #include "imgui.h"
 
-#include "gui/preferences/preferences_android_sdk_section.h"
+#include "gui/settings/settings_android_sdk_section.h"
 #include "app/app_config.h"
 #include "core/sdk/jdk.h"
 #include "core/sdk/sdk.h"
-#include "gui/preferences/preferences_dialog.h"
+#include "gui/settings/settings_dialog.h"
 #include "gui/shell/application.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
@@ -61,7 +61,7 @@ namespace CoreDeck::Gui {
         }
     }
 
-    void PollPreferencesAndroidSdkSection(Context &context) {
+    void PollSettingsAndroidSdkSection(Context &context) {
         SdkPathJob &job = PathJob();
         if (!job.Future.valid()) {
             return;
@@ -82,16 +82,19 @@ namespace CoreDeck::Gui {
         PersistAppConfig(context);
     }
 
-    void BuildPreferencesAndroidSdkSection(const Context &context, char *sdkPathBuffer, const size_t bufferSize) {
+    void BuildSettingsAndroidSdkSection(const Context &context, char *sdkPathBuffer, const size_t bufferSize) {
         if (const std::optional<std::string> &pending = PendingSdkPath()) {
             CopyToBuffer(sdkPathBuffer, bufferSize, *pending);
             PendingSdkPath().reset();
         }
 
-        PreferencesSectionHeader(Platform::Tr("Android SDK"), Platform::Tr("Where CoreDeck looks for the emulator and command-line tools."));
+        SettingsSectionHeader(
+            Platform::Tr("Android SDK"),
+            Platform::Tr("Choose where CoreDeck looks for Android tools.")
+        );
 
         const std::string pathStr = PathPicker(
-            "##SdkPrefs",
+            "##SdkSettings",
             Platform::Tr("SDK root"),
             Platform::Tr("Path to Android SDK"),
             Platform::Tr("Select Android SDK directory"),

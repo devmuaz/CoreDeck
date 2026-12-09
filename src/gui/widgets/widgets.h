@@ -144,6 +144,8 @@ namespace CoreDeck::Gui {
 
     void StatusBar(Tone tone, const char *message);
 
+    bool ChoiceCard(const char *id, const char *title, const char *body, float width, bool selected, bool enabled);
+
     bool NoticeCard(Tone tone, const char *title, const char *body = nullptr, const char *buttonLabel = nullptr);
 
     void CenteredMessage(const char *title, const char *subtitle = nullptr, const char *titleColor = nullptr);

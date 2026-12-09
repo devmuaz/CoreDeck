@@ -119,7 +119,7 @@ namespace CoreDeck::Gui {
 
     bool IsLightColorScheme();
 
-    void SetThemePreference(App::ThemePreference preference);
+    void SetThemeMode(App::ThemeMode mode);
 
     bool SyncSystemColorScheme();
 

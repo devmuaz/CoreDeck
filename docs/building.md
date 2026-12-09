@@ -71,7 +71,7 @@ The first build compiles the bundled dependencies, including sentry-native, Dear
 
 Core and App do not include each other. The executable is `src/main.cpp` and links only `coredeck_gui`. A call names the layer: `Platform::JoinPaths`, `Core::SignApk`, `App::LoadAppConfig`.
 
-Folders name the area a person sees: `gui/shell/`, `gui/home/`, `gui/adb/`, `gui/apk/`, `gui/sdk/`, `gui/preferences/`, and `gui/widgets/` for controls with no feature knowledge. No two files under `src/` share a name. These file names are banned because they say nothing: `utilities`, `helpers`, `common`, `misc`.
+Folders name the area a person sees: `gui/shell/`, `gui/home/`, `gui/adb/`, `gui/apk/`, `gui/sdk/`, `gui/settings/`, and `gui/widgets/` for controls with no feature knowledge. No two files under `src/` share a name. These file names are banned because they say nothing: `utilities`, `helpers`, `common`, `misc`.
 
 A GUI feature file ends with the kind of thing it is:
 
@@ -93,7 +93,7 @@ Includes are rooted at `src/` (`#include "gui/widgets/widgets.h"`), never `../`.
 
 Namespaces follow the libraries: `CoreDeck::Platform`, `Core`, `App`, and `Gui`. A feature folder may use `Gui::<Folder>` (such as `Gui::Adb`) for helpers shared by its own files. Entry points stay in `Gui`. Helpers used by one file stay in an anonymous namespace.
 
-`Context` is grouped by kind. `Host` holds services, `Prefs` holds preferences, and `Shell` holds the screen, the active workspace, the native window, and panel visibility. `Workspaces` holds each feature's state (`Home`, `Adb`, `ApkAnalyzer`, `ApkSigner`, `JarSigner`, `Keytool`). `Dialogs` holds each dialog, and a dialog opens only through its `Open…Dialog` function: `context.Dialogs.About.Open` is set by `OpenAboutDialog`. Window titles, `###` widget ids, and `config.json` keys stay stable when a file moves.
+`Context` is grouped by kind. `Host` holds services, `Prefs` holds the user's choices, and `Shell` holds the screen, the active workspace, the native window, and panel visibility. `Workspaces` holds each feature's state (`Home`, `Adb`, `ApkAnalyzer`, `ApkSigner`, `JarSigner`, `Keytool`). `Dialogs` holds each dialog, and a dialog opens only through its `Open…Dialog` function: `context.Dialogs.About.Open` is set by `OpenAboutDialog`. Window titles, `###` widget ids, and `config.json` keys stay stable when a file moves.
 
 ## Why Ninja
 

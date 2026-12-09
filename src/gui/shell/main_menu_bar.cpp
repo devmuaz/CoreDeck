@@ -90,8 +90,8 @@ namespace CoreDeck::Gui {
 
         if (ImGui::BeginMainMenuBar()) {
             if (RoundedBeginMenu(Platform::Tr("File"))) {
-                if (RoundedMenuItem(IconWithLabel(Icons::GEAR, Platform::Tr("Preferences...")).c_str())) {
-                    OpenPreferencesDialog(context);
+                if (RoundedMenuItem(IconWithLabel(Icons::GEAR, Platform::Tr("Settings...")).c_str())) {
+                    OpenSettingsDialog(context);
                 }
                 ImGui::Separator();
                 if (RoundedMenuItem(IconWithLabel(Icons::POWER_OFF, Platform::Tr("Quit")).c_str())) {

@@ -2,6 +2,7 @@
 // Created by AbdulMuaz Aqeel on 04/04/2026.
 //
 
+#include "app/app_config_types.h"
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -62,7 +63,7 @@ extern "C" id glfwGetCocoaWindow(GLFWwindow *window);
 #include "gui/home/create_avd_dialog.h"
 #include "gui/home/install_image_dialog.h"
 #include "gui/home/storage_dialog.h"
-#include "gui/preferences/preferences_dialog.h"
+#include "gui/settings/settings_dialog.h"
 #include "gui/sdk/health_check_banner.h"
 #include "gui/sdk/health_check_dialog.h"
 #include "gui/sdk/onboarding_screen.h"
@@ -93,15 +94,15 @@ namespace CoreDeck::Gui {
             }
 
             return SimpleDialog({
-                .Id = "QuitCoreDeckDialog",
-                .IsOpen = context.Dialogs.Quit.Open,
-                .Title = Platform::Tr("Quit CoreDeck?"),
-                .Message = Platform::Tr("Quitting CoreDeck will stop the AVDs that are still running."),
-                .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Quit"),
-                .CancelButtonTitle = Platform::Tr("Keep Open"),
-                .Tone = Tone::Negative,
-                .CloseOnConfirm = true,
-            }) == DialogResult::Confirmed;
+                       .Id = "QuitCoreDeckDialog",
+                       .IsOpen = context.Dialogs.Quit.Open,
+                       .Title = Platform::Tr("Quit CoreDeck?"),
+                       .Message = Platform::Tr("Quitting CoreDeck will stop the AVDs that are still running."),
+                       .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Quit"),
+                       .CancelButtonTitle = Platform::Tr("Keep Open"),
+                       .Tone = Tone::Negative,
+                       .CloseOnConfirm = true,
+                   }) == DialogResult::Confirmed;
         }
     }
 
@@ -266,7 +267,7 @@ namespace CoreDeck::Gui {
             BuildAvdLogsPanel(m_Context);
         }
         BuildAboutDialog(m_Context, static_cast<ImTextureID>(m_AppIconTexture));
-        BuildPreferencesDialog(m_Context);
+        BuildSettingsDialog(m_Context);
         BuildUpdateDialog(m_Context);
         BuildCreateAvdDialog(m_Context);
         if (!m_Context.Dialogs.CreateAvd.Open) {
@@ -684,10 +685,16 @@ namespace CoreDeck::Gui {
     void ApplyAppConfigToContext(Context &context, const App::AppConfig &config) {
         context.Prefs.AutoScroll = config.Preferences->AutoScroll.value();
         const int closeBehavior = config.Preferences->CloseBehavior.value();
-        context.Prefs.CloseBehavior = closeBehavior >= static_cast<int>(App::CloseBehavior::ExitImmediately) &&
-                                               closeBehavior <= static_cast<int>(App::CloseBehavior::CloseToTray)
-                                           ? static_cast<App::CloseBehavior>(closeBehavior)
-                                           : App::CloseBehavior::ConfirmBeforeClosing;
+        const int exitImmediately = static_cast<int>(App::CloseBehavior::ExitImmediately);
+        const int closeToTray = static_cast<int>(App::CloseBehavior::CloseToTray);
+        const bool isValidCloseBehavior = closeBehavior >= exitImmediately && closeBehavior <= closeToTray;
+
+        if (isValidCloseBehavior) {
+            context.Prefs.CloseBehavior = static_cast<App::CloseBehavior>(closeBehavior);
+        } else {
+            context.Prefs.CloseBehavior = App::CloseBehavior::ConfirmBeforeClosing;
+        }
+
         context.Prefs.CrashReportingEnabled = config.Preferences->CrashReportingEnabled.value();
         context.Prefs.CheckForUpdatesOnLaunch = config.Preferences->CheckForUpdatesOnLaunch.value();
         context.Prefs.IncludeBetaReleases = config.Preferences->IncludeBetaReleases.value();
@@ -702,13 +709,15 @@ namespace CoreDeck::Gui {
         context.Workspaces.Home.Catalog.SortAscending = config.Ui->Avd->SortAscending.value();
 
         const int theme = config.Preferences->Theme.value();
-        const auto preference = theme >= static_cast<int>(App::ThemePreference::System) &&
-                                        theme <= static_cast<int>(App::ThemePreference::Light)
-                                    ? static_cast<App::ThemePreference>(theme)
-                                    : App::ThemePreference::System;
-        context.Prefs.Theme = preference;
+        const int systemTheme = static_cast<int>(App::ThemeMode::System);
+        const int lightTheme = static_cast<int>(App::ThemeMode::Light);
+        const int darkTheme = static_cast<int>(App::ThemeMode::Dark);
+        const bool isValidTheme = theme >= systemTheme && theme <= darkTheme;
+        const auto mode = isValidTheme ? static_cast<App::ThemeMode>(theme) : App::ThemeMode::System;
+
+        context.Prefs.Theme = mode;
         context.Prefs.Language = config.Preferences->Language.value();
-        SetThemePreference(preference);
+        SetThemeMode(mode);
     }
 
     void ApplyWindowChrome(GLFWwindow *window) {

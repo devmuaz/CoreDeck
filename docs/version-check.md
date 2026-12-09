@@ -7,7 +7,7 @@ The comparison lives in `CompareSemanticVersion` (`src/app/version_check.cpp`). 
 
 On startup, when **Check for updates on launch** is enabled, and again from **Check for Updates...**, the app calls `QueryRemoteNewerVersion`.
 
-**Include beta releases** in **Preferences → General** is off until the user turns it on. While it is off, the check requests GitHub's latest stable release:
+**Include beta releases** in **Settings → General** is off until the user turns it on. While it is off, the check requests GitHub's latest stable release:
 
 `https://api.github.com/repos/devmuaz/CoreDeck/releases/latest`
 
@@ -101,7 +101,7 @@ Text after the first `+` is removed before any of this runs, so build metadata n
 
 The comparison above is what the function does with two tags. Which tag reaches the dialog depends on **Include beta releases**.
 
-With the preference off, the dialog receives the tag from `/releases/latest`.
+With the setting off, the dialog receives the tag from `/releases/latest`.
 
 | Installed | Newest published tag | What GitHub returns | Prompt |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ With the preference off, the dialog receives the tag from `/releases/latest`.
 | `v0.14.0` | `v0.14.0-beta.1` | `v0.14.0` | no |
 | `v0.14.1` | `v0.14.0` | `v0.14.0` | no |
 
-With the preference on, the dialog receives the greatest published tag in the releases list. A beta is offered when it compares greater than the installed version and greater than every other published tag in that list.
+With the setting on, the dialog receives the greatest published tag in the releases list. A beta is offered when it compares greater than the installed version and greater than every other published tag in that list.
 
 | Installed | Greatest published tag | Prompt |
 | --- | --- | --- |
@@ -124,7 +124,7 @@ With the preference on, the dialog receives the greatest published tag in the re
 | `v0.15.0-beta.2` | `v0.15.0-beta.1` | no |
 | `v0.14.9` | `v0.15.0-beta.1`, while stable `v0.14.5` is also published | yes |
 
-The stable tag of a version still reaches people who leave the preference off, and people who turn it on.
+The stable tag of a version still reaches people who leave the setting off, and people who turn it on.
 
 ## Tags that parse and still compare wrong
 

@@ -88,7 +88,7 @@ namespace CoreDeck::Gui {
                     break;
                 case Core::HealthFix::ConfigureJdk:
                     CloseDialog(context);
-                    OpenPreferencesDialog(context, true);
+                    OpenSettingsDialog(context, true);
                     break;
                 case Core::HealthFix::AcceptLicenses:
                     OpenAcceptLicensesDialog(context);

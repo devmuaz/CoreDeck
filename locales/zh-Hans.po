@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-09 03:19+0300\n"
+"POT-Creation-Date: 2026-12-09 09:03+0300\n"
 "PO-Revision-Date: 2026-09-29 19:30+0300\n"
 "Last-Translator: CoreDeck contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -113,7 +113,7 @@ msgstr "模拟"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/avd/emulator_options.cpp:95
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:216
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:273
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:252
 msgid "None"
 msgstr "无"
 
@@ -657,8 +657,8 @@ msgstr "相机"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/avd/emulator_options.h:31
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_logcat_tab.cpp:42
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:76
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:122
 msgid "System"
 msgstr "系统"
 
@@ -737,7 +737,7 @@ msgid "avdmanager, sdkmanager, and apkanalyzer are available."
 msgstr "avdmanager、sdkmanager 和 apkanalyzer 均可用。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/health_check.cpp:225
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:340
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:327
 msgid ""
 "No JDK detected. The command-line tools will use whatever 'java' is on your "
 "PATH."
@@ -748,7 +748,7 @@ msgid "an unknown Java version"
 msgstr "未知的 Java 版本"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/health_check.cpp:232
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:837
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:777
 #, c++-format
 msgid "Found {0}, which is older than JDK {1}."
 msgstr "找到 {0}，低于 JDK {1}。"
@@ -892,7 +892,7 @@ msgid "OpenJDK"
 msgstr "OpenJDK"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/jdk.cpp:539
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:283
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:257
 msgid "Java"
 msgstr "Java"
 
@@ -923,8 +923,8 @@ msgid "Not enough free disk space for this install."
 msgstr "可用磁盘空间不足以完成此次安装。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/sdk_bootstrap.cpp:244
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:554
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1090
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:494
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1030
 msgid "Google does not publish command-line tools for this platform."
 msgstr "Google 未为此平台发布命令行工具。"
 
@@ -1554,9 +1554,9 @@ msgstr "清除"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:440
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/skin_dialog.cpp:140
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/accept_licenses_dialog.cpp:75
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:940
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1109
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1112
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:880
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1049
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1052
 msgid "Cancel"
 msgstr "取消"
 
@@ -1641,7 +1641,7 @@ msgstr "选择 APK 文件..."
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:512
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:531
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:964
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:339
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:279
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:306
 msgid "Browse..."
 msgstr "浏览..."
@@ -2017,9 +2017,9 @@ msgstr "正在分析 {0}"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:976
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:979
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:980
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:936
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:940
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:941
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:876
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:880
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:881
 msgid "Cancelling..."
 msgstr "正在取消..."
 
@@ -3287,7 +3287,7 @@ msgid "Checking licenses..."
 msgstr "正在检查许可..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:272
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/feedback.cpp:356
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/feedback.cpp:401
 msgid "Loading..."
 msgstr "正在加载..."
 
@@ -3344,8 +3344,8 @@ msgstr ""
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:418
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/accept_licenses_dialog.cpp:47
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:772
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1101
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:712
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1041
 msgid "View License Terms..."
 msgstr "查看许可条款..."
 
@@ -3355,10 +3355,10 @@ msgid "Recording acceptance with the SDK Manager..."
 msgstr "正在通过 SDK Manager 记录接受状态..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:432
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:781
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:790
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1110
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1118
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:721
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:730
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1050
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1058
 msgid "Agree & Install"
 msgstr "同意并安装"
 
@@ -3417,7 +3417,8 @@ msgstr "移除映像"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:657
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/storage_dialog.cpp:159
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/health_check_dialog.cpp:263
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:975
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:915
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:235
 msgid "Close"
 msgstr "关闭"
 
@@ -3497,282 +3498,6 @@ msgstr "明细"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/storage_dialog.cpp:155
 msgid "Refreshing..."
 msgstr "正在刷新..."
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:91
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:36
-msgid "Android SDK"
-msgstr "Android SDK"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:91
-msgid "Where CoreDeck looks for the emulator and command-line tools."
-msgstr "CoreDeck 查找模拟器和命令行工具的位置。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:95
-msgid "SDK root"
-msgstr "SDK 根目录"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:96
-msgid "Path to Android SDK"
-msgstr "Android SDK 路径"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:97
-msgid "Select Android SDK directory"
-msgstr "选择 Android SDK 目录"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:105
-msgid "Valid Android SDK path."
-msgstr "有效的 Android SDK 路径。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:109
-msgid "Not a valid SDK (need emulator and cmdline-tools with avdmanager)."
-msgstr ""
-"不是有效的 SDK（需要 emulator，以及带有 avdmanager 的 cmdline-tools）。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:115
-msgid "Leave empty to auto-detect from ANDROID_HOME or default install paths."
-msgstr "留空即可从 ANDROID_HOME 或默认安装路径自动检测。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:127
-msgid "Apply SDK Path"
-msgstr "应用 SDK 路径"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:132
-msgid "Fix the path or validation errors before applying."
-msgstr "应用前请修正路径或验证错误。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:136
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:405
-msgid "Use Default Discovery"
-msgstr "使用默认检测"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_android_sdk_section.cpp:141
-msgid ""
-"Forget the saved override and detect the SDK from ANDROID_HOME / default "
-"paths."
-msgstr "放弃已保存的覆盖路径，并从 ANDROID_HOME 或默认路径检测 SDK。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:35
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:172
-msgid "General"
-msgstr "通用"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:37
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:325
-msgid "Java (JDK)"
-msgstr "Java (JDK)"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:113
-msgid "Preferences"
-msgstr "偏好设置"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
-msgid "Dark"
-msgstr "深色"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
-msgid "Light"
-msgstr "浅色"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:56
-msgid "Appearance"
-msgstr "外观"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:57
-msgid "Follow the system appearance, or keep CoreDeck dark or light."
-msgstr "跟随系统外观，或让 CoreDeck 保持深色或浅色。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:111
-msgid "Language"
-msgstr "语言"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:112
-msgid "Follow the system language, or choose one for CoreDeck."
-msgstr "跟随系统语言，或为 CoreDeck 选择一种语言。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:133
-msgid "Exit Immediately"
-msgstr "立即退出"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:134
-msgid "Close the window to quit CoreDeck and stop its running AVDs."
-msgstr "关闭窗口时退出 CoreDeck，并停止由它启动且仍在运行的 AVD。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:138
-msgid "Confirm Before Closing"
-msgstr "关闭前确认"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:139
-msgid "Ask before quitting when CoreDeck has running AVDs."
-msgstr "CoreDeck 有 AVD 正在运行时，退出前请求确认。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:143
-msgid "Close to Tray"
-msgstr "关闭到系统托盘"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:144
-msgid ""
-"Keep AVDs running when CoreDeck moves to the tray. If the tray is "
-"unavailable, minimize the window."
-msgstr ""
-"CoreDeck 移入系统托盘后，AVD 会继续运行。系统托盘不可用时，将窗口最小化。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:159
-msgid "When Closing the Window"
-msgstr "关闭窗口时"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:172
-msgid "Appearance, language, and behavior while you work with AVDs."
-msgstr "使用 AVD 时的外观、语言和行为。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:195
-msgid "Enable Auto-Scrolling"
-msgstr "启用输出日志自动滚动"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:196
-msgid "Keep the log view pinned to the most recent line as new output arrives."
-msgstr "有新输出时，将日志视图固定在最新一行。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:206
-msgid "Opt-In to Crash Reporting"
-msgstr "选择发送崩溃报告"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:207
-msgid "Share anonymous crash reports and error diagnostics (Restart Required)."
-msgstr "分享匿名崩溃报告和错误诊断（需要重启）。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:217
-msgid "Check for Updates on Launch"
-msgstr "启动时检查更新"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:218
-msgid "Look for a new CoreDeck release when the app starts."
-msgstr "应用启动时查找新的 CoreDeck 版本。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:228
-msgid "Include Beta Releases"
-msgstr "包含测试版"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:229
-msgid "Also look for newer beta releases when checking for updates."
-msgstr "检查更新时也查找较新的 Beta 版本。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:209
-msgid "Installed on this Windows"
-msgstr "此 Windows 上已安装"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:211
-msgid "Installed on this macOS"
-msgstr "此 macOS 上已安装"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:213
-msgid "Installed on this Linux"
-msgstr "此 Linux 上已安装"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:215
-msgid "Installed on this Unix-like system"
-msgstr "此类 Unix 系统上已安装"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:219
-#, c++-format
-msgid "Select a JDK {0} or newer."
-msgstr "选择 JDK {0} 或更高版本。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:227
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:409
-msgid "Looking for installed JDKs..."
-msgstr "正在查找已安装的 JDK..."
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:231
-#, c++-format
-msgid "No JDK was found. Install JDK {0} separately, or choose a folder below."
-msgstr "未找到 JDK。请单独安装 JDK {0}，或在下方选择文件夹。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:252
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:424
-#, c++-format
-msgid "Older than JDK {0}. {1}"
-msgstr "低于 JDK {0}。{1}"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:254
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:426
-#, fuzzy, c++-format
-msgid "Missing the {0}. {1}"
-msgstr "正在使用 {0}。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:266
-msgid "Custom Path"
-msgstr "自定义路径"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:270
-msgid "Auto-Detected"
-msgstr "自动检测"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:279
-msgid "No JDK found at this location."
-msgstr "在此位置未找到 JDK。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:288
-#, c++-format
-msgid "{0} ({1})"
-msgstr "{0} ({1})"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:292
-#, c++-format
-msgid "{0} ({1}) - requires JDK {2} or newer."
-msgstr "{0}（{1}）- 需要 JDK {2} 或更高版本。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:326
-msgid ""
-"The Android command-line tools (avdmanager, sdkmanager) run on Java and "
-"require JDK 17 or newer. Point CoreDeck at a compatible JDK if your system "
-"default is older."
-msgstr ""
-"Android 命令行工具（avdmanager、sdkmanager）在 Java 上运行，需要 JDK 17 或更"
-"高版本。如果系统默认版本过低，请为 CoreDeck 指定兼容的 JDK。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:330
-msgid "Currently used"
-msgstr "当前使用"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:356
-msgid "JDK home"
-msgstr "JDK 主目录"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:357
-msgid "Path to a JDK home directory"
-msgstr "JDK 主目录路径"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:358
-msgid "Select JDK home directory"
-msgstr "选择 JDK 主目录"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:374
-msgid "Leave empty to auto-detect from JAVA_HOME or standard install paths."
-msgstr "留空即可从 JAVA_HOME 或标准安装路径自动检测。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:377
-msgid "No 'bin/java' found in this directory."
-msgstr "在此目录中未找到 bin/java。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:380
-msgid "This is the JDK CoreDeck is using."
-msgstr "这是 CoreDeck 正在使用的 JDK。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:384
-msgid "Click Apply to validate the Java version and use this JDK."
-msgstr "点击“应用”以验证 Java 版本并使用此 JDK。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:396
-msgid "Apply JDK Path"
-msgstr "应用 JDK 路径"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:401
-msgid "Choose a directory that contains bin/java before applying."
-msgstr "应用前请选择包含 bin/java 的目录。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_java_section.cpp:410
-msgid "Forget the saved JDK and detect it from JAVA_HOME / standard paths."
-msgstr "放弃已保存的 JDK，并从 JAVA_HOME 或标准路径重新检测。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/accept_licenses_dialog.cpp:41
 msgid ""
@@ -3928,251 +3653,267 @@ msgstr "下载 Oracle JDK..."
 msgid "Download Temurin JDK..."
 msgstr "下载 Temurin JDK..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:438
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:349
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:338
+msgid "Looking for installed JDKs..."
+msgstr "正在查找已安装的 JDK..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:364
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:177
+#, c++-format
+msgid "Older than JDK {0}. {1}"
+msgstr "低于 JDK {0}。{1}"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:366
+#, fuzzy, c++-format
+msgid "Missing the {0}. {1}"
+msgstr "正在使用 {0}。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:378
 #, c++-format
 msgid ""
 "No JDK was found. Install JDK {0} separately, then come back to this step."
 msgstr "未找到 JDK。请单独安装 JDK {0}，然后返回此步骤。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:505
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:445
 msgid "Welcome!"
 msgstr "欢迎！"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:505
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:445
 msgid "Your Android emulator command center."
 msgstr "您的 Android 模拟器控制中心。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:512
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:452
 msgid ""
 "CoreDeck helps you manage Android emulators faster and cleaner than the "
 "default tooling."
 msgstr "CoreDeck 帮助您比默认工具更快、更清爽地管理 Android 模拟器。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:520
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:523
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:460
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:463
 msgid "Get Started"
 msgstr "开始使用"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:541
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:481
 msgid "Set up the Android SDK"
 msgstr "设置 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:542
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:482
 msgid "CoreDeck runs the official emulator, avdmanager, and sdkmanager tools."
 msgstr "CoreDeck 运行官方模拟器、avdmanager 和 sdkmanager。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:551
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:491
 msgid "Install Android SDK Automatically"
 msgstr "自动安装 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:553
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:493
 msgid ""
 "Downloads Google's official command-line tools, platform-tools, build-tools, "
 "and emulator."
 msgstr "下载 Google 官方的命令行工具、platform-tools、build-tools 和模拟器。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:567
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:507
 msgid "Use Existing Android SDK"
 msgstr "使用现有的 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:568
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:508
 msgid ""
 "Point CoreDeck to an existing SDK directory (e.g., Android Studio "
 "installation)."
 msgstr "将 CoreDeck 指向现有的 SDK 目录（例如 Android Studio 的安装目录）。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:581
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:648
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:651
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:685
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:688
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:780
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:783
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:855
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:858
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:521
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:588
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:591
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:625
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:628
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:720
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:723
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:795
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:798
 msgid "Back"
 msgstr "返回"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:607
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:547
 msgid "Locate your Android SDK"
 msgstr "查找您的 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:608
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:548
 msgid ""
 "Choose the folder that contains emulator, avdmanager, and your system images."
 msgstr "选择包含 emulator、avdmanager 和系统映像的文件夹。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:615
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1043
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:555
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:983
 msgid "SDK location"
 msgstr "SDK 位置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:616
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:556
 msgid "e.g. /Users/you/Library/Android/sdk"
 msgstr "例如 /Users/you/Library/Android/sdk"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:617
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:557
 msgid "Select your Android SDK folder"
 msgstr "选择您的 Android SDK 文件夹"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:629
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:569
 msgid ""
 "Choose the folder containing your Android SDK (cmdline-tools, emulator, "
 "platform-tools, and so on)."
 msgstr ""
 "选择包含 Android SDK 的文件夹（cmdline-tools、emulator、platform-tools 等）。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:634
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:574
 msgid "Looks good. Found the Android emulator at this location."
 msgstr "看起来没问题。已在此位置找到 Android 模拟器。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:639
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:579
 msgid ""
 "Couldn't find the Android emulator here. Make sure this is your SDK root "
 "folder."
 msgstr "在此处未找到 Android 模拟器。请确认这是 SDK 根文件夹。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:649
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:656
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:686
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:693
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:589
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:596
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:626
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:633
 msgid "Continue"
 msgstr "继续"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:674
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:614
 #, c++-format
 msgid "The Android command-line tools run on Java. JDK {0} is recommended."
 msgstr "Android 命令行工具在 Java 上运行。建议使用 JDK {0}。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:677
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:617
 msgid "Select a JDK"
 msgstr "选择 JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:742
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:682
 msgid "Install Android SDK"
 msgstr "安装 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:747
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:687
 msgid "Install Location"
 msgstr "安装位置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:748
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:688
 msgid "SDK install folder"
 msgstr "SDK 安装文件夹"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:749
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:689
 msgid "Select where the Android SDK should be installed"
 msgstr "选择 Android SDK 的安装位置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:759
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:699
 #, c++-format
 msgid "Download: ~{0}  |  Free Space Recommended: {1}"
 msgstr "下载：约 {0}  |  建议可用空间：{1}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:770
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1099
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:710
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1039
 msgid "I accept the Android SDK Terms and Conditions"
 msgstr "我接受 Android SDK 条款和条件"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:809
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:749
 #, c++-format
 msgid ""
 "Choose a JDK {0} or newer so CoreDeck can run sdkmanager and avdmanager."
 msgstr "选择 JDK {0} 或更高版本，以便 CoreDeck 运行 sdkmanager 和 avdmanager。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:812
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:752
 msgid "Select a JDK folder"
 msgstr "选择 JDK 文件夹"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:817
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:757
 msgid "JDK location"
 msgstr "JDK 位置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:818
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:758
 msgid "Path to a JDK 17+ installation"
 msgstr "JDK 17 或更高版本的安装路径"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:819
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:759
 msgid "Select a JDK directory"
 msgstr "选择 JDK 目录"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:831
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:771
 msgid ""
 "Pick the folder that contains bin/java. Android Studio ships one under its "
 "jbr folder."
 msgstr ""
 "选择包含 bin/java 的文件夹。Android Studio 在其 jbr 文件夹中附带了一个。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:834
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:774
 msgid "No Java runtime was found in this folder."
 msgstr "在此文件夹中未找到 Java 运行时。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:846
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:786
 #, c++-format
 msgid "Found {0}."
 msgstr "已找到 {0}。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:856
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:863
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:796
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:803
 msgid "Use this JDK"
 msgstr "使用此 JDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:919
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:859
 msgid "Installing the Android SDK"
 msgstr "正在安装 Android SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:922
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:862
 msgid "Installing build-tools"
 msgstr "正在安装 build-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:925
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:865
 msgid "Installing platform-tools"
 msgstr "正在安装 platform-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:928
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:868
 msgid "Installing command-line tools"
 msgstr "正在安装命令行工具"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:960
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:900
 msgid "The installation didn't finish"
 msgstr "安装未完成"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:975
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:915
 msgid "Locate an SDK instead"
 msgstr "改为查找 SDK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:977
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:988
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:917
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:928
 msgid "Try again"
 msgstr "重试"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1031
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:971
 msgid "Install command-line tools"
 msgstr "安装命令行工具"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1032
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:972
 msgid ""
 "avdmanager and sdkmanager are missing. CoreDeck will download Google's "
 "official tools into this SDK."
 msgstr ""
 "缺少 avdmanager 和 sdkmanager。CoreDeck 会将 Google 官方工具下载到此 SDK。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1034
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:974
 msgid "Install platform-tools"
 msgstr "安装 platform-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1035
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:975
 msgid ""
 "adb is missing or unusable. CoreDeck will install Google's official platform-"
 "tools into this SDK."
 msgstr ""
 "adb 缺失或无法使用。CoreDeck 会把 Google 官方的 platform-tools 安装到此 SDK。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1037
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:977
 msgid "Install build-tools"
 msgstr "安装 build-tools"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1038
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:978
 msgid ""
 "aapt2, zipalign, or apksigner are missing. CoreDeck will install build-tools "
 "into this SDK so APK Analyzer and APK Signer can use them."
@@ -4180,33 +3921,267 @@ msgstr ""
 "缺少 aapt2、zipalign 或 apksigner。CoreDeck 会将 build-tools 安装到此 SDK，以"
 "便 APK 分析器和 APK 签名器使用它们。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1047
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:987
 msgid "No SDK folder is selected."
 msgstr "未选择 SDK 文件夹。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1058
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:998
 #, c++-format
 msgid "Download: ~{0}"
 msgstr "下载：约 {0}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1068
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1008
 msgid ""
 "The emulator and system images already in this folder are left in place."
 msgstr "此文件夹中已有的模拟器和系统映像会保留在原处。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1073
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1013
 #, c++-format
 msgid "Using {0}."
 msgstr "正在使用 {0}。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1079
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1019
 #, c++-format
 msgid "A JDK {0} or newer is required. You'll be asked for one next."
 msgstr "需要 JDK {0} 或更高版本。接下来会请您选择一个。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1089
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:1029
 msgid "sdkmanager is not in this SDK. Install the command-line tools first."
 msgstr "此 SDK 中没有 sdkmanager。请先安装命令行工具。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:92
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_dialog.cpp:82
+msgid "Android SDK"
+msgstr "Android SDK"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:93
+msgid "Choose where CoreDeck looks for Android tools."
+msgstr "选择 CoreDeck 查找 Android 工具的位置。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:98
+msgid "SDK root"
+msgstr "SDK 根目录"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:99
+msgid "Path to Android SDK"
+msgstr "Android SDK 路径"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:100
+msgid "Select Android SDK directory"
+msgstr "选择 Android SDK 目录"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:108
+msgid "Valid Android SDK path."
+msgstr "有效的 Android SDK 路径。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:112
+msgid "Not a valid SDK (need emulator and cmdline-tools with avdmanager)."
+msgstr ""
+"不是有效的 SDK（需要 emulator，以及带有 avdmanager 的 cmdline-tools）。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:118
+msgid "Leave empty to auto-detect from ANDROID_HOME or default install paths."
+msgstr "留空即可从 ANDROID_HOME 或默认安装路径自动检测。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:130
+msgid "Apply SDK Path"
+msgstr "应用 SDK 路径"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:135
+msgid "Fix the path or validation errors before applying."
+msgstr "应用前请修正路径或验证错误。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:139
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:359
+msgid "Use Default Discovery"
+msgstr "使用默认检测"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_android_sdk_section.cpp:144
+msgid ""
+"Forget the saved override and detect the SDK from ANDROID_HOME / default "
+"paths."
+msgstr "放弃已保存的覆盖路径，并从 ANDROID_HOME 或默认路径检测 SDK。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_dialog.cpp:61
+msgid "Settings"
+msgstr "设置"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_dialog.cpp:81
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:214
+msgid "General"
+msgstr "通用"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_dialog.cpp:83
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:299
+msgid "Java (JDK)"
+msgstr "Java (JDK)"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
+msgid "Dark"
+msgstr "深色"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
+msgid "Light"
+msgstr "浅色"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:102
+msgid "Appearance"
+msgstr "外观"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:103
+msgid "Follow the system appearance, or keep CoreDeck dark or light."
+msgstr "跟随系统外观，或让 CoreDeck 保持深色或浅色。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:149
+msgid "Language"
+msgstr "语言"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:150
+msgid "Follow the system language, or choose one for CoreDeck."
+msgstr "跟随系统语言，或为 CoreDeck 选择一种语言。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:171
+msgid "Exit Immediately"
+msgstr "立即退出"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:172
+msgid "Close the window to quit CoreDeck and stop its running AVDs."
+msgstr "关闭窗口时退出 CoreDeck，并停止由它启动且仍在运行的 AVD。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:176
+msgid "Confirm Before Closing"
+msgstr "关闭前确认"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:177
+msgid "Ask before quitting when CoreDeck has running AVDs."
+msgstr "CoreDeck 有 AVD 正在运行时，退出前请求确认。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:181
+msgid "Close to Tray"
+msgstr "关闭到系统托盘"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:182
+msgid ""
+"Keep AVDs running when CoreDeck moves to the tray. If the tray is "
+"unavailable, minimize the window."
+msgstr ""
+"CoreDeck 移入系统托盘后，AVD 会继续运行。系统托盘不可用时，将窗口最小化。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:197
+msgid "When Closing the Window"
+msgstr "关闭窗口时"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:215
+msgid "Customize CoreDeck's appearance and behavior."
+msgstr "自定义 CoreDeck 的外观和行为。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:231
+msgid "Enable Auto-Scrolling"
+msgstr "启用输出日志自动滚动"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:232
+msgid "Keep the log view pinned to the most recent line as new output arrives."
+msgstr "有新输出时，将日志视图固定在最新一行。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:240
+msgid "Opt-In to Crash Reporting"
+msgstr "选择发送崩溃报告"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:241
+msgid "Share anonymous crash reports and error diagnostics (Restart Required)."
+msgstr "分享匿名崩溃报告和错误诊断（需要重启）。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:249
+msgid "Check for Updates on Launch"
+msgstr "启动时检查更新"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:250
+msgid "Look for a new CoreDeck release when the app starts."
+msgstr "应用启动时查找新的 CoreDeck 版本。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:258
+msgid "Include Beta Releases"
+msgstr "包含测试版"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:259
+msgid "Also look for newer beta releases when checking for updates."
+msgstr "检查更新时也查找较新的 Beta 版本。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:172
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:262
+#, c++-format
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:189
+msgid "No JDKs match the search."
+msgstr "没有匹配的 JDK。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:227
+msgid "Search installed JDKs..."
+msgstr "搜索已安装的 JDK..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:245
+msgid "Custom Path"
+msgstr "自定义路径"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:249
+msgid "Auto-Detected"
+msgstr "自动检测"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:266
+#, c++-format
+msgid "{0} ({1}) - requires JDK {2} or newer."
+msgstr "{0}（{1}）- 需要 JDK {2} 或更高版本。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:300
+#, c++-format
+msgid "Choose a JDK for Android tools ({0} or newer)."
+msgstr "为 Android 工具选择 JDK（{0} 或更高版本）。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:309
+msgid "JDK installation directory"
+msgstr "JDK 安装目录"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:310
+msgid "Path to a JDK installation"
+msgstr "JDK 安装路径"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:311
+msgid "Select JDK installation directory"
+msgstr "选择 JDK 安装目录"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:326
+msgid "Leave empty to auto-detect from JAVA_HOME or standard install paths."
+msgstr "留空即可从 JAVA_HOME 或标准安装路径自动检测。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:330
+msgid "No 'bin/java' found in this directory."
+msgstr "在此目录中未找到 bin/java。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:334
+msgid "Click Apply to validate the Java version and use this JDK."
+msgstr "点击“应用”以验证 Java 版本并使用此 JDK。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:350
+msgid "Apply JDK Path"
+msgstr "应用 JDK 路径"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:355
+msgid "Choose a directory that contains bin/java before applying."
+msgstr "应用前请选择包含 bin/java 的目录。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:364
+msgid "Forget the saved JDK and detect it from JAVA_HOME / standard paths."
+msgstr "放弃已保存的 JDK，并从 JAVA_HOME 或标准路径重新检测。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:368
+msgid "Installed JDKs"
+msgstr "已安装的 JDK"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_java_section.cpp:370
+msgid "Choose Installed JDK..."
+msgstr "选择已安装的 JDK..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:18
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:154
@@ -4298,8 +4273,8 @@ msgid "Close Workspace"
 msgstr "关闭工作区"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:93
-msgid "Preferences..."
-msgstr "偏好设置..."
+msgid "Settings..."
+msgstr "设置..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:103
 msgid "View"

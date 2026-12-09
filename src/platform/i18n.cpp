@@ -38,7 +38,7 @@ namespace CoreDeck::Platform {
         struct State {
             std::shared_mutex Mutex;
             std::string Directory;
-            std::string Preference;
+            std::string LanguageSetting;
             std::string Active = "en";
         };
 
@@ -421,23 +421,23 @@ namespace CoreDeck::Platform {
     }
 
     void SetLocalesDirectory(std::string directory) {
-        std::string preference;
+        std::string setting;
         {
             auto &state = GetState();
             const std::unique_lock lock(state.Mutex);
             state.Directory = std::move(directory);
-            preference = state.Preference;
+            setting = state.LanguageSetting;
         }
-        SetLanguage(preference);
+        SetLanguage(setting);
     }
 
-    void SetLanguage(const std::string &preference) {
-        const std::string requested = preference.empty() ? SystemLanguageTag() : NormalizeLanguageTag(preference);
+    void SetLanguage(const std::string &setting) {
+        const std::string requested = setting.empty() ? SystemLanguageTag() : NormalizeLanguageTag(setting);
         const std::vector<std::string> candidates = LanguageCandidates(requested);
 
         auto &state = GetState();
         const std::unique_lock lock(state.Mutex);
-        state.Preference = preference;
+        state.LanguageSetting = setting;
 
         std::string selected = "en";
         if (!state.Directory.empty()) {
@@ -456,10 +456,10 @@ namespace CoreDeck::Platform {
         state.Active = selected;
     }
 
-    std::string LanguagePreference() {
+    std::string LanguageSetting() {
         auto &state = GetState();
         const std::shared_lock lock(state.Mutex);
-        return state.Preference;
+        return state.LanguageSetting;
     }
 
     std::string ActiveLanguage() {
