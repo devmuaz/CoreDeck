@@ -22,6 +22,12 @@ namespace CoreDeck::App {
         Light = 2,
     };
 
+    enum class CloseBehavior : uint8_t {
+        ExitImmediately = 0,
+        ConfirmBeforeClosing = 1,
+        CloseToTray = 2,
+    };
+
     struct AdbDeviceProfile {
         rfl::Rename<"shell_commands", std::vector<std::string>> ShellCommands;
     };
@@ -34,7 +40,7 @@ namespace CoreDeck::App {
     struct Preferences {
         rfl::Rename<"onboarding_initialized", bool> OnboardingInitialized = false;
         rfl::Rename<"auto_scroll", bool> AutoScroll = true;
-        rfl::Rename<"confirm_before_delete_avd", bool> ConfirmBeforeDeleteAvd = true;
+        rfl::Rename<"close_behavior", int> CloseBehavior = static_cast<int>(App::CloseBehavior::ConfirmBeforeClosing);
         rfl::Rename<"crash_reporting_enabled", bool> CrashReportingEnabled = true;
         rfl::Rename<"check_for_updates_on_launch", bool> CheckForUpdatesOnLaunch = true;
         rfl::Rename<"include_beta_releases", bool> IncludeBetaReleases = false;

@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Ask before closing with a running AVD by default. General preferences also offer immediate exit or closing to the system tray. On macOS, the tray icon follows the menu bar’s colors and the Dock running indicator disappears until you reopen the window (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#81](https://github.com/devmuaz/CoreDeck/issues/81))
 - Ask for confirmation before Wipe & Run erases an AVD's user data (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#82](https://github.com/devmuaz/CoreDeck/issues/82))
 - Offer Eclipse Temurin as a Java download option alongside Oracle JDK in Preferences and setup (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#80](https://github.com/devmuaz/CoreDeck/issues/80))
 

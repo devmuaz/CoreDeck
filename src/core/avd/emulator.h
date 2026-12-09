@@ -47,6 +47,8 @@ namespace CoreDeck::Core {
 
         bool IsRunning(const std::string &avdName) const;
 
+        bool HasRunningAvds() const;
+
         std::shared_ptr<Platform::LogBuffer> GetLog(const std::string &avdName);
 
         ProcessId GetPid(const std::string &avdName) const;

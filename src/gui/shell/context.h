@@ -64,7 +64,7 @@ namespace CoreDeck::Gui {
 
         struct Prefs {
             bool AutoScroll = true;
-            bool ConfirmBeforeDeleteAvd = true;
+            App::CloseBehavior CloseBehavior = App::CloseBehavior::ConfirmBeforeClosing;
             bool CrashReportingEnabled = true;
             bool CheckForUpdatesOnLaunch = true;
             bool IncludeBetaReleases = false;
@@ -76,6 +76,7 @@ namespace CoreDeck::Gui {
             Screen CurrentScreen = Screen::Main;
             WorkspacePage Workspace = WorkspacePage::Home;
             GLFWwindow *MainWindow = nullptr;
+            bool QuitRequested = false;
             std::string NativeWindowPage;
             bool AvdListPanel = true;
             bool OptionsPanel = true;
@@ -102,6 +103,7 @@ namespace CoreDeck::Gui {
 
         struct Dialogs {
             DialogOpen About;
+            DialogOpen Quit;
             DialogOpen DeleteAvd;
 
             struct CreateAvd {
@@ -163,6 +165,10 @@ namespace CoreDeck::Gui {
 
     inline void OpenAboutDialog(Context &context) {
         context.Dialogs.About.Open = true;
+    }
+
+    inline void OpenQuitDialog(Context &context) {
+        context.Dialogs.Quit.Open = true;
     }
 
     inline void OpenDeleteAvdDialog(Context &context) {

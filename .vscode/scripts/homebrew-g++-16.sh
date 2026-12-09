@@ -27,7 +27,7 @@ done
 
 use_clang=0
 case "${source_file}" in
-  */backends/imgui_impl_glfw.cpp | */src/gui/theme_mac.mm)
+  */backends/imgui_impl_glfw.cpp | */src/gui/theme/theme_mac.mm | */src/platform/system_tray_mac.mm)
     use_clang=1
     ;;
 esac

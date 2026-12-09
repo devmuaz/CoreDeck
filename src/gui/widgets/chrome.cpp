@@ -422,6 +422,9 @@ namespace CoreDeck::Gui {
     }
 
     bool BeginCenteredModal(const char *name, bool *pOpen, const ImVec2 &size, const ImGuiWindowFlags flags) {
+        if ((ImGui::GetCurrentContext()->CurrentItemFlags & ImGuiItemFlags_Disabled) != 0) {
+            return false;
+        }
         if (!ImGui::IsPopupOpen(name)) {
             ImGui::OpenPopup(name);
         }

@@ -6,6 +6,7 @@
 
 #include "gui/preferences/preferences_general_section.h"
 
+#include <algorithm>
 #include <utility>
 #include "gui/preferences/preferences_dialog.h"
 #include "gui/shell/application.h"
@@ -15,20 +16,49 @@
 
 namespace CoreDeck::Gui {
     namespace {
-        void AppearancePicker(Context &context) {
+        bool PreferenceCombo(
+            const char *id,
+            const char *title,
+            const char *subtitle,
+            const char *const *labels,
+            const int count,
+            int &selectedIndex
+        ) {
             ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_PRIMARY));
-            ImGui::TextUnformatted(Platform::Tr("Appearance"));
+            ImGui::TextUnformatted(title);
             ImGui::PopStyleColor();
-            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_SUBTLE));
-            ImGui::TextWrapped("%s", Platform::Tr("Follow the system appearance, or keep CoreDeck dark or light."));
-            ImGui::PopStyleColor();
-            ImGui::Spacing();
 
+            const float startX = ImGui::GetCursorPosX();
+            const float availableWidth = ImGui::GetContentRegionAvail().x;
+            const float maxWidth = std::max(1.0F, availableWidth * 0.5F);
+            const float width = ComboWidth(labels, count, std::min(Em(18.0F), maxWidth), maxWidth);
+            const float comboX = startX + availableWidth - width;
+            const float gap = ImGui::GetStyle().ItemSpacing.x;
+
+            ImGui::AlignTextToFramePadding();
+            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_SUBTLE));
+            ImGui::PushTextWrapPos(std::max(startX + 1.0F, comboX - gap));
+            ImGui::TextUnformatted(subtitle);
+            ImGui::PopTextWrapPos();
+            ImGui::PopStyleColor();
+            ImGui::SameLine();
+            ImGui::SetCursorPosX(comboX);
+            return RoundedCombo(id, labels[selectedIndex], labels, count, selectedIndex, width);
+        }
+
+        void AppearancePicker(Context &context) {
             const char *labels[] = {Platform::Tr("System"), Platform::Tr("Dark"), Platform::Tr("Light")};
             const int current = static_cast<int>(context.Prefs.Theme);
             int selectedIndex = current >= 0 && current < IM_ARRAYSIZE(labels) ? current : 0;
 
-            if (RoundedCombo("##Theme", labels[selectedIndex], labels, IM_ARRAYSIZE(labels), selectedIndex, Em(18.0F))) {
+            if (PreferenceCombo(
+                    "##Theme",
+                    Platform::Tr("Appearance"),
+                    Platform::Tr("Follow the system appearance, or keep CoreDeck dark or light."),
+                    labels,
+                    IM_ARRAYSIZE(labels),
+                    selectedIndex
+                )) {
                 const auto preference = static_cast<App::ThemePreference>(selectedIndex);
                 context.Prefs.Theme = preference;
                 SetThemePreference(preference);
@@ -39,14 +69,6 @@ namespace CoreDeck::Gui {
         }
 
         void LanguagePicker(Context &context) {
-            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_PRIMARY));
-            ImGui::TextUnformatted(Platform::Tr("Language"));
-            ImGui::PopStyleColor();
-            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_SUBTLE));
-            ImGui::TextWrapped("%s", Platform::Tr("Follow the system language, or choose one for CoreDeck."));
-            ImGui::PopStyleColor();
-            ImGui::Spacing();
-
             const std::vector<std::string> discovered = Platform::AvailableLanguages();
             std::vector<std::string> tags;
             std::vector<std::string> labels;
@@ -84,16 +106,63 @@ namespace CoreDeck::Gui {
                 labelPtrs.push_back(label.c_str());
             }
 
-            if (RoundedCombo(
+            if (PreferenceCombo(
                     "##Language",
-                    labelPtrs.at(static_cast<std::size_t>(selectedIndex)),
+                    Platform::Tr("Language"),
+                    Platform::Tr("Follow the system language, or choose one for CoreDeck."),
                     labelPtrs.data(),
                     static_cast<int>(labelPtrs.size()),
-                    selectedIndex,
-                    Em(18.0F)
+                    selectedIndex
                 )) {
                 context.Prefs.Language = tags.at(static_cast<std::size_t>(selectedIndex));
                 Platform::SetLanguage(context.Prefs.Language);
+                PersistAppConfig(context);
+            }
+        }
+
+        void CloseBehaviorPicker(Context &context) {
+            struct Option {
+                App::CloseBehavior Behavior;
+                const char *Label;
+                const char *Subtitle;
+            };
+
+            constexpr const Option OPTIONS[] = {
+                {
+                    .Behavior = App::CloseBehavior::ExitImmediately,
+                    .Label = Platform::TrNoop("Exit Immediately"),
+                    .Subtitle = Platform::TrNoop("Close the window to quit CoreDeck and stop its running AVDs."),
+                },
+                {
+                    .Behavior = App::CloseBehavior::ConfirmBeforeClosing,
+                    .Label = Platform::TrNoop("Confirm Before Closing"),
+                    .Subtitle = Platform::TrNoop("Ask before quitting when CoreDeck has running AVDs."),
+                },
+                {
+                    .Behavior = App::CloseBehavior::CloseToTray,
+                    .Label = Platform::TrNoop("Close to Tray"),
+                    .Subtitle = Platform::TrNoop("Keep AVDs running when CoreDeck moves to the tray. If the tray is unavailable, minimize the window."),
+                },
+            };
+
+            const char *labels[IM_ARRAYSIZE(OPTIONS)];
+            int selectedIndex = 0;
+            for (int i = 0; i < IM_ARRAYSIZE(OPTIONS); ++i) {
+                labels[i] = Platform::Tr(OPTIONS[i].Label);
+                if (OPTIONS[i].Behavior == context.Prefs.CloseBehavior) {
+                    selectedIndex = i;
+                }
+            }
+
+            if (PreferenceCombo(
+                    "##CloseBehavior",
+                    Platform::Tr("When Closing the Window"),
+                    Platform::Tr(OPTIONS[selectedIndex].Subtitle),
+                    labels,
+                    IM_ARRAYSIZE(labels),
+                    selectedIndex
+                )) {
+                context.Prefs.CloseBehavior = OPTIONS[selectedIndex].Behavior;
                 PersistAppConfig(context);
             }
         }
@@ -114,22 +183,17 @@ namespace CoreDeck::Gui {
         ImGui::Separator();
         ImGui::Spacing();
 
+        CloseBehaviorPicker(context);
+
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+
         if (SubtitledCheckbox(
                 "AutoScrollLogs",
                 &context.Prefs.AutoScroll,
                 Platform::Tr("Enable Auto-Scrolling"),
                 Platform::Tr("Keep the log view pinned to the most recent line as new output arrives.")
-            )) {
-            PersistAppConfig(context);
-        }
-
-        ImGui::Dummy(ImVec2(0, 4));
-
-        if (SubtitledCheckbox(
-                "ConfirmDeleteAvd",
-                &context.Prefs.ConfirmBeforeDeleteAvd,
-                Platform::Tr("Confirm Before Deleting an AVD"),
-                Platform::Tr("Show a confirmation dialog when you delete a virtual device.")
             )) {
             PersistAppConfig(context);
         }

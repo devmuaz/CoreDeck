@@ -55,6 +55,8 @@ namespace {
 
     class IsolatedConfigHome {
     public:
+        IsolatedConfigHome(IsolatedConfigHome &&) = delete;
+        IsolatedConfigHome &operator=(IsolatedConfigHome &&) = delete;
         explicit IsolatedConfigHome(const std::string &name) {
             m_Root = std::filesystem::temp_directory_path() / "coredeck-app-config-tests" / name;
             std::filesystem::remove_all(m_Root);
@@ -152,6 +154,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     config.Environment->JdkPath = "/jdk";
     config.Preferences->OnboardingInitialized = true;
     config.Preferences->AutoScroll = false;
+    config.Preferences->CloseBehavior = static_cast<int>(CloseBehavior::CloseToTray);
     config.Preferences->CrashReportingEnabled = false;
     config.Preferences->Theme = static_cast<int>(ThemePreference::Dark);
     config.Preferences->Language = "ar";
@@ -171,6 +174,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     REQUIRE(json.find("\"jdk_path\":\"/jdk\"") != std::string::npos);
     REQUIRE(json.find("\"onboarding_initialized\":true") != std::string::npos);
     REQUIRE(json.find("\"auto_scroll\":false") != std::string::npos);
+    REQUIRE(json.find("\"close_behavior\":2") != std::string::npos);
     REQUIRE(json.find("\"crash_reporting_enabled\":false") != std::string::npos);
     REQUIRE(json.find("\"show_avd_list\":false") != std::string::npos);
     REQUIRE(json.find("\"sort_mode\":2") != std::string::npos);
@@ -188,6 +192,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
     REQUIRE(loaded.Environment->JdkPath.value() == "/jdk");
     REQUIRE(loaded.Preferences->OnboardingInitialized.value());
     REQUIRE_FALSE(loaded.Preferences->AutoScroll.value());
+    REQUIRE(loaded.Preferences->CloseBehavior.value() == static_cast<int>(CloseBehavior::CloseToTray));
     REQUIRE_FALSE(loaded.Preferences->CrashReportingEnabled.value());
     REQUIRE(loaded.Preferences->Theme.value() == static_cast<int>(ThemePreference::Dark));
     REQUIRE(loaded.Preferences->Language.value() == "ar");
@@ -202,7 +207,7 @@ TEST_CASE("App config round-trips nested snake_case keys", "[app_config]") {
 }
 
 TEST_CASE("settings.json migrates into nested config.json", "[app_config]") {
-    IsolatedConfigHome home("migrate");
+    const IsolatedConfigHome home("migrate");
     RequireIsolated(home);
     WriteFile(home.Directory() / "settings.json", LEGACY_SETTINGS);
     WriteFile(home.Directory() / "sdk_path", "/marker-sdk\n");
@@ -214,7 +219,7 @@ TEST_CASE("settings.json migrates into nested config.json", "[app_config]") {
     REQUIRE(config.Environment->JdkPath.value() == "/legacy/jdk");
     REQUIRE(config.Preferences->OnboardingInitialized.value());
     REQUIRE_FALSE(config.Preferences->AutoScroll.value());
-    REQUIRE_FALSE(config.Preferences->ConfirmBeforeDeleteAvd.value());
+    REQUIRE(config.Preferences->CloseBehavior.value() == static_cast<int>(CloseBehavior::ConfirmBeforeClosing));
     REQUIRE_FALSE(config.Preferences->CrashReportingEnabled.value());
     REQUIRE_FALSE(config.Preferences->CheckForUpdatesOnLaunch.value());
     REQUIRE(config.Preferences->IncludeBetaReleases.value());
@@ -242,6 +247,7 @@ TEST_CASE("settings.json migrates into nested config.json", "[app_config]") {
 
     const std::string json = ReadFile(configPath);
     REQUIRE(json.find("\"schema_version\":2") != std::string::npos);
+    REQUIRE(json.find("\"confirm_before_delete_avd\"") == std::string::npos);
     REQUIRE(json.find("\"device_profiles\"") != std::string::npos);
     REQUIRE(json.find("\"shell_commands\"") != std::string::npos);
     REQUIRE(json.find("\"emulator-5554\"") != std::string::npos);
@@ -255,23 +261,29 @@ TEST_CASE("settings.json migrates into nested config.json", "[app_config]") {
 }
 
 TEST_CASE("existing config.json wins over settings.json", "[app_config]") {
-    IsolatedConfigHome home("keep-config");
+    const IsolatedConfigHome home("keep-config");
     RequireIsolated(home);
     WriteFile(
         home.Directory() / "config.json",
-        R"({"schema_version":2,"environment":{"sdk_path":"/from-config","jdk_path":"/from-config-jdk"}})"
+        R"({
+            "schema_version": 2,
+            "environment": {"sdk_path": "/from-config", "jdk_path": "/from-config-jdk"},
+            "preferences": {"confirm_before_delete_avd": false, "auto_scroll": false}
+        })"
     );
     WriteFile(home.Directory() / "settings.json", R"({"SdkPath":"/from-settings","JdkPath":"/from-settings-jdk"})");
 
     const AppConfig config = LoadAppConfig();
     REQUIRE(config.Environment->SdkPath.value() == "/from-config");
     REQUIRE(config.Environment->JdkPath.value() == "/from-config-jdk");
+    REQUIRE_FALSE(config.Preferences->AutoScroll.value());
+    REQUIRE(config.Preferences->CloseBehavior.value() == static_cast<int>(CloseBehavior::ConfirmBeforeClosing));
     REQUIRE(std::filesystem::exists(home.Directory() / "settings.json"));
     REQUIRE(std::filesystem::exists(home.Directory() / "config.json"));
 }
 
 TEST_CASE("corrupt settings.json is left in place", "[app_config]") {
-    IsolatedConfigHome home("corrupt-settings");
+    const IsolatedConfigHome home("corrupt-settings");
     RequireIsolated(home);
     WriteFile(home.Directory() / "settings.json", "{not json");
 
@@ -283,7 +295,7 @@ TEST_CASE("corrupt settings.json is left in place", "[app_config]") {
 }
 
 TEST_CASE("pre-json marker files become config.json", "[app_config]") {
-    IsolatedConfigHome home("markers");
+    const IsolatedConfigHome home("markers");
     RequireIsolated(home);
     WriteFile(home.Directory() / "sdk_path", "/marker-sdk\n");
     WriteFile(home.Directory() / "jdk_path", "/marker-jdk\n");

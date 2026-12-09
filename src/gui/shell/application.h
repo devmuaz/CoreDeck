@@ -8,6 +8,7 @@
 #include "app/app_config_types.h"
 #include "app/version_check.h"
 #include "gui/shell/context.h"
+#include "platform/system_tray.h"
 
 #include <future>
 #include <optional>
@@ -46,6 +47,12 @@ namespace CoreDeck::Gui {
 
         void m_SetupCallbacks();
 
+        void m_DrawFrame();
+
+        void m_HandleCloseRequests();
+
+        void m_RestoreFromTray();
+
         void m_RunLoop();
 
         void m_Shutdown();
@@ -56,7 +63,11 @@ namespace CoreDeck::Gui {
 
         Context m_Context;
         GLFWwindow *m_Window = nullptr;
+        std::optional<Platform::SystemTray> m_Tray;
+        std::string m_AppIconPath;
         unsigned int m_AppIconTexture = 0;
+        bool m_WindowInTray = false;
+        bool m_Quitting = false;
         bool m_GlfwInitialized = false;
         bool m_ImGuiContextCreated = false;
         bool m_ImGuiBackendsInitialized = false;

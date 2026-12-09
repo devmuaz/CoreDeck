@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-07 17:43+0300\n"
+"POT-Creation-Date: 2026-12-09 03:19+0300\n"
 "PO-Revision-Date: 2026-09-29 19:30+0300\n"
 "Last-Translator: CoreDeck contributors\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -657,8 +657,8 @@ msgstr "相機"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/avd/emulator_options.h:31
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_logcat_tab.cpp:42
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:27
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:54
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:76
 msgid "System"
 msgstr "系統"
 
@@ -973,7 +973,7 @@ msgid "The Android SDK installation failed."
 msgstr "Android SDK 安裝失敗。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/sdk_bootstrap.cpp:274
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:228
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:224
 msgid "Ready"
 msgstr "就緒"
 
@@ -1547,8 +1547,8 @@ msgstr "清除"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_shell_tab.cpp:98
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:979
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:289
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:266
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:295
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:262
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:291
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:343
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/device_profile_dialog.cpp:177
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:440
@@ -1879,7 +1879,7 @@ msgid "Connections"
 msgstr "連線"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_workspace.cpp:96
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:132
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:131
 msgid "Android Debug Bridge (ADB)"
 msgstr "Android Debug Bridge (ADB)"
 
@@ -1976,7 +1976,7 @@ msgid "Debuggable: {0}"
 msgstr "可偵錯：{0}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:828
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:93
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:92
 msgid "File"
 msgstr "檔案"
 
@@ -2105,7 +2105,7 @@ msgid "The comparison could not be read."
 msgstr "無法讀取比較結果。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:1191
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:129
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:128
 msgid "APK Analyzer"
 msgstr "APK 分析器"
 
@@ -2410,7 +2410,7 @@ msgid "Install build-tools..."
 msgstr "安裝 build-tools..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:907
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:135
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:134
 msgid "APK Signer"
 msgstr "APK 簽署器"
 
@@ -2533,7 +2533,7 @@ msgid "Choose a JDK..."
 msgstr "選擇 JDK..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:750
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:142
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:141
 msgid "Java Jar Signer"
 msgstr "Java Jar 簽署器"
 
@@ -2907,13 +2907,13 @@ msgid "Details - {0}"
 msgstr "詳細資訊 - {0}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:193
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:177
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:163
 msgid "Device"
 msgstr "裝置"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:196
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:177
 msgid "API Level"
 msgstr "API 級別"
 
@@ -2974,7 +2974,7 @@ msgstr "清除資料前請停止模擬器"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:271
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/storage_dialog.cpp:102
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:146
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:145
 msgid "Storage Overview"
 msgstr "儲存概覽"
 
@@ -3018,80 +3018,80 @@ msgid "Run the selected AVD"
 msgstr "執行所選 AVD"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:130
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:294
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:290
 msgid "Wipe & Run"
 msgstr "清除並執行"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:146
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:142
 msgid "Delete currently selected AVD"
 msgstr "刪除目前所選 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:154
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:150
 msgid "Create AVD"
 msgstr "建立 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:157
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:153
 msgid "No Android Virtual Devices Found"
 msgstr "找不到 Android 虛擬裝置"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:158
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:154
 msgid ""
 "Only Android Virtual Devices (AVDs) with a system image installed in this "
 "SDK are listed."
 msgstr "僅列出此 SDK 中已安裝系統映像的 Android 虛擬裝置 (AVD)。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:169
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:165
 msgid "Ascending"
 msgstr "升序"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:169
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:165
 msgid "Descending"
 msgstr "降序"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:181
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:177
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/device_profile_dialog.cpp:126
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:499
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/skin_dialog.cpp:70
 msgid "Name"
 msgstr "名稱"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:190
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:186
 msgid "Search AVDs..."
 msgstr "搜尋 AVD..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:216
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:212
 msgid "No matching AVDs"
 msgstr "沒有相符的 AVD"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:228
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:224
 msgid "Running..."
 msgstr "正在執行..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:258
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:254
 #, c++-format
 msgid "Delete \"{0}\"?"
 msgstr "刪除「{0}」？"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:264
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:260
 msgid ""
 "This will permanently remove the AVD and all its data. This action cannot be "
 "undone."
 msgstr "這將永久刪除該 AVD 及其所有資料。此操作無法復原。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:265
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:261
 msgid "Delete"
 msgstr "刪除"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:267
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:263
 msgid "Deleting..."
 msgstr "正在刪除..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:288
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:284
 #, c++-format
 msgid "Wipe and run \"{0}\"?"
 msgstr "清除「{0}」的資料並執行？"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:293
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_list_panel.cpp:289
 msgid "This will permanently erase the AVD's user data before starting it."
 msgstr "啟動前將永久清除該 AVD 的使用者資料。"
 
@@ -3552,7 +3552,7 @@ msgid ""
 msgstr "捨棄已儲存的覆寫路徑，並從 ANDROID_HOME 或預設路徑偵測 SDK。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_dialog.cpp:35
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:103
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:172
 msgid "General"
 msgstr "一般"
 
@@ -3565,71 +3565,94 @@ msgstr "Java (JDK)"
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:20
-msgid "Appearance"
-msgstr "外觀"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:23
-msgid "Follow the system appearance, or keep CoreDeck dark or light."
-msgstr "跟隨系統外觀，或讓 CoreDeck 維持深色或淺色。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:27
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
 msgid "Dark"
 msgstr "深色"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:27
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:50
 msgid "Light"
 msgstr "淺色"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:43
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:56
+msgid "Appearance"
+msgstr "外觀"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:57
+msgid "Follow the system appearance, or keep CoreDeck dark or light."
+msgstr "跟隨系統外觀，或讓 CoreDeck 維持深色或淺色。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:111
 msgid "Language"
 msgstr "語言"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:46
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:112
 msgid "Follow the system language, or choose one for CoreDeck."
 msgstr "跟隨系統語言，或為 CoreDeck 選擇一種語言。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:103
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:133
+msgid "Exit Immediately"
+msgstr "立即結束"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:134
+msgid "Close the window to quit CoreDeck and stop its running AVDs."
+msgstr "關閉視窗時結束 CoreDeck，並停止由它啟動且仍在執行的 AVD。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:138
+msgid "Confirm Before Closing"
+msgstr "關閉前確認"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:139
+msgid "Ask before quitting when CoreDeck has running AVDs."
+msgstr "CoreDeck 有 AVD 正在執行時，結束前要求確認。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:143
+msgid "Close to Tray"
+msgstr "關閉至系統匣"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:144
+msgid ""
+"Keep AVDs running when CoreDeck moves to the tray. If the tray is "
+"unavailable, minimize the window."
+msgstr ""
+"CoreDeck 移至系統匣後，AVD 會繼續執行。系統匣無法使用時，將視窗最小化。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:159
+msgid "When Closing the Window"
+msgstr "關閉視窗時"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:172
 msgid "Appearance, language, and behavior while you work with AVDs."
 msgstr "使用 AVD 時的外觀、語言與行為。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:120
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:195
 msgid "Enable Auto-Scrolling"
 msgstr "啟用輸出記錄自動捲動"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:121
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:196
 msgid "Keep the log view pinned to the most recent line as new output arrives."
 msgstr "有新輸出時，將記錄檢視固定在最新一行。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:131
-msgid "Confirm Before Deleting an AVD"
-msgstr "刪除 AVD 前確認"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:132
-msgid "Show a confirmation dialog when you delete a virtual device."
-msgstr "刪除虛擬裝置時顯示確認對話框。"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:142
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:206
 msgid "Opt-In to Crash Reporting"
 msgstr "選擇傳送當機報告"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:143
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:207
 msgid "Share anonymous crash reports and error diagnostics (Restart Required)."
 msgstr "分享匿名當機報告與錯誤診斷（需要重新啟動）。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:153
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:217
 msgid "Check for Updates on Launch"
 msgstr "啟動時檢查更新"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:154
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:218
 msgid "Look for a new CoreDeck release when the app starts."
 msgstr "應用程式啟動時尋找新的 CoreDeck 版本。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:164
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:228
 msgid "Include Beta Releases"
 msgstr "包含測試版"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:165
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/preferences/preferences_general_section.cpp:229
 msgid "Also look for newer beta releases when checking for updates."
 msgstr "檢查更新時也尋找較新的 Beta 版本。"
 
@@ -4185,7 +4208,7 @@ msgid "sdkmanager is not in this SDK. Install the command-line tools first."
 msgstr "此 SDK 中沒有 sdkmanager。請先安裝指令列工具。"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:18
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:155
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:154
 msgid "About CoreDeck"
 msgstr "關於 CoreDeck"
 
@@ -4227,11 +4250,27 @@ msgstr "所用技術"
 msgid "C++20, Dear ImGui, GLFW, OpenGL"
 msgstr "C++20, Dear ImGui, GLFW, OpenGL"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:272
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:98
+msgid "Quit CoreDeck?"
+msgstr "結束 CoreDeck？"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:99
+msgid "Quitting CoreDeck will stop the AVDs that are still running."
+msgstr "結束 CoreDeck 將停止仍在執行的 AVD。"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:100
+msgid "Stop AVDs and Quit"
+msgstr "停止 AVD 並結束"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:101
+msgid "Keep Open"
+msgstr "保持開啟"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:289
 msgid "Failed to initialize GLFW."
 msgstr "初始化 GLFW 失敗。"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:300
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:317
 msgid ""
 "Failed to create window.\n"
 "Your system may not support OpenGL 3.3."
@@ -4239,76 +4278,81 @@ msgstr ""
 "建立視窗失敗。\n"
 "您的系統可能不支援 OpenGL 3.3。"
 
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:566
+msgid "Show CoreDeck"
+msgstr "顯示 CoreDeck"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:566
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:97
+msgid "Quit"
+msgstr "結束"
+
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/devices_menu.cpp:143
 #, fuzzy
 msgid "No Available Devices"
 msgstr "沒有可查看的記錄"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:57
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:56
 msgid "Close Workspace"
 msgstr "關閉工作區"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:94
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:93
 msgid "Preferences..."
 msgstr "偏好設定..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:98
-msgid "Quit"
-msgstr "結束"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:103
 msgid "View"
 msgstr "檢視"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:105
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
 msgid "Hide AVD List"
 msgstr "隱藏 AVD 清單"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:105
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
 msgid "Show AVD List"
 msgstr "顯示 AVD 清單"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:109
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
 msgid "Hide Options"
 msgstr "隱藏選項"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:109
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
 msgid "Show Options"
 msgstr "顯示選項"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:113
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
 msgid "Hide Details"
 msgstr "隱藏詳細資訊"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:113
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
 msgid "Show Details"
 msgstr "顯示詳細資訊"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:117
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:116
 msgid "Hide Output Log"
 msgstr "隱藏輸出記錄"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:117
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:116
 msgid "Show Output Log"
 msgstr "顯示輸出記錄"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:124
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:123
 msgid "Tools"
 msgstr "工具"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:125
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:124
 msgid "Health Check..."
 msgstr "健康檢查..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:139
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:138
 msgid "Java Keytool"
 msgstr "Java Keytool"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:154
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:153
 msgid "Help"
 msgstr "說明"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:158
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:157
 msgid "Check for Updates..."
 msgstr "檢查更新..."
 

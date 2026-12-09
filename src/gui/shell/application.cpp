@@ -86,6 +86,23 @@ namespace CoreDeck::Gui {
             (void) std::fprintf(stderr, "%s\n", message);
 #endif
         }
+
+        bool BuildQuitDialog(Context &context) {
+            if (!context.Dialogs.Quit.Open) {
+                return false;
+            }
+
+            return SimpleDialog({
+                .Id = "QuitCoreDeckDialog",
+                .IsOpen = context.Dialogs.Quit.Open,
+                .Title = Platform::Tr("Quit CoreDeck?"),
+                .Message = Platform::Tr("Quitting CoreDeck will stop the AVDs that are still running."),
+                .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Quit"),
+                .CancelButtonTitle = Platform::Tr("Keep Open"),
+                .Tone = Tone::Negative,
+                .CloseOnConfirm = true,
+            }) == DialogResult::Confirmed;
+        }
     }
 
     Application::Application() : m_Context(Core::DetectAndroidSdk(App::LoadAppConfig().Environment->SdkPath.value())) {
@@ -127,6 +144,7 @@ namespace CoreDeck::Gui {
         ImGui_ImplOpenGL3_Init(glslVersion);
         m_ImGuiBackendsInitialized = true;
         m_SetupCallbacks();
+        m_Tray.emplace();
         m_RunLoop();
         m_Shutdown();
         m_Context.Host.Adb.StopTracking();
@@ -262,7 +280,6 @@ namespace CoreDeck::Gui {
         BuildJarSignerWorkspace(m_Context);
         BuildStorageDialog(m_Context);
 
-        m_Context.Host.Manager.Update();
         m_ApplyNativeWindowTitle();
     }
 
@@ -304,8 +321,8 @@ namespace CoreDeck::Gui {
         glfwMakeContextCurrent(m_Window);
         glfwSwapInterval(1);
 
-        const std::string iconPath = Platform::JoinPaths({App::GetAssetsDirectory(), "icons", "icon.png"});
-        if (auto icon = Platform::DecodePngFile(iconPath)) {
+        m_AppIconPath = Platform::JoinPaths({App::GetAssetsDirectory(), "icons", "icon.png"});
+        if (auto icon = Platform::DecodePngFile(m_AppIconPath)) {
 #ifdef __linux__
             GLFWimage image{};
             image.width = icon->Width;
@@ -322,10 +339,10 @@ namespace CoreDeck::Gui {
             if (glGetError() != GL_NO_ERROR) {
                 glDeleteTextures(1, &m_AppIconTexture);
                 m_AppIconTexture = 0;
-                Platform::Log::Warn("About icon texture was not created: ", iconPath);
+                Platform::Log::Warn("About icon texture was not created: ", m_AppIconPath);
             }
         } else {
-            Platform::Log::Warn("App icon was not loaded: ", iconPath);
+            Platform::Log::Warn("App icon was not loaded: ", m_AppIconPath);
         }
 
 #ifdef _WIN32
@@ -476,59 +493,108 @@ namespace CoreDeck::Gui {
             }
         });
 
-        glfwSetFramebufferSizeCallback(m_Window, [](GLFWwindow *w, const int width, const int height) {
-            if (width == 0 || height == 0) {
-                return;
-            }
-
+        glfwSetFramebufferSizeCallback(m_Window, [](GLFWwindow *w, int, int) {
             auto *self = static_cast<Application *>(glfwGetWindowUserPointer(w));
-
-            glViewport(0, 0, width, height);
-
-            ImGui_ImplOpenGL3_NewFrame();
-            ImGui_ImplGlfw_NewFrame();
-            ImGui::NewFrame();
-
-            self->m_Build();
-
-            ImGui::Render();
-            ClearFramebuffer();
-            ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-            glfwSwapBuffers(w);
+            self->m_DrawFrame();
         });
     }
 
+    void Application::m_DrawFrame() {
+        if (m_WindowInTray || m_Quitting || ImGui::GetCurrentContext()->WithinFrameScope) {
+            return;
+        }
+        int width = 0;
+        int height = 0;
+        glfwGetFramebufferSize(m_Window, &width, &height);
+        if (width == 0 || height == 0) {
+            return;
+        }
+
+        ImGui_ImplOpenGL3_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+
+        if (SyncSystemColorScheme()) {
+            RefreshThemeColors();
+        }
+        ApplyWindowChrome(m_Window);
+
+        // Keep an open workspace dialog from replacing the quit confirmation.
+        ImGui::BeginDisabled(m_Context.Dialogs.Quit.Open);
+        m_Build();
+        ImGui::EndDisabled();
+        m_Quitting = BuildQuitDialog(m_Context);
+
+        ImGui::Render();
+        glViewport(0, 0, width, height);
+        ClearFramebuffer();
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+        glfwSwapBuffers(m_Window);
+    }
+
+    void Application::m_RestoreFromTray() {
+        if (m_WindowInTray) {
+            m_WindowInTray = false;
+            glfwShowWindow(m_Window);
+            if (glfwGetWindowAttrib(m_Window, GLFW_ICONIFIED) != 0) {
+                glfwRestoreWindow(m_Window);
+            }
+            m_Tray->Hide();
+            glfwFocusWindow(m_Window);
+        }
+    }
+
+    void Application::m_HandleCloseRequests() {
+        const Platform::TrayAction trayAction = m_Tray->PollAction();
+        const bool closeRequested = glfwWindowShouldClose(m_Window) != 0;
+        const bool quitRequested = std::exchange(m_Context.Shell.QuitRequested, false) || trayAction == Platform::TrayAction::Quit ||
+                                   (closeRequested && m_WindowInTray);
+        if (m_WindowInTray && (trayAction == Platform::TrayAction::Restore || !m_Tray->IsVisible())) {
+            m_RestoreFromTray();
+        }
+        if (!closeRequested && !quitRequested) {
+            return;
+        }
+
+        glfwSetWindowShouldClose(m_Window, GLFW_FALSE);
+        if (m_Context.Dialogs.Quit.Open) {
+            return;
+        }
+
+        const auto behavior = m_Context.Prefs.CloseBehavior;
+        if (!quitRequested && behavior == App::CloseBehavior::CloseToTray) {
+            if (m_Tray->Show(m_AppIconPath, Platform::Tr("Show CoreDeck"), Platform::Tr("Quit"))) {
+                m_WindowInTray = true;
+                glfwHideWindow(m_Window);
+            } else {
+                glfwIconifyWindow(m_Window);
+            }
+        } else if (behavior != App::CloseBehavior::ExitImmediately && m_Context.Host.Manager.HasRunningAvds()) {
+            OpenQuitDialog(m_Context);
+            m_RestoreFromTray();
+        } else {
+            m_Quitting = true;
+        }
+    }
+
     void Application::m_RunLoop() {
-        while (!glfwWindowShouldClose(m_Window)) {
-            const bool focused = glfwGetWindowAttrib(m_Window, GLFW_FOCUSED) != 0;
+        while (!m_Quitting) {
+            const bool focused = !m_WindowInTray && glfwGetWindowAttrib(m_Window, GLFW_FOCUSED) != 0;
             const bool hovered = glfwGetWindowAttrib(m_Window, GLFW_HOVERED) != 0;
             const bool animate = ConsumeSpinnerFrameRequest();
             const double timeout = focused && (hovered || animate) ? 1.0 / 60.0 : 0.25;
             glfwWaitEventsTimeout(timeout);
 
-            ImGui_ImplOpenGL3_NewFrame();
-            ImGui_ImplGlfw_NewFrame();
-            ImGui::NewFrame();
-
-            if (SyncSystemColorScheme()) {
-                RefreshThemeColors();
+            if (!m_Quitting) {
+                m_Context.Host.Manager.Update();
+                m_HandleCloseRequests();
+                m_DrawFrame();
             }
-            ApplyWindowChrome(m_Window);
-
-            m_Build();
-
-            ImGui::Render();
-            int displayW = 0;
-            int displayH = 0;
-            glfwGetFramebufferSize(m_Window, &displayW, &displayH);
-            glViewport(0, 0, displayW, displayH);
-            ClearFramebuffer();
-            ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-            glfwSwapBuffers(m_Window);
         }
     }
 
     void Application::m_Shutdown() {
+        m_Tray.reset();
         if (m_ImGuiBackendsInitialized) {
             ImGui_ImplOpenGL3_Shutdown();
             ImGui_ImplGlfw_Shutdown();
@@ -600,7 +666,7 @@ namespace CoreDeck::Gui {
         App::AppConfig config = App::LoadAppConfig();
         config.SchemaVersion = App::CONFIG_SCHEMA_VERSION;
         config.Preferences->AutoScroll = context.Prefs.AutoScroll;
-        config.Preferences->ConfirmBeforeDeleteAvd = context.Prefs.ConfirmBeforeDeleteAvd;
+        config.Preferences->CloseBehavior = static_cast<int>(context.Prefs.CloseBehavior);
         config.Preferences->CrashReportingEnabled = context.Prefs.CrashReportingEnabled;
         config.Preferences->CheckForUpdatesOnLaunch = context.Prefs.CheckForUpdatesOnLaunch;
         config.Preferences->IncludeBetaReleases = context.Prefs.IncludeBetaReleases;
@@ -617,7 +683,11 @@ namespace CoreDeck::Gui {
 
     void ApplyAppConfigToContext(Context &context, const App::AppConfig &config) {
         context.Prefs.AutoScroll = config.Preferences->AutoScroll.value();
-        context.Prefs.ConfirmBeforeDeleteAvd = config.Preferences->ConfirmBeforeDeleteAvd.value();
+        const int closeBehavior = config.Preferences->CloseBehavior.value();
+        context.Prefs.CloseBehavior = closeBehavior >= static_cast<int>(App::CloseBehavior::ExitImmediately) &&
+                                               closeBehavior <= static_cast<int>(App::CloseBehavior::CloseToTray)
+                                           ? static_cast<App::CloseBehavior>(closeBehavior)
+                                           : App::CloseBehavior::ConfirmBeforeClosing;
         context.Prefs.CrashReportingEnabled = config.Preferences->CrashReportingEnabled.value();
         context.Prefs.CheckForUpdatesOnLaunch = config.Preferences->CheckForUpdatesOnLaunch.value();
         context.Prefs.IncludeBetaReleases = config.Preferences->IncludeBetaReleases.value();

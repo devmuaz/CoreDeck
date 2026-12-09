@@ -140,7 +140,6 @@ namespace CoreDeck::App {
         struct LegacySettings {
             int SchemaVersion = 1;
             bool AutoScroll = true;
-            bool ConfirmBeforeDeleteAvd = true;
             bool CrashReportingEnabled = true;
             bool CheckForUpdatesOnLaunch = true;
             bool IncludeBetaReleases = false;
@@ -167,7 +166,6 @@ namespace CoreDeck::App {
             config.Environment->JdkPath = legacy.JdkPath;
             config.Preferences->OnboardingInitialized = legacy.FirstRunComplete;
             config.Preferences->AutoScroll = legacy.AutoScroll;
-            config.Preferences->ConfirmBeforeDeleteAvd = legacy.ConfirmBeforeDeleteAvd;
             config.Preferences->CrashReportingEnabled = legacy.CrashReportingEnabled;
             config.Preferences->CheckForUpdatesOnLaunch = legacy.CheckForUpdatesOnLaunch;
             config.Preferences->IncludeBetaReleases = legacy.IncludeBetaReleases;

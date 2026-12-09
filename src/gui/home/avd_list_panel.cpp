@@ -136,11 +136,7 @@ namespace CoreDeck::Gui {
                     }
                     ImGui::SameLine();
                     if (NegativeButton(Icons::TRASH)) {
-                        if (context.Prefs.ConfirmBeforeDeleteAvd) {
-                            OpenDeleteAvdDialog(context);
-                        } else {
-                            StartDeleteAvdAsync(context, avd.Name);
-                        }
+                        OpenDeleteAvdDialog(context);
                     }
                     if (ImGui::IsItemHovered()) {
                         ImGui::SetTooltip("%s", Platform::Tr("Delete currently selected AVD"));

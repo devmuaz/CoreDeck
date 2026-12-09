@@ -2,6 +2,7 @@
 // Created by AbdulMuaz Aqeel on 03/04/2026.
 //
 
+#include <algorithm>
 #include <ranges>
 #include <thread>
 #include <utility>
@@ -277,6 +278,11 @@ namespace CoreDeck::Core {
             return false;
         }
         return it->second.IsRunning;
+    }
+
+    bool EmulatorManager::HasRunningAvds() const {
+        const std::scoped_lock lock(m_Mutex);
+        return std::ranges::any_of(m_Instances | std::views::values, &EmulatorInstance::IsRunning);
     }
 
     std::shared_ptr<Platform::LogBuffer> EmulatorManager::GetLog(const std::string &avdName) {

@@ -3,7 +3,6 @@
 //
 
 #include "imgui.h"
-#include <GLFW/glfw3.h>
 
 #include <algorithm>
 
@@ -95,8 +94,8 @@ namespace CoreDeck::Gui {
                     OpenPreferencesDialog(context);
                 }
                 ImGui::Separator();
-                if (RoundedMenuItem(IconWithLabel(Icons::POWER_OFF, Platform::Tr("Quit")).c_str(), nullptr, false, context.Shell.MainWindow != nullptr)) {
-                    glfwSetWindowShouldClose(context.Shell.MainWindow, GLFW_TRUE);
+                if (RoundedMenuItem(IconWithLabel(Icons::POWER_OFF, Platform::Tr("Quit")).c_str())) {
+                    context.Shell.QuitRequested = true;
                 }
                 ImGui::EndMenu();
             }
