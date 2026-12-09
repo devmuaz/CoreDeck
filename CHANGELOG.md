@@ -1,4 +1,4 @@
-## Unreleased
+## [v0.17.0](https://github.com/devmuaz/CoreDeck/releases/tag/v0.17.0) — 2026-12-09
 
 - Ask before closing with a running AVD by default. In Settings under General, you can also choose immediate exit or closing to the system tray. On macOS, the tray icon follows the menu bar’s colors and the Dock running indicator disappears until you reopen the window (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#81](https://github.com/devmuaz/CoreDeck/issues/81))
 - Ask for confirmation before Wipe & Run erases an AVD's user data (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#82](https://github.com/devmuaz/CoreDeck/issues/82))
