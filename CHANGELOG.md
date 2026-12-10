@@ -2,8 +2,13 @@
 
 - Ask before closing with a running AVD by default. In Settings under General, you can also choose immediate exit or closing to the system tray. On macOS, the tray icon follows the menu bar’s colors and the Dock running indicator disappears until you reopen the window (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#81](https://github.com/devmuaz/CoreDeck/issues/81))
 - Ask for confirmation before Wipe & Run erases an AVD's user data (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#82](https://github.com/devmuaz/CoreDeck/issues/82))
+- Always ask for confirmation before deleting an AVD
 - Redesign the Settings window
 - Offer Eclipse Temurin as a Java download option alongside Oracle JDK in Settings and setup (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#80](https://github.com/devmuaz/CoreDeck/issues/80))
+- Show the CoreDeck icon in the About dialog
+- Document CoreDeck’s project scope and out-of-scope proposals in the README (thanks [@NeoNyaa](https://github.com/NeoNyaa), [#78](https://github.com/devmuaz/CoreDeck/issues/78))
+- Add Zed debug profiles for CoreDeck and its tests
+- Update Dear ImGui to v1.93.2 WIP (docking) and sentry-native to 0.17.7
 
 ## [v0.16.2](https://github.com/devmuaz/CoreDeck/releases/tag/v0.16.2) — 2026-12-05
 
