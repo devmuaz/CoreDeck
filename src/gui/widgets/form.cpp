@@ -5,16 +5,71 @@
 #include <algorithm>
 #include <cstring>
 #include <filesystem>
+#include <span>
+#include <string>
 #include <vector>
 
 #include "imgui.h"
 #include "imgui_internal.h"
 
 #include "app/file_dialog.h"
+#include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
+#include "platform/strings.h"
 
 namespace CoreDeck::Gui {
+    namespace {
+        ImVec2 ToggleTrackSize() {
+            const float scale = GetDpiScale();
+            return {36.0F * scale, 20.0F * scale};
+        }
+
+        float InlineToggleLabelOffset() {
+            return ToggleTrackSize().x + ImGui::GetStyle().ItemSpacing.x;
+        }
+
+        bool ToggleItem(const char *id, bool &value, const ImVec2 &size, const bool alignRight) {
+            const bool changed = ImGui::InvisibleButton(id, size, ImGuiButtonFlags_EnableNav);
+            if (changed) {
+                value = !value;
+                ImGui::MarkItemEdited(ImGui::GetItemID());
+            }
+            if (!ImGui::IsItemVisible()) {
+                return changed;
+            }
+
+            const bool hovered = ImGui::IsItemHovered();
+            if (hovered) {
+                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+            }
+            const bool enabled = (ImGui::GetItemFlags() & ImGuiItemFlags_Disabled) == 0;
+            const bool on = value && enabled;
+            const bool light = IsLightColorScheme();
+            const auto &activeFill = light ? Colors::TEXT_PRIMARY : Colors::WHITE;
+            const auto &activeKnob = light ? Colors::WHITE : Colors::SHADOW;
+            const ImU32 fill = ImGui::GetColorU32(HexColor(on ? activeFill : Colors::SURFACE3));
+            const ImU32 border = ImGui::GetColorU32(HexColor(on || hovered ? Colors::TEXT_MUTED : Colors::BORDER_STRONG));
+            const ImU32 knob = ImGui::GetColorU32(HexColor(on ? activeKnob : Colors::TEXT_SUBTLE));
+
+            const ImVec2 origin = ImGui::GetItemRectMin();
+            const ImVec2 track = ToggleTrackSize();
+            const float radius = track.y * 0.5F;
+            const ImVec2 start(
+                origin.x + (alignRight ? size.x - track.x : 0.0F),
+                origin.y + ((size.y - track.y) * 0.5F)
+            );
+            const ImVec2 end(start.x + track.x, start.y + track.y);
+            const ImVec2 center(value ? end.x - radius : start.x + radius, start.y + radius);
+            const float scale = GetDpiScale();
+            ImDrawList *draw = ImGui::GetWindowDrawList();
+            draw->AddRectFilled(start, end, fill, radius);
+            draw->AddRect(start, end, border, radius, 0, scale);
+            draw->AddCircleFilled(center, radius - (3.0F * scale), knob);
+            return changed;
+        }
+    }
+
     void CopyToBuffer(char *buffer, const std::size_t size, const std::string &value) {
         if (buffer == nullptr || size == 0) {
             return;
@@ -156,13 +211,13 @@ namespace CoreDeck::Gui {
             drawList->ChannelsSplit(2);
             drawList->ChannelsSetCurrent(1);
 
-            ImGui::PushStyleColor(ImGuiCol_Header, IM_COL32(0, 0, 0, 0));
-            ImGui::PushStyleColor(ImGuiCol_HeaderHovered, IM_COL32(0, 0, 0, 0));
-            ImGui::PushStyleColor(ImGuiCol_HeaderActive, IM_COL32(0, 0, 0, 0));
+            StyleColor sc;
+            const auto transparent = HexColor(Colors::SHADOW, 0.0F);
+            sc.Push(ImGuiCol_Header, transparent);
+            sc.Push(ImGuiCol_HeaderHovered, transparent);
+            sc.Push(ImGuiCol_HeaderActive, transparent);
 
             const bool pressed = ImGui::Selectable(label, isSelected, flags, size);
-
-            ImGui::PopStyleColor(3);
 
             drawList->ChannelsSetCurrent(0);
             const bool hovered = ImGui::IsItemHovered();
@@ -329,6 +384,85 @@ namespace CoreDeck::Gui {
         return buffer;
     }
 
+    float SubtitledLabel(const char *title, const char *subtitle, const float width, const float subtitleAlpha) {
+        const float gap = ImGui::GetStyle().ItemSpacing.x;
+        const float wrapX = ImGui::GetCursorPosX() + std::max(1.0F, width - gap);
+
+        ImGui::BeginGroup();
+        ImGui::PushTextWrapPos(wrapX);
+        {
+            StyleVar sv;
+            sv.Push(ImGuiStyleVar_ItemSpacing, ImVec2(gap, 4.0F * GetDpiScale()));
+            StyleColor sc;
+            sc.Push(ImGuiCol_Text, HexColor(Colors::TEXT_PRIMARY));
+            ImGui::TextUnformatted(title);
+            sc.Push(ImGuiCol_Text, HexColor(Colors::TEXT_SUBTLE, subtitleAlpha));
+            ImGui::TextUnformatted(subtitle);
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndGroup();
+        return ImGui::GetItemRectSize().y;
+    }
+
+    bool SubtitledToggle(const char *id, bool &value, const char *title, const char *subtitle, const float subtitleAlpha) {
+        if (ImGui::GetCurrentWindow()->SkipItems) {
+            return false;
+        }
+
+        const ImVec2 origin = ImGui::GetCursorScreenPos();
+        const ImVec2 track = ToggleTrackSize();
+        const float width = std::max(track.x, ImGui::GetContentRegionAvail().x);
+        const float labelHeight = SubtitledLabel(title, subtitle, width - track.x, subtitleAlpha);
+
+        ImGui::SameLine();
+        ImGui::SetCursorScreenPos(origin);
+        return ToggleItem(id, value, ImVec2(width, std::max(labelHeight, track.y)), true);
+    }
+
+    float InlineToggleWidth(const char *title) {
+        return InlineToggleLabelOffset() + ImGui::CalcTextSize(title).x;
+    }
+
+    bool InlineToggle(const char *id, bool &value, const char *title, const char *tooltip) {
+        if (ImGui::GetCurrentWindow()->SkipItems) {
+            return false;
+        }
+
+        const float labelOffset = InlineToggleLabelOffset();
+        const ImVec2 labelSize = ImGui::CalcTextSize(title);
+        const float labelWidth = std::min(labelSize.x, std::max(1.0F, ImGui::GetContentRegionAvail().x - labelOffset));
+        const ImVec2 size(labelOffset + labelWidth, std::max(ToggleTrackSize().y, labelSize.y));
+        const bool changed = ToggleItem(id, value, size, false);
+        if (ImGui::IsItemVisible()) {
+            const ImVec2 origin = ImGui::GetItemRectMin();
+            const ImVec2 textPos(origin.x + labelOffset, origin.y + ((size.y - labelSize.y) * 0.5F));
+            const ImVec2 end = ImGui::GetItemRectMax();
+            ImGui::RenderTextEllipsis(ImGui::GetWindowDrawList(), textPos, end, end.x, title, nullptr, &labelSize);
+        }
+        if (tooltip != nullptr && tooltip[0] != '\0') {
+            ImGui::SetItemTooltip("%s", tooltip);
+        }
+        return changed;
+    }
+
+    void InlineToggleRow(const std::span<const ToggleRowItem> items) {
+        const float avail = std::max(1.0F, ImGui::GetContentRegionAvail().x);
+        const float spacing = 2.0F * ImGui::GetStyle().ItemSpacing.x;
+        float used = 0.0F;
+        for (const ToggleRowItem &item: items) {
+            const float itemWidth = InlineToggleWidth(item.Label);
+            if (used > 0.0F && used + spacing + itemWidth > avail) {
+                used = 0.0F;
+            }
+            if (used > 0.0F) {
+                ImGui::SameLine(0.0F, spacing);
+                used += spacing;
+            }
+            InlineToggle(item.Id, *item.Value, item.Label);
+            used += itemWidth;
+        }
+    }
+
     bool SubtitledCheckbox(const char *id, bool *value, const char *label, const char *subtitle, const char *tooltip, float boxSize) {
         ImGuiWindow *window = ImGui::GetCurrentWindow();
         if (window->SkipItems) {
@@ -419,24 +553,5 @@ namespace CoreDeck::Gui {
         }
 
         return pressed;
-    }
-
-    void CheckboxRow(const std::span<const CheckboxRowItem> items) {
-        const float avail = std::max(1.0F, ImGui::GetContentRegionAvail().x);
-        const float spacing = ImGui::GetStyle().ItemSpacing.x;
-        const float inner = ImGui::GetStyle().ItemInnerSpacing.x;
-        float used = 0.0F;
-        for (const CheckboxRowItem &item: items) {
-            const float itemWidth = 28.0F + inner + ImGui::CalcTextSize(item.Label).x;
-            if (used > 0.0F && used + spacing + itemWidth > avail) {
-                used = 0.0F;
-            }
-            if (used > 0.0F) {
-                ImGui::SameLine(0.0F, spacing);
-                used += spacing;
-            }
-            SubtitledCheckbox(item.Id, item.Value, item.Label);
-            used += itemWidth;
-        }
     }
 }

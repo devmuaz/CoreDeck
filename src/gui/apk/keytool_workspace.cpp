@@ -15,8 +15,13 @@
 #include "gui/apk/keytool_workspace.h"
 #include "app/file_dialog.h"
 #include "core/apk/keytool.h"
+#include "core/sdk/jdk.h"
+#include "gui/apk/keytool_state.h"
+#include "gui/shell/context.h"
 #include "gui/theme/theme.h"
+#include "gui/widgets/tone.h"
 #include "gui/widgets/widgets.h"
+#include "platform/env.h"
 #include "platform/i18n.h"
 #include "platform/secrets.h"
 #include "platform/strings.h"
@@ -1112,11 +1117,12 @@ namespace CoreDeck::Gui {
             SecretEdit &storePassword,
             SecretEdit &confirmPassword
         ) {
-            if (work.StoreType != Core::KeystoreType::Pkcs12) {
+            const bool separateKeyAllowed = work.StoreType != Core::KeystoreType::Pkcs12;
+            if (separateKeyAllowed) {
                 ImGui::Spacing();
-                if (SubtitledCheckbox(
+                if (InlineToggle(
                         "##KeyPasswordMatches",
-                        &work.KeyPasswordMatches,
+                        work.KeyPasswordMatches,
                         Platform::Tr("Key password matches keystore password"),
                         Platform::Tr("Turn this off if the key entry has a different password.")
                     )) {
@@ -1128,11 +1134,10 @@ namespace CoreDeck::Gui {
                     ClearCreateUnlessBusy(work);
                 }
             }
-            const bool distinctKey = work.StoreType != Core::KeystoreType::Pkcs12 && !work.KeyPasswordMatches;
 
             ImGui::Spacing();
-            const int secretCount = distinctKey ? 3 : 2;
-            const float secretW = std::max(1.0F, (avail - (spacing * static_cast<float>(secretCount - 1))) / static_cast<float>(secretCount));
+            const float columns = separateKeyAllowed ? 3.0F : 2.0F;
+            const float secretW = std::max(1.0F, (avail - (spacing * (columns - 1.0F))) / columns);
             ImGui::PushID(static_cast<int>(work.SecretEpoch));
             storePassword = SecretField(
                 "##CreateStorePassword",
@@ -1160,7 +1165,7 @@ namespace CoreDeck::Gui {
             if (confirmPassword.Edited) {
                 ClearCreateUnlessBusy(work);
             }
-            if (distinctKey) {
+            if (separateKeyAllowed && !work.KeyPasswordMatches) {
                 ImGui::SameLine(0.0F, spacing);
                 ImGui::PushID(static_cast<int>(work.SecretEpoch) + 2);
                 const SecretEdit keyPassword = SecretField(

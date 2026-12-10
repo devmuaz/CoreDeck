@@ -4,11 +4,22 @@
 
 #include "gui/adb/adb_packages_files_tab.h"
 
-#include "gui/adb/adb_controller.h"
-#include "gui/adb/adb_package_list_dialog.h"
+#include <algorithm>
+#include <atomic>
+#include <string>
+
+#include "imgui.h"
 
 #include "app/file_dialog.h"
+#include "core/adb/adb_client.h"
+#include "core/adb/adb_devices.h"
+#include "core/sdk/sdk.h"
+#include "gui/adb/adb_controller.h"
+#include "gui/adb/adb_package_list_dialog.h"
+#include "gui/adb/adb_state.h"
+#include "gui/shell/context.h"
 #include "gui/widgets/log_viewer.h"
+#include "gui/widgets/tone.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
 
@@ -33,7 +44,7 @@ namespace CoreDeck::Gui::Adb {
         void InstallBody(Context &context, const bool usable) {
             auto &session = SelectedSession(context.Workspaces.Adb);
             SectionHeading(Platform::Tr("Install APK"));
-            const CheckboxRowItem options[] = {
+            const ToggleRowItem options[] = {
                 {.Id = "##ReplaceExisting", .Value = &session.InstallReplace, .Label = Platform::Tr("Replace Existing")},
                 {.Id = "##AllowDowngrade", .Value = &session.InstallDowngrade, .Label = Platform::Tr("Allow Downgrade")},
                 {.Id = "##GrantPermissions", .Value = &session.InstallGrantPermissions, .Label = Platform::Tr("Grant Runtime Permissions")},
@@ -80,7 +91,7 @@ namespace CoreDeck::Gui::Adb {
                     }
                 );
             }
-            CheckboxRow(options);
+            InlineToggleRow(options);
         }
 
         void PushBody(Context &context, const bool usable, const char *browseLabel, const float buttonWidth) {
@@ -181,7 +192,7 @@ namespace CoreDeck::Gui::Adb {
             if (NegativeButton(Platform::Tr("Uninstall"), usable && !session.Busy.load() && session.PackageName[0] != '\0', ImVec2(uninstallW, 0.0F))) {
                 session.ShowUninstallDialog = true;
             }
-            SubtitledCheckbox("##KeepAppData", &session.UninstallKeepData, Platform::Tr("Keep App Data"));
+            InlineToggle("##KeepAppData", session.UninstallKeepData, Platform::Tr("Keep App Data"));
         }
 
         void PackageActions(Context &context, const Core::AdbDevice *device) {

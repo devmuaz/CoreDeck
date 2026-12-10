@@ -277,15 +277,23 @@ namespace CoreDeck::Gui {
         float fieldWidth = 0.0F
     );
 
-    bool SubtitledCheckbox(const char *id, bool *value, const char *label, const char *subtitle = nullptr, const char *tooltip = nullptr, float boxSize = 28.0F);
+    float SubtitledLabel(const char *title, const char *subtitle, float width, float subtitleAlpha = 0.65F);
 
-    struct CheckboxRowItem {
+    bool SubtitledToggle(const char *id, bool &value, const char *title, const char *subtitle, float subtitleAlpha = 0.65F);
+
+    float InlineToggleWidth(const char *title);
+
+    bool InlineToggle(const char *id, bool &value, const char *title, const char *tooltip = nullptr);
+
+    struct ToggleRowItem {
         const char *Id;
         bool *Value;
         const char *Label;
     };
 
-    void CheckboxRow(std::span<const CheckboxRowItem> items);
+    void InlineToggleRow(std::span<const ToggleRowItem> items);
+
+    bool SubtitledCheckbox(const char *id, bool *value, const char *label, const char *subtitle = nullptr, const char *tooltip = nullptr, float boxSize = 28.0F);
 
     inline void PushDetailCardChrome(StyleColor &sc, StyleVar &sv) {
         sc.Push(ImGuiCol_ChildBg, HexColor(Colors::SURFACE1));

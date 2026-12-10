@@ -2,39 +2,25 @@
 // Created by AbdulMuaz Aqeel on 28/09/2026.
 //
 
+#include <algorithm>
+#include <cstddef>
+#include <string>
+#include <vector>
+
 #include "imgui.h"
+#include "imgui_internal.h"
 
 #include "gui/settings/settings_general_section.h"
-
-#include <algorithm>
+#include "app/app_config_types.h"
 #include "gui/settings/settings_dialog.h"
 #include "gui/shell/application.h"
+#include "gui/shell/context.h"
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
 
 namespace CoreDeck::Gui {
     namespace {
-        float SettingLabel(const char *title, const char *subtitle, const float width) {
-            const auto &style = ImGui::GetStyle();
-            const float wrapX = ImGui::GetCursorPosX() + std::max(1.0F, width - style.ItemSpacing.x);
-
-            ImGui::BeginGroup();
-            ImGui::PushTextWrapPos(wrapX);
-            ImGui::PushStyleVarY(ImGuiStyleVar_ItemSpacing, 4.0F * GetDpiScale());
-            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_PRIMARY));
-            ImGui::TextUnformatted(title);
-            ImGui::PopStyleColor();
-
-            ImGui::PushStyleColor(ImGuiCol_Text, HexColor(Colors::TEXT_SUBTLE));
-            ImGui::TextUnformatted(subtitle);
-            ImGui::PopStyleColor();
-            ImGui::PopStyleVar();
-            ImGui::PopTextWrapPos();
-            ImGui::EndGroup();
-            return ImGui::GetItemRectSize().y;
-        }
-
         bool SettingCombo(
             const char *id,
             const char *title,
@@ -48,48 +34,17 @@ namespace CoreDeck::Gui {
             const float maxWidth = std::max(1.0F, availableWidth * 0.5F);
             const char *preview = labels[selectedIndex];
             const float width = ComboWidth(&preview, 1, 1.0F, maxWidth);
-            const float labelHeight = SettingLabel(title, subtitle, availableWidth - width);
+            const float labelHeight = SubtitledLabel(title, subtitle, availableWidth - width);
             const float offsetY = std::max(0.0F, (labelHeight - ImGui::GetFrameHeight()) * 0.5F);
             ImGui::SameLine();
             ImGui::SetCursorScreenPos(ImVec2(origin.x + availableWidth - width, origin.y + offsetY));
             return RoundedCombo(id, preview, labels, count, selectedIndex, width);
         }
 
-        void SettingToggle(Context &context, const char *id, bool &value, const char *title, const char *subtitle) {
-            const ImVec2 origin = ImGui::GetCursorScreenPos();
-            const float availableWidth = ImGui::GetContentRegionAvail().x;
-            const float scale = GetDpiScale();
-            const float width = 36.0F * scale;
-            const float height = 20.0F * scale;
-            const float labelHeight = SettingLabel(title, subtitle, availableWidth - width);
-            const float rowHeight = std::max(labelHeight, height);
-
-            // The label and switch share a single click target.
-            ImGui::SameLine();
-            ImGui::SetCursorScreenPos(origin);
-            if (ImGui::InvisibleButton(id, ImVec2(availableWidth, rowHeight), ImGuiButtonFlags_EnableNav)) {
-                value = !value;
-                ImGui::MarkItemEdited(ImGui::GetItemID());
+        void SettingToggle(const Context &context, const char *id, bool &value, const char *title, const char *subtitle) {
+            if (SubtitledToggle(id, value, title, subtitle)) {
                 PersistAppConfig(context);
             }
-
-            const bool hovered = ImGui::IsItemHovered();
-            if (hovered) {
-                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
-            }
-            const bool enabled = (ImGui::GetItemFlags() & ImGuiItemFlags_Disabled) == 0;
-            const bool on = value && enabled;
-            const ImU32 fill = ImGui::GetColorU32(HexColor(on ? Colors::WHITE : Colors::SURFACE3));
-            const ImU32 border = ImGui::GetColorU32(HexColor(on || hovered ? Colors::TEXT_MUTED : Colors::BORDER_STRONG));
-            const ImU32 knob = ImGui::GetColorU32(HexColor(on ? Colors::SHADOW : Colors::TEXT_SUBTLE));
-            const float radius = height * 0.5F;
-            const ImVec2 end(origin.x + availableWidth, origin.y + ((rowHeight + height) * 0.5F));
-            const ImVec2 start(end.x - width, end.y - height);
-            const ImVec2 center(value ? end.x - radius : start.x + radius, start.y + radius);
-            ImDrawList *draw = ImGui::GetWindowDrawList();
-            draw->AddRectFilled(start, end, fill, radius);
-            draw->AddRect(start, end, border, radius, 0, scale);
-            draw->AddCircleFilled(center, radius - (3.0F * scale), knob);
         }
 
         void AppearancePicker(Context &context) {

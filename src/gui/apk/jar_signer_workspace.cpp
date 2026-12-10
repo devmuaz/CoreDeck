@@ -5,9 +5,11 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cstddef>
 #include <filesystem>
 #include <future>
 #include <string>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -17,8 +19,12 @@
 #include "app/file_dialog.h"
 #include "core/apk/jar_signer.h"
 #include "core/apk/keytool.h"
+#include "gui/apk/signer_state.h"
+#include "gui/shell/context.h"
 #include "gui/theme/theme.h"
+#include "gui/widgets/tone.h"
 #include "gui/widgets/widgets.h"
+#include "platform/env.h"
 #include "platform/i18n.h"
 #include "platform/paths.h"
 #include "platform/secrets.h"
@@ -468,9 +474,9 @@ namespace CoreDeck::Gui {
         }
 
         void JarSignerOptions(JarSignerState &work) {
-            if (SubtitledCheckbox(
+            if (InlineToggle(
                     "##KeyPasswordMatches",
-                    &work.KeyPasswordMatches,
+                    work.KeyPasswordMatches,
                     Platform::Tr("Key Password Matches Keystore Password"),
                     Platform::Tr("Turn this off if the key entry has a different password.")
                 ) &&
@@ -559,6 +565,8 @@ namespace CoreDeck::Gui {
                     secretW = std::max(keyFloor, (avail - aliasW - (spacing * 2.0F)) * 0.5F);
                     aliasW = std::max(1.0F, avail - (secretW * 2.0F) - (spacing * 2.0F));
                 }
+
+                ImGui::BeginGroup();
                 ImGui::PushID(static_cast<int>(work.SecretEpoch));
                 storePassword = SecretField(
                     "##StorePassword",
@@ -591,6 +599,7 @@ namespace CoreDeck::Gui {
                     );
                     ImGui::PopID();
                 }
+                ImGui::EndGroup();
 
                 ImGui::Spacing();
                 JarSignerOptions(work);

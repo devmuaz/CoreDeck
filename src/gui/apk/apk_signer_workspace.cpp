@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <future>
 #include <string>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -19,9 +20,13 @@
 #include "app/file_dialog.h"
 #include "core/apk/apk_signer.h"
 #include "core/apk/keytool.h"
+#include "gui/apk/signer_state.h"
 #include "gui/sdk/onboarding_screen.h"
+#include "gui/shell/context.h"
 #include "gui/theme/theme.h"
+#include "gui/widgets/tone.h"
 #include "gui/widgets/widgets.h"
+#include "platform/env.h"
 #include "platform/i18n.h"
 #include "platform/paths.h"
 #include "platform/secrets.h"
@@ -608,24 +613,19 @@ namespace CoreDeck::Gui {
         }
 
         void ApkSignerOptions(ApkSignerState &work, const float spacing, const float avail) {
-            const ImGuiStyle &style = ImGui::GetStyle();
             const char *alignTitle = Platform::Tr("Align Before Signing");
-            const char *alignSubtitle = Platform::Tr("Zip-align the APK before the signature is written.");
+            const char *alignTooltip = Platform::Tr("Zip-align the APK before the signature is written.");
             const char *matchTitle = Platform::Tr("Key Password Matches Keystore Password");
-            const char *matchSubtitle = Platform::Tr("Turn this off if the key entry has a different password.");
-            const float box = 28.0F;
-            const auto blockWidth = [&](const char *title, const char *subtitle) {
-                const float text = std::max(ImGui::CalcTextSize(title).x, ImGui::CalcTextSize(subtitle).x);
-                return box + style.ItemInnerSpacing.x + text;
-            };
-            const bool checksFit = blockWidth(alignTitle, alignSubtitle) + spacing + blockWidth(matchTitle, matchSubtitle) <= avail;
-            if (SubtitledCheckbox("##AlignBeforeSigning", &work.Align, alignTitle, alignSubtitle)) {
+            const char *matchTooltip = Platform::Tr("Turn this off if the key entry has a different password.");
+            const float toggleSpacing = 2.0F * spacing;
+            const bool togglesFit = InlineToggleWidth(alignTitle) + toggleSpacing + InlineToggleWidth(matchTitle) <= avail;
+            if (InlineToggle("##AlignBeforeSigning", work.Align, alignTitle, alignTooltip)) {
                 ClearSignResult(work);
             }
-            if (checksFit) {
-                ImGui::SameLine(0.0F, spacing);
+            if (togglesFit) {
+                ImGui::SameLine(0.0F, toggleSpacing);
             }
-            if (SubtitledCheckbox("##KeyPasswordMatches", &work.KeyPasswordMatches, matchTitle, matchSubtitle) && work.KeyPasswordMatches) {
+            if (InlineToggle("##KeyPasswordMatches", work.KeyPasswordMatches, matchTitle, matchTooltip) && work.KeyPasswordMatches) {
                 Platform::WipeSecret(work.KeyPassword, sizeof work.KeyPassword);
                 work.ShowKeyPassword = false;
                 work.SecretEpoch += 1;
@@ -710,6 +710,8 @@ namespace CoreDeck::Gui {
                     secretW = std::max(keyFloor, (avail - aliasW - (spacing * 2.0F)) * 0.5F);
                     aliasW = std::max(1.0F, avail - (secretW * 2.0F) - (spacing * 2.0F));
                 }
+
+                ImGui::BeginGroup();
                 ImGui::PushID(static_cast<int>(work.SecretEpoch));
                 storePassword = SecretField(
                     "##StorePassword",
@@ -742,6 +744,7 @@ namespace CoreDeck::Gui {
                     );
                     ImGui::PopID();
                 }
+                ImGui::EndGroup();
 
                 ImGui::Spacing();
                 ApkSignerOptions(work, spacing, avail);
