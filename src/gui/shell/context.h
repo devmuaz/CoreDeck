@@ -66,7 +66,7 @@ namespace CoreDeck::Gui {
             bool AutoScroll = true;
             App::CloseBehavior CloseBehavior = App::CloseBehavior::ConfirmBeforeClosing;
             bool CrashReportingEnabled = true;
-            bool CheckForUpdatesOnLaunch = true;
+            bool AppUpdatesEnabled = true;
             bool IncludeBetaReleases = false;
             App::ThemeMode Theme = App::ThemeMode::System;
             std::string Language;
@@ -149,6 +149,9 @@ namespace CoreDeck::Gui {
                 bool Open = false;
                 std::string LatestVersion;
                 std::string LatestNotes;
+                bool CanDownloadInApp = false;
+                bool RestartRequested = false;
+                bool RestartConfirmOpen = false;
                 bool UpToDateOpen = false;
                 bool RequestManualUpdateCheck = false;
                 bool UpdateCheckInFlight = false;

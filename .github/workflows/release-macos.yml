@@ -15,12 +15,16 @@ on:
         required: false
       APPLE_TEAM_ID:
         required: false
+      COREDECK_SPARKLE_PRIVATE_KEY:
+        required: false
 
 jobs:
   build:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    permissions:
+      contents: read
 
     strategy:
       matrix:
@@ -50,12 +54,13 @@ jobs:
           use-ccache: 'true'
           ccache-key: ${{ matrix.os }}-${{ matrix.artifact_name }}
           sentry-dsn: ${{ secrets.SENTRY_DSN }}
+          sparkle-public-key: ${{ !contains(github.ref_name, '-') && vars.COREDECK_SPARKLE_PUBLIC_KEY || '' }}
 
       - name: Setup Apple Developer Signing (macOS)
         env:
           APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-        run: bash ./.github/scripts/macos-signing-setup.sh
+        run: bash ./.github/scripts/macos/setup-signing.sh
 
       - name: Package and Sign (macOS)
         env:
@@ -64,10 +69,20 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: bash ./.github/scripts/macos-packaging.sh
+        run: bash ./.github/scripts/macos/package.sh
+
+      - name: Generate signed appcast
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          ASSET_NAME: ${{ matrix.asset_name }}
+          COREDECK_SPARKLE_PUBLIC_KEY: ${{ vars.COREDECK_SPARKLE_PUBLIC_KEY }}
+          COREDECK_SPARKLE_PRIVATE_KEY: ${{ secrets.COREDECK_SPARKLE_PRIVATE_KEY }}
+        run: bash ./.github/scripts/macos/generate-appcast.sh
 
       - name: Upload artifacts (macOS)
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact_name }}
-          path: release/${{ matrix.asset_name }}
+          path: |
+            release/${{ matrix.asset_name }}
+            release/coredeck-darwin-*.xml

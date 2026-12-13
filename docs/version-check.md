@@ -5,7 +5,7 @@ The comparison lives in `CompareSemanticVersion` (`src/app/version_check.cpp`). 
 
 ## What the running app does
 
-On startup, when **Check for updates on launch** is enabled, and again from **Check for Updates...**, the app calls `QueryRemoteNewerVersion`.
+When **App Updates** is enabled, the app calls `QueryRemoteNewerVersion` at startup and from **Check for Updates...**. Turning the setting off disables both entry points and cancels any check already in progress.
 
 **Include beta releases** in **Settings → General** is off until the user turns it on. While it is off, the check requests GitHub's latest stable release:
 
@@ -21,9 +21,19 @@ That list includes pre-releases. Drafts are skipped. `SelectNewestRelease` keeps
 
 The installed version is `Platform::BuildInfo::VERSION`. CMake sets it from the release tag, strips one leading `v`, and keeps the pre-release suffix. A build tagged `v0.14.0-beta.1` embeds `0.14.0-beta.1`.
 
-The dialog opens when the chosen tag compares greater than that embedded version. A manual check that finds nothing shows "You're running the latest CoreDeck release." The startup check stays quiet in that case. **Download** opens `https://coredeck.dev` for a stable release, and the GitHub page for that tag when the release is a beta.
+The dialog opens when the chosen tag compares greater than that embedded version. A manual check that finds nothing shows "You're running the latest CoreDeck release." The startup check stays quiet in that case. **Download** starts an in-app update for eligible macOS DMG installs. Other stable releases open `https://coredeck.dev`, and betas open the GitHub page for that tag.
 
 The notes in the dialog are the release body up to the last line that is exactly `---`. The workflow puts the changelog section above that line and the download troubleshooting below it.
+
+## Stable macOS DMG updates
+
+The user starts the download from the update dialog. Sparkle verifies the signed appcast and the signed DMG for the exact GitHub release and architecture. When Sparkle has staged the update, **Restart to Update** appears in the menu bar. CoreDeck confirms the restart if it would stop running AVDs. Sparkle replaces the bundle after CoreDeck exits and relaunches it. On an ordinary quit, Sparkle can finish the staged update and leave CoreDeck closed. Turning **App Updates** off cancels a check, download, or staged update, and a normal quit waits for Sparkle to finish cancelling it. Once the user confirms the restart, CoreDeck finishes the handoff.
+
+Homebrew-managed copies in the standard Homebrew prefixes, or in the prefix specified by `HOMEBREW_PREFIX`, keep the browser download flow. The same fallback applies when the bundle is running from a read-only disk image or the release lacks a matching appcast and DMG. Existing users install the first Sparkle-enabled release manually or through their package manager.
+
+To enable in-app updates for release builds, generate a dedicated EdDSA key pair with Sparkle's `generate_keys --account coredeck` tool. Set the GitHub Actions repository variable `COREDECK_SPARKLE_PUBLIC_KEY` to the public key. Export the matching private key with `generate_keys --account coredeck -x` to a private file and put its contents in the Actions secret `COREDECK_SPARKLE_PRIVATE_KEY`. Keep a secure backup of the signing key. Both settings must use the same key pair.
+
+Stable macOS jobs generate one signed `.xml` appcast per architecture after the DMGs are signed, notarized, and stapled. The appcasts are published with the DMGs in the same GitHub release. Verify an update between two successive notarized builds on both Apple Silicon and Intel before rollout. If both signing settings are absent, builds and releases continue using browser downloads.
 
 ## Tag shape
 

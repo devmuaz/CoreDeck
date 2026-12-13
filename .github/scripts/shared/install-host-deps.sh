@@ -24,7 +24,7 @@ case "${RUNNER_OS}" in
     brew install gettext
     ;;
   Windows)
-    pwsh -NoProfile -File ./.github/scripts/windows-install-gettext.ps1
+    pwsh -NoProfile -File ./.github/scripts/windows/install-gettext.ps1
     ;;
   *)
     echo "No host dependency step for RUNNER_OS=${RUNNER_OS}" >&2

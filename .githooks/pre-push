@@ -3,7 +3,7 @@
 # pre-push hook: ensure CHANGELOG.md has a non-empty section for every
 # version tag being pushed.
 #
-# The publish workflow (.github/scripts/release-extract-changelog.sh) extracts the
+# The publish workflow (.github/scripts/shared/release-extract-changelog.sh) extracts the
 # "What's New" section by scanning CHANGELOG.md for a heading shaped
 # like:
 #
@@ -41,7 +41,7 @@ has_changelog_entry() {
   local ver="$1"
   [ -f "$changelog" ] || return 1
 
-  GITHUB_OUTPUT= "$repo_root/.github/scripts/release-extract-changelog.sh" "$ver" "$changelog" | grep -q '[^[:space:]]'
+  GITHUB_OUTPUT= "$repo_root/.github/scripts/shared/release-extract-changelog.sh" "$ver" "$changelog" | grep -q '[^[:space:]]'
 }
 
 missing=()

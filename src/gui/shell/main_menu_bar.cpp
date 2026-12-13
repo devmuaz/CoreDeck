@@ -18,6 +18,7 @@
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
+#include "platform/mac_updater.h"
 
 namespace CoreDeck::Gui {
     namespace {
@@ -48,14 +49,9 @@ namespace CoreDeck::Gui {
             }
         }
 
-        void WorkspaceClose(Context &context) {
-            if (!ToolWorkspaceOpen(context.Shell.Workspace)) {
-                return;
-            }
-
-            const std::string label = Platform::Tr("Close Workspace");
+        bool MenuBarAction(const char *label, const bool warning, float &right) {
             const float dpi = GetDpiScale();
-            const ImVec2 text = ImGui::CalcTextSize(label.c_str());
+            const ImVec2 text = ImGui::CalcTextSize(label);
             const ImVec2 windowPos = ImGui::GetWindowPos();
             const ImVec2 windowSize = ImGui::GetWindowSize();
             const float inset = 5.0F * dpi;
@@ -63,25 +59,25 @@ namespace CoreDeck::Gui {
             const float padY = std::max(0.0F, (buttonH - text.y) * 0.5F);
             const float padX = std::max(12.0F * dpi, padY + (4.0F * dpi));
             const float buttonW = text.x + (padX * 2.0F);
-            const float marginX = 8.0F * dpi;
-            ImVec2 pos(windowPos.x + windowSize.x - marginX - buttonW, windowPos.y + ((windowSize.y - buttonH) * 0.5F));
-            const float minX = ImGui::GetCursorScreenPos().x + marginX;
-            pos.x = std::max(pos.x, minX);
-
             const ImVec2 savedCursor = ImGui::GetCursorScreenPos();
-            ImGui::SetCursorScreenPos(pos);
+            const float gap = 8.0F * dpi;
+            const float minX = savedCursor.x + gap;
+            if (right < windowPos.x + windowSize.x - gap && right - buttonW < minX) {
+                return false;
+            }
+            const float x = std::max(right - buttonW, minX);
+            ImGui::SetCursorScreenPos(ImVec2(x, windowPos.y + ((windowSize.y - buttonH) * 0.5F)));
             bool clicked = false;
             {
                 StyleVar sv;
                 sv.Push(ImGuiStyleVar_FrameRounding, 999.0F);
                 sv.Push(ImGuiStyleVar_FrameBorderSize, 0.0F);
                 sv.Push(ImGuiStyleVar_FramePadding, ImVec2(padX, padY));
-                clicked = PrimaryButton(label.c_str(), true, ImVec2(buttonW, buttonH));
+                clicked = warning ? WarningButton(label, true, ImVec2(buttonW, buttonH)) : PrimaryButton(label, true, ImVec2(buttonW, buttonH));
             }
             ImGui::SetCursorScreenPos(savedCursor);
-            if (clicked) {
-                CloseToolWorkspace(context);
-            }
+            right = x - gap;
+            return clicked;
         }
     }
 
@@ -154,13 +150,21 @@ namespace CoreDeck::Gui {
                 if (RoundedMenuItem(IconWithLabel(Icons::INFO, Platform::Tr("About CoreDeck")).c_str())) {
                     OpenAboutDialog(context);
                 }
-                if (RoundedMenuItem(IconWithLabel(Icons::REFRESH, Platform::Tr("Check for Updates...")).c_str(), nullptr, false, !context.Dialogs.Update.UpdateCheckInFlight)) {
+                const bool canCheckForUpdates = context.Prefs.AppUpdatesEnabled && !context.Dialogs.Update.UpdateCheckInFlight &&
+                                                !Platform::MacUpdater::IsBusy();
+                if (RoundedMenuItem(IconWithLabel(Icons::REFRESH, Platform::Tr("Check for Updates...")).c_str(), nullptr, false, canCheckForUpdates)) {
                     context.Dialogs.Update.RequestManualUpdateCheck = true;
                 }
                 ImGui::EndMenu();
             }
 
-            WorkspaceClose(context);
+            float right = ImGui::GetWindowPos().x + ImGui::GetWindowSize().x - (8.0F * GetDpiScale());
+            if (Platform::MacUpdater::IsReadyToRestart() && MenuBarAction(Platform::Tr("Restart to Update"), true, right)) {
+                context.Dialogs.Update.RestartRequested = true;
+            }
+            if (ToolWorkspaceOpen(context.Shell.Workspace) && MenuBarAction(Platform::Tr("Close Workspace"), false, right)) {
+                CloseToolWorkspace(context);
+            }
             ImGui::EndMainMenuBar();
         }
     }

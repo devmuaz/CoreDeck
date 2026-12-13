@@ -101,7 +101,7 @@ def main() -> int:
     xgettext = find_tool("xgettext")
     msgmerge = find_tool("msgmerge")
     sources = sorted(
-        path for path in (ROOT / "src").rglob("*") if path.suffix in {".cpp", ".h"}
+        path for path in (ROOT / "src").rglob("*") if path.suffix in {".cpp", ".h", ".mm"}
     )
     source_list = POT.with_suffix(".sources")
     source_list.write_text("".join(f"{path}\n" for path in sources), encoding="utf-8")

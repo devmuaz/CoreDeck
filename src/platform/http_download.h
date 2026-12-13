@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
+#include <stop_token>
 #include <string>
 
 namespace CoreDeck::Platform {
@@ -16,7 +17,8 @@ namespace CoreDeck::Platform {
     std::optional<std::string> HttpGetString(
         const std::string &url,
         const std::string &userAgent,
-        const std::string &acceptHeader = ""
+        const std::string &acceptHeader = "",
+        const std::stop_token &stop = {}
     );
 
     bool HttpDownloadToFile(

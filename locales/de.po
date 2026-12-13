@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: CoreDeck\n"
 "Report-Msgid-Bugs-To: https://github.com/devmuaz/CoreDeck/issues/new?"
 "template=translation.md\n"
-"POT-Creation-Date: 2026-12-09 09:03+0300\n"
+"POT-Creation-Date: 2026-12-13 13:20+0300\n"
 "PO-Revision-Date: 2026-09-29 09:20+0300\n"
 "Last-Translator: CoreDeck contributors\n"
 "Language-Team: German\n"
@@ -671,8 +671,8 @@ msgstr "Kamera"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/avd/emulator_options.h:31
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_logcat_tab.cpp:42
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:122
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:52
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:78
 msgid "System"
 msgstr "System"
 
@@ -903,7 +903,7 @@ msgstr "Übersprungen"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/jdk.cpp:176
 msgid "November 2026 Java security update"
-msgstr ""
+msgstr "Java-Sicherheitsupdate vom November 2026"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/jdk.cpp:539
 msgid "OpenJDK"
@@ -923,6 +923,8 @@ msgstr "{0} {1}"
 #, c++-format
 msgid "Found {0}. It is missing the {1}. Install JDK {2} or a newer build."
 msgstr ""
+"Bei der erkannten Version {0} fehlt das {1}. Installieren Sie JDK {2} oder "
+"einen neueren Build."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/core/sdk/sdk_bootstrap.cpp:93
 msgid "Android SDK ready."
@@ -1575,7 +1577,7 @@ msgstr "Leeren"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_logcat_tab.cpp:155
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_package_list_dialog.cpp:155
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:256
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:267
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_shell_tab.cpp:74
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_shell_tab.cpp:98
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:979
@@ -1628,147 +1630,147 @@ msgid "Search packages..."
 msgstr "Pakete suchen..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_package_list_dialog.cpp:166
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:61
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:147
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:72
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:158
 #, c++-format
 msgid "Selected {0}."
 msgstr "{0} ausgewählt."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:23
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:34
 msgid "No package output yet."
 msgstr "Noch keine Paketausgabe."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:35
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:46
 msgid "Install APK"
 msgstr "APK installieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:37
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:48
 msgid "Replace Existing"
 msgstr "Vorhandenes ersetzen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:38
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:49
 msgid "Allow Downgrade"
 msgstr "Downgrade zulassen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:39
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:50
 msgid "Grant Runtime Permissions"
 msgstr "Laufzeitberechtigungen gewähren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:42
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:67
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:53
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:78
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:645
 msgid "Install"
 msgstr "Installieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:44
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:55
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:663
 msgid "Choose an APK file..."
 msgstr "APK-Datei auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:44
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:171
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:177
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:204
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:55
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:182
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:188
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:215
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:663
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:682
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:512
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:531
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:964
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:518
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:537
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:969
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:279
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:306
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:361
 msgid "Browse..."
 msgstr "Durchsuchen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:44
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:55
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:570
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:786
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:970
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:663
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:845
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:848
 msgid "APK"
 msgstr "APK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:48
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:59
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:1051
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:1113
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:665
 msgid "Open APK"
 msgstr "APK öffnen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:49
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:60
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:204
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:640
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:665
 msgid "Android packages"
 msgstr "Android-Pakete"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:89
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:100
 msgid "Push File"
 msgstr "Datei hochladen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:92
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:103
 msgid "Choose a local file..."
 msgstr "Lokale Datei auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:95
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:106
 msgid "Choose File"
 msgstr "Datei auswählen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:96
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:107
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:108
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:119
 msgid "Remote path, for example /sdcard/Download/file"
 msgstr "Entfernter Pfad, zum Beispiel /sdcard/Download/file"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:114
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:125
 msgid "Push"
 msgstr "Hochladen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:129
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:140
 msgid "Pull File"
 msgstr "Datei herunterladen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:132
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:143
 msgid "Choose a local folder..."
 msgstr "Lokalen Ordner auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:136
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:147
 msgid "Choose Destination"
 msgstr "Ziel auswählen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:152
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:163
 msgid "Remote file path"
 msgstr "Entfernter Dateipfad"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:155
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:166
 msgid "Pull"
 msgstr "Herunterladen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:170
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:181
 msgid "Uninstall Package"
 msgstr "Paket deinstallieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:172
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:181
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:255
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:183
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:192
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:266
 msgid "Uninstall"
 msgstr "Deinstallieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:175
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:186
 msgid "Package name"
 msgstr "Paketname"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:184
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:195
 msgid "Keep App Data"
 msgstr "App-Daten behalten"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:253
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:264
 msgid "Uninstall Package?"
 msgstr "Paket deinstallieren?"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:254
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_packages_files_tab.cpp:265
 msgid "The selected package will be removed from this device."
 msgstr "Das ausgewählte Paket wird von diesem Gerät entfernt."
 
@@ -1924,7 +1926,7 @@ msgid "Connections"
 msgstr "Verbindungen"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/adb/adb_workspace.cpp:96
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:131
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:127
 msgid "Android Debug Bridge (ADB)"
 msgstr "Android Debug Bridge (ADB)"
 
@@ -2024,7 +2026,7 @@ msgid "Debuggable: {0}"
 msgstr "Debuggbar: {0}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:828
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:92
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:88
 msgid "File"
 msgstr "Datei"
 
@@ -2114,7 +2116,7 @@ msgid "Install command-line tools..."
 msgstr "Befehlszeilentools installieren..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:1112
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:951
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:956
 msgid "Reading..."
 msgstr "Wird gelesen..."
 
@@ -2155,157 +2157,157 @@ msgid "The comparison could not be read."
 msgstr "Der Vergleich konnte nicht gelesen werden."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_analyzer_workspace.cpp:1191
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:128
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:124
 msgid "APK Analyzer"
 msgstr "APK-Analysator"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:190
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:195
 msgid "apksigner is not installed."
 msgstr "apksigner ist nicht installiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:192
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:176
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:736
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1316
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:197
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:182
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:745
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1321
 msgid "A JDK is required."
 msgstr "Ein JDK ist erforderlich."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:194
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:199
 msgid "zipalign was not found under build-tools."
 msgstr "zipalign wurde unter build-tools nicht gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:196
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:201
 msgid "Choose an output path for the signed APK."
 msgstr "Wählen Sie einen Ausgabepfad für das signierte APK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:198
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:203
 msgid ""
 "The output path is the same as the APK. The original APK is left unchanged."
 msgstr ""
 "Der Ausgabepfad entspricht dem APK. Das ursprüngliche APK bleibt unverändert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:415
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:383
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:759
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:420
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:389
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:764
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/details.cpp:156
 msgid "File Name"
 msgstr "Dateiname"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:416
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:384
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:760
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:421
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:390
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:765
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/details.cpp:157
 msgid "Full Path"
 msgstr "Vollständiger Pfad"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:417
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:502
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:422
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:507
 msgid "Schemes"
 msgstr "Schemata"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:418
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:541
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:423
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:546
 msgid "Certificate DN"
 msgstr "Zertifikat-DN"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:446
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:451
 msgid "v1"
 msgstr "v1"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:447
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:452
 msgid "v2"
 msgstr "v2"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:448
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:453
 msgid "v3"
 msgstr "v3"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:449
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:454
 msgid "v3.1"
 msgstr "v3.1"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:450
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:455
 msgid "v4"
 msgstr "v4"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:543
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:548
 msgid "Certificate SHA-256"
 msgstr "Zertifikat-SHA-256"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:558
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:418
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:563
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:424
 msgid "Select an Alias"
 msgstr "Alias auswählen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:560
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:420
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:565
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:426
 msgid "Reading keystore aliases..."
 msgstr "Keystore-Aliasse werden gelesen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:575
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:435
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:805
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:806
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:864
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:913
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1073
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:580
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:441
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:810
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:811
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:869
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:918
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1078
 msgid "Alias"
 msgstr "Alias"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:597
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:457
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:534
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:578
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:602
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:463
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:539
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:583
 msgid "keytool was not found in the JDK."
 msgstr "keytool wurde im JDK nicht gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:601
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:461
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:606
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:467
 msgid "The keystore aliases could not be read."
 msgstr "Die Keystore-Aliasse konnten nicht gelesen werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:605
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:465
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:610
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:471
 msgid "No private-key aliases were found in this keystore."
 msgstr ""
 "In diesem Keystore wurden keine Aliasse für private Schlüssel gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:612
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:616
 msgid "Align Before Signing"
 msgstr "Vor dem Signieren ausrichten"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:613
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:617
 msgid "Zip-align the APK before the signature is written."
 msgstr ""
 "Richtet das APK mit zip-align aus, bevor die Signatur geschrieben wird."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:614
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:474
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:618
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:480
 msgid "Key Password Matches Keystore Password"
 msgstr "Schlüsselpasswort entspricht dem Keystore-Passwort"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:615
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:475
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1121
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:619
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:481
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1127
 msgid "Turn this off if the key entry has a different password."
 msgstr ""
 "Deaktivieren Sie diese Option, wenn der Schlüsseleintrag ein anderes "
 "Passwort hat."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:635
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:484
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:490
 msgid "No output path"
 msgstr "Kein Ausgabepfad"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:635
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:484
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1221
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:490
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1226
 msgid "Save As..."
 msgstr "Speichern unter..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:635
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:863
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:872
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:866
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:875
 msgid "Signed APK"
 msgstr "Signiertes APK"
 
@@ -2314,100 +2316,100 @@ msgid "Save signed APK"
 msgstr "Signiertes APK speichern"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:654
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:503
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:509
 msgid "Sign"
 msgstr "Signieren"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:655
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:851
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:504
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:698
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:854
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:510
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:707
 msgid "Signing..."
 msgstr "Wird signiert..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:680
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:529
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:964
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:535
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:969
 msgid "Choose a keystore file..."
 msgstr "Keystore-Datei auswählen..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:684
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:533
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:818
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:964
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:539
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:823
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:969
 msgid "Keystore"
 msgstr "Keystore"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:687
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:536
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:966
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:542
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:971
 msgid "Open Keystore"
 msgstr "Keystore öffnen"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:687
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:536
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:966
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1227
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:542
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:971
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1232
 msgid "Keystores"
 msgstr "Keystores"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:719
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:568
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:978
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1142
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:721
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:576
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:983
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1147
 msgid "Keystore Password"
 msgstr "Keystore-Passwort"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:740
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:589
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1171
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:742
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:597
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1176
 msgid "Key Password"
 msgstr "Schlüsselpasswort"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:759
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:762
 msgid "Alignment failed."
 msgstr "Ausrichtung fehlgeschlagen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:761
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:765
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:608
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:612
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:764
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:768
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:617
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:621
 msgid "Signing failed."
 msgstr "Signierung fehlgeschlagen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:772
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:775
 msgid "Signing the APK."
 msgstr "Das APK wird signiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:776
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:623
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:779
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:632
 msgid "Checking the signature."
 msgstr "Die Signatur wird geprüft."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:780
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:627
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:783
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:636
 msgid "Reading the keystore aliases."
 msgstr "Die Keystore-Aliasse werden gelesen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:789
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:796
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:842
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:636
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:643
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:689
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:792
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:799
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:845
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:645
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:652
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:698
 msgid "The signature could not be checked."
 msgstr "Die Signatur konnte nicht geprüft werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:792
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:795
 msgid "APK signed."
 msgstr "APK signiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:810
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:834
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:813
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:837
 msgid "Choose an APK to see its signature."
 msgstr "Wählen Sie ein APK aus, um seine Signatur anzuzeigen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:817
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:820
 msgid ""
 "This APK is already signed. The new file carries a different signature, and "
 "the original APK is left unchanged."
@@ -2415,46 +2417,46 @@ msgstr ""
 "Dieses APK ist bereits signiert. Die neue Datei trägt eine andere Signatur, "
 "und das ursprüngliche APK bleibt unverändert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:823
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:826
 msgid "Ready to sign an APK."
 msgstr "Bereit, ein APK zu signieren."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:834
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:837
 msgid "No APK Selected"
 msgstr "Kein APK ausgewählt"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:838
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:685
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:841
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:694
 msgid "Checking the signature..."
 msgstr "Signatur wird geprüft..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:842
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:859
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:689
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:706
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:890
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:931
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:845
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:862
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:698
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:715
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:895
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:936
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:941
 msgid "Something Went Wrong!"
 msgstr "Etwas ist schiefgelaufen!"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:855
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:858
 msgid "No Signed APK"
 msgstr "Kein signiertes APK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:855
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:858
 msgid "Sign an APK to see the result here."
 msgstr "Signieren Sie ein APK, um das Ergebnis hier zu sehen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:868
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:871
 msgid "Sign the APK to see its signature here."
 msgstr "Signieren Sie das APK, um die Signatur hier anzuzeigen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:888
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:891
 msgid "Missing Build Tools (apksigner & zipalign)"
 msgstr "Fehlende Build-Tools (apksigner und zipalign)"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:890
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:893
 msgid ""
 "APK Signer uses apksigner from the Android build-tools. Install those tools "
 "to add it. AVDs already in this SDK stay where they are."
@@ -2463,25 +2465,25 @@ msgstr ""
 "Installieren Sie diese Tools, um ihn hinzuzufügen. AVDs, die bereits in "
 "diesem SDK liegen, bleiben dort."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:893
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:896
 msgid "Install build-tools..."
 msgstr "build-tools installieren..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:907
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:134
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/apk_signer_workspace.cpp:910
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:130
 msgid "APK Signer"
 msgstr "APK-Signierer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:174
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:736
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:180
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:745
 msgid "jarsigner was not found in the JDK."
 msgstr "jarsigner wurde im JDK nicht gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:178
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:184
 msgid "Choose an output path for the signed archive."
 msgstr "Wählen Sie einen Ausgabepfad für das signierte Archiv."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:180
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:186
 msgid ""
 "The output path is the same as the archive. The original archive is left "
 "unchanged."
@@ -2489,70 +2491,70 @@ msgstr ""
 "Der Ausgabepfad entspricht dem Archiv. Das ursprüngliche Archiv "
 "bleibtunverändert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:182
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:188
 msgid "The password could not be passed to jarsigner."
 msgstr "Das Passwort konnte nicht an jarsigner übergeben werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:385
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:397
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:391
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:403
 msgid "Signed By"
 msgstr "Signiert von"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:386
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:399
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:392
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:405
 msgid "Digest Algorithm"
 msgstr "Digest-Algorithmus"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:387
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:401
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:393
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:407
 msgid "Signature Algorithm"
 msgstr "Signaturalgorithmus"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:388
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:403
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:394
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:409
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:484
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:490
 msgid "Signed archive"
 msgstr "Signiertes Archiv"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:487
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:493
 msgid "Save signed archive"
 msgstr "Signiertes Archiv speichern"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:489
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:514
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:495
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:520
 msgid "Java archives"
 msgstr "Java-Archive"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:512
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:518
 msgid "Choose an archive..."
 msgstr "Archiv auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:512
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:692
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:518
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:701
 msgid "Archive"
 msgstr "Archiv"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:514
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:520
 msgid "Open Archive"
 msgstr "Archiv öffnen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:619
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:628
 msgid "Signing the archive."
 msgstr "Das Archiv wird signiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:639
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:648
 msgid "Archive signed."
 msgstr "Archiv signiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:657
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:681
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:666
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:690
 msgid "Choose an archive to see its signature."
 msgstr "Wählen Sie ein Archiv aus, um seine Signatur anzuzeigen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:664
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:673
 msgid ""
 "This archive is already signed. The new file carries a different signature, "
 "and the original archive is left unchanged."
@@ -2560,360 +2562,360 @@ msgstr ""
 "Dieses Archiv ist bereits signiert. Die neue Datei trägt eine "
 "andereSignatur, und das ursprüngliche Archiv bleibt unverändert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:670
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:679
 msgid "Ready to sign an archive."
 msgstr "Bereit, ein Archiv zu signieren."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:681
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:690
 msgid "No Archive Selected"
 msgstr "Kein Archiv ausgewählt"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:702
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:711
 msgid "No Signed Archive"
 msgstr "Kein signiertes Archiv"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:702
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:711
 msgid "Sign an archive to see the result here."
 msgstr "Signieren Sie ein Archiv, um das Ergebnis hier zu sehen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:710
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:719
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:728
 msgid "Signed Archive"
 msgstr "Signiertes Archiv"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:715
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:724
 msgid "Sign the archive to see its signature here."
 msgstr "Signieren Sie das Archiv, um die Signatur hier anzuzeigen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:737
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:746
 msgid "Java Jar Signer signs and verifies archives with the JDK's jarsigner."
 msgstr ""
 "Java-Jar-Signer signiert und verifiziert Archive mit dem jarsigner des JDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:738
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1318
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:747
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1323
 msgid "Choose a JDK..."
 msgstr "JDK auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:750
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:141
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/jar_signer_workspace.cpp:759
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:137
 msgid "Java Jar Signer"
 msgstr "Java-Jar-Signer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:536
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:541
 msgid "Choose a destination file."
 msgstr "Wählen Sie eine Zieldatei."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:538
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:543
 msgid "The keystore file could not be found."
 msgstr "Die Keystore-Datei wurde nicht gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:540
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:545
 msgid "A keystore already exists at this path."
 msgstr "An diesem Pfad ist bereits ein Keystore vorhanden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:542
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:547
 msgid "The destination folder does not exist."
 msgstr "Der Zielordner ist nicht vorhanden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:544
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:549
 msgid "Enter an alias."
 msgstr "Geben Sie einen Alias ein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:547
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:552
 msgid "The password must be at least 6 characters."
 msgstr "Das Passwort muss mindestens 6 Zeichen lang sein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:549
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:554
 msgid "PKCS12 uses the keystore password for the key."
 msgstr "PKCS12 verwendet das Keystore-Passwort für den Schlüssel."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:551
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:556
 msgid "Enter a validity of at least one day."
 msgstr "Geben Sie eine Gültigkeit von mindestens einem Tag ein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:553
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:558
 msgid "Choose a key size for this algorithm."
 msgstr "Wählen Sie eine Schlüsselgröße für diesen Algorithmus."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:555
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:560
 msgid "Enter a two-letter country code."
 msgstr "Geben Sie einen zweistelligen Ländercode ein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:557
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:562
 msgid "Enter a name for the certificate."
 msgstr "Geben Sie einen Namen für das Zertifikat ein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:559
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:564
 msgid "The password could not be passed to keytool."
 msgstr "Das Passwort konnte nicht an keytool übergeben werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:568
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:573
 msgid "The passwords do not match."
 msgstr "Die Passwörter stimmen nicht überein."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:584
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:589
 msgid "The keystore password was incorrect."
 msgstr "Das Keystore-Passwort war falsch."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:590
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:595
 msgid "The keystore could not be read."
 msgstr "Der Keystore konnte nicht gelesen werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:594
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:599
 msgid "The keystore could not be created."
 msgstr "Der Keystore konnte nicht erstellt werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:721
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:726
 msgid "Private Key"
 msgstr "Privater Schlüssel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:724
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:729
 msgid "Trusted certificate"
 msgstr "Vertrauenswürdiges Zertifikat"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:727
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:732
 msgid "Secret key"
 msgstr "Geheimer Schlüssel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:769
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:774
 #, c++-format
 msgid "Certificate {0}"
 msgstr "Zertifikat {0}"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:772
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:777
 msgid "Owner"
 msgstr "Inhaber"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:773
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:778
 msgid "Issuer"
 msgstr "Aussteller"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:774
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:779
 msgid "Serial Number"
 msgstr "Seriennummer"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:775
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:780
 msgid "Valid From"
 msgstr "Gültig ab"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:776
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:781
 msgid "Valid Until"
 msgstr "Gültig bis"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:777
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:782
 msgid "Signature"
 msgstr "Signatur"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:778
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:783
 msgid "Public Key"
 msgstr "Öffentlicher Schlüssel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:804
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:809
 msgid "Select an alias"
 msgstr "Alias auswählen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:823
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:828
 msgid "Use in APK Signer"
 msgstr "In APK-Signierer verwenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:824
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:829
 msgid "Use in Jar Signer"
 msgstr "In Jar-Signer verwenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:857
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:912
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1055
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:862
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:917
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1060
 msgid "Store Type"
 msgstr "Keystore-Typ"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:858
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:863
 msgid "Provider"
 msgstr "Anbieter"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:860
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:865
 msgid "Entries"
 msgstr "Einträge"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:860
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:865
 #, c++-format
 msgid "{0} Entry"
 msgid_plural "{0} Entries"
 msgstr[0] "{0} Eintrag"
 msgstr[1] "{0} Einträge"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:863
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:868
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:226
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/device_profile_dialog.cpp:128
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/install_image_dialog.cpp:501
 msgid "Type"
 msgstr "Typ"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:865
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:870
 msgid "Created"
 msgstr "Erstellt"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:871
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:876
 msgid "No entries were found in this keystore."
 msgstr "In diesem Keystore wurden keine Einträge gefunden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:874
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:879
 msgid "This entry has no certificate."
 msgstr "Dieser Eintrag hat kein Zertifikat."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:882
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:887
 msgid "Reading Keystore..."
 msgstr "Keystore wird gelesen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:882
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1264
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:887
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1269
 msgid "Keytool is listing the entries."
 msgstr "Keytool listet die Einträge auf."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:886
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:891
 msgid "No Keystore Inspected"
 msgstr "Kein Keystore geprüft"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:886
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1268
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:891
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1273
 msgid "Choose a keystore and read its entries."
 msgstr "Wählen Sie einen Keystore und lesen Sie seine Einträge."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:908
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:913
 msgid "New Keystore"
 msgstr "Neuer Keystore"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:914
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1076
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:919
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1081
 msgid "Key Algorithm"
 msgstr "Schlüsselalgorithmus"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:915
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:920
 msgid "Validity"
 msgstr "Gültigkeit"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:915
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:920
 #, c++-format
 msgid "{0} Days"
 msgstr "{0} Tage"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:916
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1180
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:921
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1185
 msgid "Distinguished Name"
 msgstr "Definierter Name"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:923
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:928
 msgid "Creating keystore..."
 msgstr "Keystore wird erstellt..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:923
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1281
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:928
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1286
 msgid "Keytool is generating the key pair."
 msgstr "Keytool erzeugt das Schlüsselpaar."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:937
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1293
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:942
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1298
 msgid "The keystore was created, but its entries could not be read."
 msgstr ""
 "Der Keystore wurde erstellt, aber seine Einträge konnten nicht gelesen "
 "werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:950
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1326
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:955
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1331
 msgid "Inspect"
 msgstr "Prüfen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1067
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1072
 msgid "File Extension"
 msgstr "Dateiendung"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1094
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1099
 msgid "Key Size"
 msgstr "Schlüsselgröße"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1105
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1110
 msgid "Validity (days)"
 msgstr "Gültigkeit (Tage)"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1120
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1126
 msgid "Key password matches keystore password"
 msgstr "Schlüsselpasswort entspricht dem Keystore-Passwort"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1156
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1161
 msgid "Confirm Password"
 msgstr "Passwort bestätigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1183
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1188
 msgid "Common Name"
 msgstr "Allgemeiner Name"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1185
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1190
 msgid "Organizational Unit"
 msgstr "Organisationseinheit"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1187
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1192
 msgid "Organization"
 msgstr "Organisation"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1189
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1194
 msgid "City"
 msgstr "Stadt"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1191
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1196
 msgid "State"
 msgstr "Bundesland"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1193
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1198
 msgid "Country"
 msgstr "Land"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1202
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1207
 msgid "Create keystore"
 msgstr "Keystore erstellen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1203
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1208
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:313
 msgid "Creating..."
 msgstr "Wird erstellt..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1217
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1222
 msgid "Template"
 msgstr "Vorlage"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1221
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1226
 msgid "Choose a destination file..."
 msgstr "Zieldatei auswählen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1221
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1226
 msgid "Destination"
 msgstr "Ziel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1225
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1230
 msgid "Save Keystore"
 msgstr "Keystore speichern"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1275
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1280
 msgid "Keystore read."
 msgstr "Keystore gelesen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1285
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1290
 msgid "Keystore created."
 msgstr "Keystore erstellt."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1305
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1310
 msgid "Ready to create a keystore."
 msgstr "Bereit, einen Keystore zu erstellen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1317
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1322
 msgid "Keytool creates and reads keystores with the JDK's keytool."
 msgstr "Keytool erstellt und liest Keystores mit dem keytool des JDK."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1326
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1331
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/create_avd_dialog.cpp:314
 msgid "Create"
 msgstr "Erstellen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1359
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/apk/keytool_workspace.cpp:1364
 msgid "Keytool"
 msgstr "Keytool"
 
@@ -3040,7 +3042,7 @@ msgstr "Stoppen Sie den Emulator, bevor Sie die Daten löschen"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/avd_details_panel.cpp:271
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/home/storage_dialog.cpp:102
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:145
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:141
 msgid "Storage Overview"
 msgstr "Speicherübersicht"
 
@@ -3696,7 +3698,7 @@ msgstr ""
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/health_check_banner.cpp:112
 msgid "Java needs a security update"
-msgstr ""
+msgstr "Java benötigt ein Sicherheitsupdate"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/health_check_banner.cpp:116
 msgid "Run Health Check"
@@ -3758,9 +3760,9 @@ msgid "Older than JDK {0}. {1}"
 msgstr "Älter als JDK {0}. {1}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:366
-#, fuzzy, c++-format
+#, c++-format
 msgid "Missing the {0}. {1}"
-msgstr "{0} wird verwendet."
+msgstr "Das {0} fehlt. {1}"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/sdk/onboarding_screen.cpp:378
 #, c++-format
@@ -4133,7 +4135,7 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_dialog.cpp:81
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:214
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:170
 msgid "General"
 msgstr "Allgemein"
 
@@ -4142,55 +4144,55 @@ msgstr "Allgemein"
 msgid "Java (JDK)"
 msgstr "Java (JDK)"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:52
 msgid "Dark"
 msgstr "Dunkel"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:96
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:52
 msgid "Light"
 msgstr "Hell"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:102
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:58
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:103
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:59
 msgid "Follow the system appearance, or keep CoreDeck dark or light."
 msgstr ""
 "Dem Erscheinungsbild des Systems folgen oder CoreDeck dunkel oder hell "
 "lassen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:149
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:105
 msgid "Language"
 msgstr "Sprache"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:150
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:106
 msgid "Follow the system language, or choose one for CoreDeck."
 msgstr "Der Systemsprache folgen oder eine Sprache für CoreDeck auswählen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:171
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:127
 msgid "Exit Immediately"
 msgstr "Sofort beenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:172
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:128
 msgid "Close the window to quit CoreDeck and stop its running AVDs."
 msgstr ""
 "Beim Schließen des Fensters wird CoreDeck beendet und seine laufenden AVDs "
 "werden gestoppt."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:176
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:132
 msgid "Confirm Before Closing"
 msgstr "Vor dem Schließen bestätigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:177
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:133
 msgid "Ask before quitting when CoreDeck has running AVDs."
 msgstr "Vor dem Beenden nachfragen, wenn AVDs in CoreDeck laufen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:181
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:137
 msgid "Close to Tray"
 msgstr "In den Infobereich minimieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:182
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:138
 msgid ""
 "Keep AVDs running when CoreDeck moves to the tray. If the tray is "
 "unavailable, minimize the window."
@@ -4198,45 +4200,47 @@ msgstr ""
 "AVDs laufen weiter, wenn CoreDeck in den Infobereich wechselt. Ist kein "
 "Infobereich verfügbar, wird das Fenster minimiert."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:197
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:153
 msgid "When Closing the Window"
 msgstr "Beim Schließen des Fensters"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:215
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:171
 msgid "Customize CoreDeck's appearance and behavior."
 msgstr "Erscheinungsbild und Verhalten von CoreDeck anpassen."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:231
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:187
 msgid "Enable Auto-Scrolling"
 msgstr "Automatisches Scrollen der Ausgabeprotokolle aktivieren"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:232
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:188
 msgid "Keep the log view pinned to the most recent line as new output arrives."
 msgstr ""
 "Die Protokollansicht bei neuer Ausgabe an der letzten Zeile festhalten."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:240
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:196
 msgid "Opt-In to Crash Reporting"
 msgstr "Absturzberichte senden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:241
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:197
 msgid "Share anonymous crash reports and error diagnostics (Restart Required)."
 msgstr ""
 "Anonyme Absturzberichte und Fehlerdiagnosen teilen (Neustart erforderlich)."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:249
-msgid "Check for Updates on Launch"
-msgstr "Beim Start nach Updates suchen"
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:206
+msgid "App Updates"
+msgstr "App-Updates"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:250
-msgid "Look for a new CoreDeck release when the app starts."
-msgstr "Beim Start von CoreDeck nach einer neuen Version suchen."
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:207
+msgid "Check at startup and allow in-app updates on supported installations."
+msgstr ""
+"Beim Start nach Updates suchen und Updates in der App auf unterstützten "
+"Installationen erlauben."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:258
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:216
 msgid "Include Beta Releases"
 msgstr "Beta-Versionen einbeziehen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:259
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/settings/settings_general_section.cpp:217
 msgid "Also look for newer beta releases when checking for updates."
 msgstr "Beim Suchen nach Updates auch nach neueren Beta-Versionen suchen."
 
@@ -4323,7 +4327,7 @@ msgid "Choose Installed JDK..."
 msgstr "Installiertes JDK..."
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/about_dialog.cpp:18
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:154
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:150
 msgid "About CoreDeck"
 msgstr "Über CoreDeck"
 
@@ -4365,27 +4369,27 @@ msgstr "Erstellt mit"
 msgid "C++20, Dear ImGui, GLFW, OpenGL"
 msgstr "C++20, Dear ImGui, GLFW, OpenGL"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:98
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:100
 msgid "Quit CoreDeck?"
 msgstr "CoreDeck beenden?"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:99
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:101
 msgid "Quitting CoreDeck will stop the AVDs that are still running."
 msgstr "Beim Beenden von CoreDeck werden alle noch laufenden AVDs gestoppt."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:100
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:102
 msgid "Stop AVDs and Quit"
 msgstr "Stoppen & beenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:101
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:103
 msgid "Keep Open"
 msgstr "Geöffnet lassen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:289
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:291
 msgid "Failed to initialize GLFW."
 msgstr "GLFW konnte nicht initialisiert werden."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:317
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:319
 msgid ""
 "Failed to create window.\n"
 "Your system may not support OpenGL 3.3."
@@ -4393,115 +4397,128 @@ msgstr ""
 "Das Fenster konnte nicht erstellt werden.\n"
 "Ihr System unterstützt möglicherweise kein OpenGL 3.3."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:566
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:572
 msgid "Show CoreDeck"
 msgstr "CoreDeck öffnen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:566
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:97
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/application.cpp:572
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:93
 msgid "Quit"
 msgstr "Beenden"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/devices_menu.cpp:143
-#, fuzzy
 msgid "No Available Devices"
-msgstr "Keine Protokolle vorhanden"
+msgstr "Keine Geräte verfügbar"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:56
-msgid "Close Workspace"
-msgstr "Arbeitsbereich schließen"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:93
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:89
 msgid "Settings..."
 msgstr "Einstellungen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:103
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:99
 msgid "View"
 msgstr "Ansicht"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:100
 msgid "Hide AVD List"
 msgstr "AVD-Liste ausblenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:100
 msgid "Show AVD List"
 msgstr "AVD-Liste anzeigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
 msgid "Hide Options"
 msgstr "Optionen ausblenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:104
 msgid "Show Options"
 msgstr "Optionen anzeigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
 msgid "Hide Details"
 msgstr "Details ausblenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:108
 msgid "Show Details"
 msgstr "Details anzeigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:116
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
 msgid "Hide Output Log"
 msgstr "Ausgabeprotokoll ausblenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:116
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:112
 msgid "Show Output Log"
 msgstr "Ausgabeprotokoll anzeigen"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:123
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:119
 msgid "Tools"
 msgstr "Werkzeuge"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:124
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:120
 msgid "Health Check..."
 msgstr "Statusprüfung..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:138
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:134
 msgid "Java Keytool"
 msgstr "Java-Keytool"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:153
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:149
 msgid "Help"
 msgstr "Hilfe"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:157
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:155
 msgid "Check for Updates..."
 msgstr "Nach Updates suchen..."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:73
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:162
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:111
+msgid "Restart to Update"
+msgstr "Zum Aktualisieren neu starten"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/main_menu_bar.cpp:165
+msgid "Close Workspace"
+msgstr "Arbeitsbereich schließen"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:76
 msgid "Up to date"
 msgstr "Auf dem neuesten Stand"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:75
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:78
 msgid "You're running the latest CoreDeck release."
 msgstr "Sie verwenden die neueste Version von CoreDeck."
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:77
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:80
 msgid "Current: "
 msgstr "Aktuell: "
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:83
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:86
 msgid "OK"
 msgstr "OK"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:99
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:112
+msgid "Restarting CoreDeck will stop the AVDs that are still running."
+msgstr "Beim Neustart von CoreDeck werden alle laufenden AVDs beendet."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:113
+msgid "Stop AVDs and Restart"
+msgstr "AVDs beenden und neu starten"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:114
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:161
+msgid "Later"
+msgstr "Später"
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:131
 msgid "Update Available"
 msgstr "Update verfügbar"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:102
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:134
 msgid "You're currently running on"
 msgstr "Sie verwenden derzeit"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:115
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:147
 msgid "Download"
 msgstr "Herunterladen"
-
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/shell/update_dialog.cpp:127
-msgid "Later"
-msgstr "Später"
 
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/details.cpp:99
 #, c++-format
@@ -4524,11 +4541,11 @@ msgstr "Gerät auswählen"
 msgid "No devices"
 msgstr "Keine Geräte"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:78
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:133
 msgid "Hide Password"
 msgstr "Passwort ausblenden"
 
-#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:78
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/form.cpp:133
 msgid "Show Password"
 msgstr "Passwort anzeigen"
 
@@ -4559,3 +4576,8 @@ msgstr "Ungültiger regulärer Ausdruck: {0}"
 #: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/gui/widgets/log_viewer.cpp:239
 msgid "Search logs..."
 msgstr "Protokolle durchsuchen..."
+
+#: /Users/devmuaz/Development/projects/cpp-projects/CoreDeck/src/platform/mac_updater.mm:81
+msgid "The signed update does not match the requested CoreDeck release."
+msgstr ""
+"Das signierte Update entspricht nicht der angeforderten CoreDeck-Version."

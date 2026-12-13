@@ -27,16 +27,20 @@ fi
 while IFS= read -r -d '' f; do
   [[ "$f" == "$BIN" ]] && continue
   if file -b "$f" 2>/dev/null | grep -q "Mach-O"; then
-    codesign --force --options runtime --sign "$CERTIFICATE_NAME" "$f"
+    if [[ "$f" == */Sparkle.framework/* ]]; then
+      codesign --force --options runtime --preserve-metadata=entitlements --sign "$CERTIFICATE_NAME" "$f"
+    else
+      codesign --force --options runtime --sign "$CERTIFICATE_NAME" "$f"
+    fi
   fi
 done < <(find "$APP_PATH" -type f -print0)
 
-# Sign nested .framework bundles, if any.
-if [ -d "$APP_PATH/Contents/Frameworks" ]; then
-  while IFS= read -r f; do
-    [ -z "$f" ] && continue
-    codesign --force --options runtime --sign "$CERTIFICATE_NAME" "$f"
-  done < <(find "$APP_PATH/Contents/Frameworks" -maxdepth 1 -type d -name "*.framework")
+# Sign Sparkle's nested app and services before sealing its framework.
+FRAMEWORKS="$APP_PATH/Contents/Frameworks"
+if [ -d "$FRAMEWORKS" ]; then
+  while IFS= read -r -d '' f; do
+    codesign --force --options runtime --preserve-metadata=entitlements --sign "$CERTIFICATE_NAME" "$f"
+  done < <(find "$FRAMEWORKS" -depth -type d \( -name '*.app' -o -name '*.xpc' -o -name '*.framework' \) -print0)
 fi
 
 # Sign the helper last among nested code, then seal the bundle.
@@ -48,7 +52,7 @@ fi
 codesign --force --options runtime --sign "$CERTIFICATE_NAME" "$APP_PATH"
 
 # Sanity-check the signature before packaging.
-codesign --verify --strict --verbose=2 "$APP_PATH"
+codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 
 # Build the .dmg containing the signed .app via CPack (DragNDrop).
 # hdiutil detach can fail transiently on GitHub runners when Spotlight,

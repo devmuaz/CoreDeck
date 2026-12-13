@@ -330,8 +330,12 @@ namespace CoreDeck::Platform {
     std::optional<std::string> HttpGetString(
         const std::string &url,
         const std::string &userAgent,
-        const std::string &acceptHeader
+        const std::string &acceptHeader,
+        const std::stop_token &stop
     ) {
+        if (stop.stop_requested()) {
+            return std::nullopt;
+        }
         std::string body;
         std::string error;
         const bool ok = HttpFetch(
@@ -342,10 +346,10 @@ namespace CoreDeck::Platform {
                 body.append(data, size);
                 return true;
             },
-            nullptr,
+            [&stop](uint64_t, uint64_t) { return !stop.stop_requested(); },
             error
         );
-        if (!ok) {
+        if (!ok || stop.stop_requested()) {
             return std::nullopt;
         }
         return body;

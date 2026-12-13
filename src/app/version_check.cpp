@@ -13,15 +13,15 @@
 
 namespace CoreDeck::App {
     namespace {
-        struct GitHubLatestRelease {
-            std::string tag_name; // NOLINT(readability-identifier-naming)
-            std::optional<std::string> body; // NOLINT(readability-identifier-naming)
+        struct GitHubReleaseAsset {
+            std::string name; // NOLINT(readability-identifier-naming)
         };
 
         struct GitHubRelease {
             std::string tag_name; // NOLINT(readability-identifier-naming)
             std::optional<std::string> body; // NOLINT(readability-identifier-naming)
-            bool draft = false; // NOLINT(readability-identifier-naming)
+            std::optional<bool> draft; // NOLINT(readability-identifier-naming)
+            std::optional<std::vector<GitHubReleaseAsset>> assets; // NOLINT(readability-identifier-naming)
         };
 
         void TrimInPlace(std::string &s) {
@@ -191,12 +191,25 @@ namespace CoreDeck::App {
             }
             return body.substr(0, lastSeparatorStart);
         }
+
+        RemoteRelease ReadRelease(const GitHubRelease &release) {
+            RemoteRelease remote;
+            remote.Version = release.tag_name;
+            remote.Notes = ExtractWhatsNewSection(release.body.value_or(""));
+            TrimInPlace(remote.Notes);
+            if (release.assets) {
+                for (const auto &asset: *release.assets) {
+                    remote.Assets.push_back(asset.name);
+                }
+            }
+            return remote;
+        }
     }
 
     namespace detail {
         std::optional<std::string> ParseLatestReleaseTag(const std::string &body) {
             try {
-                const auto parsed = rfl::json::read<GitHubLatestRelease>(body);
+                const auto parsed = rfl::json::read<GitHubRelease>(body);
                 if (!parsed) {
                     return std::nullopt;
                 }
@@ -212,7 +225,7 @@ namespace CoreDeck::App {
 
         std::optional<RemoteRelease> ParseLatestRelease(const std::string &body) {
             try {
-                const auto parsed = rfl::json::read<GitHubLatestRelease>(body);
+                const auto parsed = rfl::json::read<GitHubRelease>(body);
                 if (!parsed) {
                     return std::nullopt;
                 }
@@ -220,11 +233,7 @@ namespace CoreDeck::App {
                 if (value.tag_name.empty()) {
                     return std::nullopt;
                 }
-                RemoteRelease release;
-                release.Version = value.tag_name;
-                release.Notes = ExtractWhatsNewSection(value.body.value_or(""));
-                TrimInPlace(release.Notes);
-                return release;
+                return ReadRelease(value);
             } catch (...) {
                 return std::nullopt;
             }
@@ -243,18 +252,14 @@ namespace CoreDeck::App {
 
                 std::optional<RemoteRelease> newest;
                 for (const GitHubRelease &release: parsed.value()) {
-                    if (release.draft || release.tag_name.empty()) {
+                    if (release.draft.value_or(false) || release.tag_name.empty()) {
                         continue;
                     }
                     if (newest && CompareSemanticVersion(release.tag_name, newest->Version) <= 0) {
                         continue;
                     }
 
-                    RemoteRelease selected;
-                    selected.Version = release.tag_name;
-                    selected.Notes = ExtractWhatsNewSection(release.body.value_or(""));
-                    TrimInPlace(selected.Notes);
-                    newest = std::move(selected);
+                    newest = ReadRelease(release);
                 }
                 return newest;
             } catch (...) {
@@ -263,13 +268,16 @@ namespace CoreDeck::App {
         }
     }
 
-    std::optional<RemoteRelease> QueryRemoteNewerVersion(const bool includeBetaReleases) {
+    std::optional<RemoteRelease> QueryRemoteNewerVersion(const bool includeBetaReleases, const std::stop_token &stop) {
+        if (stop.stop_requested()) {
+            return std::nullopt;
+        }
         const std::string userAgent = Platform::StrConcat(USER_AGENT_PREFIX, Platform::BuildInfo::VERSION);
         constexpr const char *ACCEPT = "application/vnd.github+json";
 
         std::optional<RemoteRelease> remote;
         if (includeBetaReleases) {
-            if (auto fetched = Platform::HttpGetString(GITHUB_RELEASES_URL, userAgent, ACCEPT)) {
+            if (auto fetched = Platform::HttpGetString(GITHUB_RELEASES_URL, userAgent, ACCEPT, stop)) {
                 std::string body = std::move(fetched.value());
                 TrimInPlace(body);
                 if (!body.empty()) {
@@ -279,7 +287,7 @@ namespace CoreDeck::App {
         }
 
         if (!remote) {
-            auto fetched = Platform::HttpGetString(GITHUB_LATEST_RELEASE_URL, userAgent, ACCEPT);
+            auto fetched = Platform::HttpGetString(GITHUB_LATEST_RELEASE_URL, userAgent, ACCEPT, stop);
             if (!fetched) {
                 return std::nullopt;
             }
@@ -291,7 +299,7 @@ namespace CoreDeck::App {
             remote = detail::ParseLatestRelease(body);
         }
 
-        if (!remote) {
+        if (!remote || stop.stop_requested()) {
             return std::nullopt;
         }
         if (detail::CompareSemanticVersion(remote.value().Version, Platform::BuildInfo::VERSION) <= 0) {

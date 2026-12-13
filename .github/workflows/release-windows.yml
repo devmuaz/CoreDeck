@@ -28,11 +28,11 @@ jobs:
 
       - name: Package artifacts (Windows)
         shell: pwsh
-        run: ./.github/scripts/windows-packaging.ps1
+        run: ./.github/scripts/windows/package.ps1
 
       - name: Verify Windows zip contains libintl
         shell: pwsh
-        run: ./.github/scripts/windows-verify-zip.ps1
+        run: ./.github/scripts/windows/verify-zip.ps1
 
       - name: Upload artifacts (Windows)
         uses: actions/upload-artifact@v7

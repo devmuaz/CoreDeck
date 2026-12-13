@@ -78,6 +78,10 @@ include(cmake/Locales.cmake)
 include(cmake/Runtime.cmake)
 include(cmake/Packaging.cmake)
 
+if(APPLE)
+    include(cmake/MacUpdater.cmake)
+endif()
+
 option(COREDECK_BUILD_TESTS "Build CoreDeck unit tests" OFF)
 if(COREDECK_BUILD_TESTS)
     enable_testing()

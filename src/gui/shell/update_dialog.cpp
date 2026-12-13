@@ -4,13 +4,16 @@
 
 #include "imgui.h"
 
+#include <utility>
+
 #include "gui/shell/update_dialog.h"
 #include "app/app_constants.h"
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
 #include "platform/build_info.h"
-#include "platform/i18n.h"
 #include "platform/desktop.h"
+#include "platform/i18n.h"
+#include "platform/mac_updater.h"
 #include "platform/strings.h"
 
 namespace CoreDeck::Gui {
@@ -87,9 +90,38 @@ namespace CoreDeck::Gui {
                 ImGui::EndPopup();
             }
         }
+
+        void BuildUpdateRestartConfirmation(Context &context) {
+            auto &update = context.Dialogs.Update;
+            const bool requested = std::exchange(update.RestartRequested, false);
+            if (!Platform::MacUpdater::IsReadyToRestart()) {
+                update.RestartConfirmOpen = false;
+                return;
+            }
+            if (requested) {
+                if (!context.Host.Manager.HasRunningAvds()) {
+                    Platform::MacUpdater::Restart();
+                    return;
+                }
+                update.RestartConfirmOpen = true;
+            }
+            if (update.RestartConfirmOpen && SimpleDialog({
+                    .Id = "RestartToUpdateDialog",
+                    .IsOpen = update.RestartConfirmOpen,
+                    .Title = Platform::Tr("Restart to Update"),
+                    .Message = Platform::Tr("Restarting CoreDeck will stop the AVDs that are still running."),
+                    .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Restart"),
+                    .CancelButtonTitle = Platform::Tr("Later"),
+                    .Tone = Tone::Warning,
+                    .CloseOnConfirm = true,
+                }) == DialogResult::Confirmed) {
+                Platform::MacUpdater::Restart();
+            }
+        }
     }
 
     void BuildUpdateDialog(Context &context) {
+        BuildUpdateRestartConfirmation(context);
         BuildUpToDateModal(context);
 
         if (!context.Dialogs.Update.Open) {
@@ -112,9 +144,11 @@ namespace CoreDeck::Gui {
 
             const float half = EqualButtonWidth(2);
 
-            if (PositiveButton(Platform::Tr("Download"), true, ImVec2(half, 0))) {
+            if (PositiveButton(Platform::Tr("Download"), !Platform::MacUpdater::IsBusy(), ImVec2(half, 0))) {
                 const std::string &latest = context.Dialogs.Update.LatestVersion;
-                if (latest.find('-') != std::string::npos) {
+                if (context.Dialogs.Update.CanDownloadInApp) {
+                    Platform::MacUpdater::Download(latest, App::GITHUB_URL);
+                } else if (latest.find('-') != std::string::npos) {
                     const std::string releaseUrl = Platform::StrConcat(App::GITHUB_URL, "/releases/tag/", latest);
                     Platform::OpenUrl(releaseUrl.c_str());
                 } else {

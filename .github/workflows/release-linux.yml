@@ -42,7 +42,7 @@ jobs:
         env:
           ARTIFACT_NAME: ${{ matrix.artifact_name }}
           ASSET_NAME: ${{ matrix.asset_name }}
-        run: bash ./.github/scripts/linux-packaging.sh
+        run: bash ./.github/scripts/linux/package.sh
 
       - name: Upload artifacts (Linux)
         uses: actions/upload-artifact@v7

@@ -18,6 +18,7 @@
 #include "gui/theme/theme.h"
 #include "gui/widgets/widgets.h"
 #include "platform/i18n.h"
+#include "platform/mac_updater.h"
 
 namespace CoreDeck::Gui {
     namespace {
@@ -197,13 +198,15 @@ namespace CoreDeck::Gui {
         );
         SettingsDivider();
 
+        ImGui::BeginDisabled(Platform::MacUpdater::IsRestarting());
         SettingToggle(
             context,
             "CheckForUpdatesOnLaunch",
-            context.Prefs.CheckForUpdatesOnLaunch,
-            Platform::Tr("Check for Updates on Launch"),
-            Platform::Tr("Look for a new CoreDeck release when the app starts.")
+            context.Prefs.AppUpdatesEnabled,
+            Platform::Tr("App Updates"),
+            Platform::Tr("Check at startup and allow in-app updates on supported installations.")
         );
+        ImGui::EndDisabled();
         SettingsDivider();
 
         SettingToggle(

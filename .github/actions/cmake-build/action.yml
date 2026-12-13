@@ -34,6 +34,10 @@ inputs:
     description: Value of COREDECK_SENTRY_DSN for the CMake configure step.
     required: false
     default: ''
+  sparkle-public-key:
+    description: Public EdDSA key used by stable macOS builds to verify updates.
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -52,19 +56,20 @@ runs:
 
     - name: Install host dependencies
       shell: bash
-      run: bash ./.github/scripts/shared-install-host-deps.sh
+      run: bash ./.github/scripts/shared/install-host-deps.sh
 
     - name: Configure CMake
       shell: bash
       env:
         COREDECK_SENTRY_DSN: ${{ inputs.sentry-dsn }}
+        COREDECK_SPARKLE_PUBLIC_KEY: ${{ inputs.sparkle-public-key }}
         COREDECK_VERSION_REF: ${{ inputs.version-ref }}
         BUILD_TYPE: ${{ inputs.build-type }}
         BUILD_TESTS: ${{ inputs.build-tests }}
         OSX_ARCH: ${{ inputs.osx-architectures }}
         DETECT_OSX_ARCH: ${{ inputs.detect-osx-arch }}
         USE_CCACHE: ${{ inputs.use-ccache }}
-      run: bash ./.github/scripts/shared-configure-cmake.sh
+      run: bash ./.github/scripts/shared/configure-cmake.sh
 
     - name: Build
       if: runner.os != 'Windows'

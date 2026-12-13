@@ -6,15 +6,18 @@
 #define COREDECK_APP_VERSION_CHECK_H
 
 #include <optional>
+#include <stop_token>
 #include <string>
+#include <vector>
 
 namespace CoreDeck::App {
     struct RemoteRelease {
         std::string Version;
         std::string Notes;
+        std::vector<std::string> Assets;
     };
 
-    std::optional<RemoteRelease> QueryRemoteNewerVersion(bool includeBetaReleases);
+    std::optional<RemoteRelease> QueryRemoteNewerVersion(bool includeBetaReleases, const std::stop_token &stop = {});
 
     namespace detail { // NOLINT(readability-identifier-naming)
         int CompareSemanticVersion(const std::string &newVersion, const std::string &currentVersion);

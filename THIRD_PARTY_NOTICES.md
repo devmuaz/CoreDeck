@@ -22,6 +22,8 @@ CoreDeck is MIT licensed. The components below are distributed with it, or used 
 
 [miniz](https://github.com/richgel999/miniz) reads `.zip` archives and PNG image data. It is Copyright 2013-2014 RAD Game Tools and Valve Software, and Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC, licensed under the MIT License. See `extern/miniz/LICENSE`.
 
+[Sparkle](https://sparkle-project.org/) handles signed updates in supported macOS builds. Its MIT license and bundled third-party notices are included in `CoreDeck.app/Contents/Resources/Sparkle-LICENSE.txt`.
+
 ## GNU libintl
 
 [GNU gettext](https://www.gnu.org/software/gettext/) provides `libintl`. The runtime library is Copyright (C) the Free Software Foundation and is licensed under the GNU Lesser General Public License 2.1 or later.

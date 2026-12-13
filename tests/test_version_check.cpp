@@ -148,6 +148,22 @@ TEST_CASE("SelectNewestRelease treats a null body as empty notes", "[version_che
     REQUIRE(release->Notes.empty());
 }
 
+TEST_CASE("Release discovery keeps the selected release's asset names", "[version_check][parse]") {
+    const std::string body = R"({"tag_name":"v1.2.3","assets":[
+        {"name":"coredeck-darwin-arm64.xml","size":1024},
+        {"name":"coredeck-darwin-arm64.dmg","size":2048}
+    ]})";
+    const std::vector<std::string> assets{"coredeck-darwin-arm64.xml", "coredeck-darwin-arm64.dmg"};
+
+    const auto latest = ParseLatestRelease(body);
+    REQUIRE(latest.has_value());
+    REQUIRE(latest->Assets == assets);
+
+    const auto newest = SelectNewestRelease("[" + body + R"(,{"tag_name":"v1.2.2"}])");
+    REQUIRE(newest.has_value());
+    REQUIRE(newest->Assets == assets);
+}
+
 TEST_CASE("SelectNewestRelease rejects payloads that are not a release list", "[version_check][parse]") {
     REQUIRE_FALSE(SelectNewestRelease("not json").has_value());
     REQUIRE_FALSE(SelectNewestRelease("{").has_value());

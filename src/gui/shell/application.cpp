@@ -47,6 +47,7 @@ extern "C" id glfwGetCocoaWindow(GLFWwindow *window);
 #include "platform/build_info.h"
 #include "platform/i18n.h"
 #include "platform/log.h"
+#include "platform/mac_updater.h"
 #include "platform/paths.h"
 #include "platform/png.h"
 #include "app/app_paths.h"
@@ -192,10 +193,6 @@ namespace CoreDeck::Gui {
             }
         }
 
-#ifdef NDEBUG
-        m_PollUpdateCheckIfNeeded();
-#endif
-
         if (m_Context.Workspaces.Home.Catalog.SelectedAvd != m_Context.Workspaces.Home.Catalog.PreviousSelectedAvd) {
             if (m_Context.Workspaces.Home.Catalog.SelectedAvd >= 0 && m_Context.Workspaces.Home.Catalog.SelectedAvd < m_Context.Workspaces.Home.Catalog.Avds.size()) {
                 const auto &avd = m_Context.Workspaces.Home.Catalog.Avds.at(m_Context.Workspaces.Home.Catalog.SelectedAvd);
@@ -268,6 +265,10 @@ namespace CoreDeck::Gui {
         }
         BuildAboutDialog(m_Context, static_cast<ImTextureID>(m_AppIconTexture));
         BuildSettingsDialog(m_Context);
+        Platform::MacUpdater::SetEnabled(m_Context.Prefs.AppUpdatesEnabled);
+#ifdef NDEBUG
+        m_PollUpdateCheckIfNeeded();
+#endif
         BuildUpdateDialog(m_Context);
         BuildCreateAvdDialog(m_Context);
         if (!m_Context.Dialogs.CreateAvd.Open) {
@@ -558,6 +559,10 @@ namespace CoreDeck::Gui {
         }
 
         glfwSetWindowShouldClose(m_Window, GLFW_FALSE);
+        if (Platform::MacUpdater::IsRestarting()) {
+            m_Quitting = true;
+            return;
+        }
         if (m_Context.Dialogs.Quit.Open) {
             return;
         }
@@ -579,7 +584,7 @@ namespace CoreDeck::Gui {
     }
 
     void Application::m_RunLoop() {
-        while (!m_Quitting) {
+        while (!m_Quitting || Platform::MacUpdater::IsCancelling()) {
             const bool focused = !m_WindowInTray && glfwGetWindowAttrib(m_Window, GLFW_FOCUSED) != 0;
             const bool hovered = glfwGetWindowAttrib(m_Window, GLFW_HOVERED) != 0;
             const bool animate = ConsumeSpinnerFrameRequest();
@@ -620,42 +625,46 @@ namespace CoreDeck::Gui {
     }
 
     void Application::m_PollUpdateCheckIfNeeded() {
+        auto &update = m_Context.Dialogs.Update;
+        const bool enabled = m_Context.Prefs.AppUpdatesEnabled;
+        if (!enabled) {
+            m_UpdateCheckStop.request_stop();
+            update.RequestManualUpdateCheck = false;
+            update.Open = false;
+            update.UpToDateOpen = false;
+        }
+
         if (m_UpdateCheckFuture.valid()) {
             if (m_UpdateCheckFuture.wait_for(std::chrono::seconds(0)) != std::future_status::ready) {
                 return;
             }
 
             std::optional<App::RemoteRelease> newer = m_UpdateCheckFuture.get();
-            m_Context.Dialogs.Update.UpdateCheckInFlight = false;
+            update.UpdateCheckInFlight = false;
 
-            if (newer) {
-                m_Context.Dialogs.Update.LatestVersion = std::move(newer->Version);
-                m_Context.Dialogs.Update.LatestNotes = std::move(newer->Notes);
-                OpenUpdateDialog(m_Context);
-            } else if (m_UpdateCheckWasManual) {
-                OpenUpToDateDialog(m_Context);
+            if (enabled && !m_UpdateCheckStop.stop_requested()) {
+                if (newer) {
+                    update.CanDownloadInApp = Platform::MacUpdater::CanDownload(newer->Version, newer->Assets);
+                    update.LatestVersion = std::move(newer->Version);
+                    update.LatestNotes = std::move(newer->Notes);
+                    OpenUpdateDialog(m_Context);
+                } else if (m_UpdateCheckWasManual) {
+                    OpenUpToDateDialog(m_Context);
+                }
             }
             m_UpdateCheckWasManual = false;
             return;
         }
 
-        bool start = false;
-        if (!m_AutoUpdateCheckStarted) {
-            m_AutoUpdateCheckStarted = true;
-            m_UpdateCheckWasManual = false;
-            start = m_Context.Prefs.CheckForUpdatesOnLaunch;
-        } else if (m_Context.Dialogs.Update.RequestManualUpdateCheck) {
-            m_Context.Dialogs.Update.RequestManualUpdateCheck = false;
-            m_UpdateCheckWasManual = true;
-            start = true;
-        }
-
-        if (start) {
-            m_Context.Dialogs.Update.UpdateCheckInFlight = true;
+        const bool checkOnLaunch = !std::exchange(m_AutoUpdateCheckStarted, true);
+        m_UpdateCheckWasManual = std::exchange(update.RequestManualUpdateCheck, false);
+        if (enabled && (checkOnLaunch || m_UpdateCheckWasManual)) {
+            update.UpdateCheckInFlight = true;
+            m_UpdateCheckStop = std::stop_source{};
             const bool includeBetaReleases = m_Context.Prefs.IncludeBetaReleases;
-            m_UpdateCheckFuture = std::async(std::launch::async, [includeBetaReleases]() -> std::optional<App::RemoteRelease> {
+            m_UpdateCheckFuture = std::async(std::launch::async, [includeBetaReleases, stop = m_UpdateCheckStop.get_token()]() -> std::optional<App::RemoteRelease> {
                 try {
-                    return App::QueryRemoteNewerVersion(includeBetaReleases);
+                    return App::QueryRemoteNewerVersion(includeBetaReleases, stop);
                 } catch (...) {
                     return std::nullopt;
                 }
@@ -669,7 +678,7 @@ namespace CoreDeck::Gui {
         config.Preferences->AutoScroll = context.Prefs.AutoScroll;
         config.Preferences->CloseBehavior = static_cast<int>(context.Prefs.CloseBehavior);
         config.Preferences->CrashReportingEnabled = context.Prefs.CrashReportingEnabled;
-        config.Preferences->CheckForUpdatesOnLaunch = context.Prefs.CheckForUpdatesOnLaunch;
+        config.Preferences->CheckForUpdatesOnLaunch = context.Prefs.AppUpdatesEnabled;
         config.Preferences->IncludeBetaReleases = context.Prefs.IncludeBetaReleases;
         config.Preferences->Theme = static_cast<int>(context.Prefs.Theme);
         config.Preferences->Language = context.Prefs.Language;
@@ -696,7 +705,7 @@ namespace CoreDeck::Gui {
         }
 
         context.Prefs.CrashReportingEnabled = config.Preferences->CrashReportingEnabled.value();
-        context.Prefs.CheckForUpdatesOnLaunch = config.Preferences->CheckForUpdatesOnLaunch.value();
+        context.Prefs.AppUpdatesEnabled = config.Preferences->CheckForUpdatesOnLaunch.value();
         context.Prefs.IncludeBetaReleases = config.Preferences->IncludeBetaReleases.value();
         context.Shell.AvdListPanel = config.Ui->Panels->ShowAvdList.value();
         context.Shell.OptionsPanel = config.Ui->Panels->ShowOptions.value();

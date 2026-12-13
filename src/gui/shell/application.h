@@ -12,6 +12,7 @@
 
 #include <future>
 #include <optional>
+#include <stop_token>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -80,6 +81,7 @@ namespace CoreDeck::Gui {
 
         std::string m_AppliedWindowPage;
         std::future<std::optional<App::RemoteRelease>> m_UpdateCheckFuture;
+        std::stop_source m_UpdateCheckStop;
         bool m_AutoUpdateCheckStarted = false;
         bool m_UpdateCheckWasManual = false;
     };

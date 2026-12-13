@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         env:
           BUILD_TYPE: ${{ matrix.build_type }}
-        run: ./.github/scripts/windows-verify-installation.ps1
+        run: ./.github/scripts/windows/verify-installation.ps1
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7

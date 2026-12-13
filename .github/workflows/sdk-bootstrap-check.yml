@@ -32,14 +32,14 @@ jobs:
 
       - name: Install host dependencies
         shell: bash
-        run: bash ./.github/scripts/shared-install-host-deps.sh
+        run: bash ./.github/scripts/shared/install-host-deps.sh
 
       - name: Configure CMake
         shell: bash
         env:
           BUILD_TYPE: Release
           BUILD_TESTS: 'true'
-        run: bash ./.github/scripts/shared-configure-cmake.sh
+        run: bash ./.github/scripts/shared/configure-cmake.sh
 
       - name: Build tests
         run: cmake --build build --config Release --target coredeck_tests --parallel

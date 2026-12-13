@@ -28,10 +28,10 @@ jobs:
 
       - name: Prepare release notes
         id: release
-        run: bash ./.github/scripts/release-prepare-notes.sh
+        run: bash ./.github/scripts/shared/release-prepare-notes.sh
 
       - name: Generate SHA256 checksums
-        run: bash ./.github/scripts/release-checksum-artifacts.sh
+        run: bash ./.github/scripts/shared/release-checksum-artifacts.sh
 
       - name: Create Release
         uses: softprops/action-gh-release@v3
@@ -44,6 +44,7 @@ jobs:
             artifacts/**/coredeck-*.zip
             artifacts/**/coredeck-*.tar.gz
             artifacts/**/coredeck-*.dmg
+            artifacts/**/coredeck-darwin-*.xml
             artifacts/**/*.sha256
           draft: false
           prerelease: ${{ contains(github.ref, '-') }}
@@ -52,7 +53,7 @@ jobs:
 
       - name: Read release checksums
         id: checksums
-        run: bash ./.github/scripts/release-read-checksums.sh
+        run: bash ./.github/scripts/shared/release-read-checksums.sh
 
       - name: Trigger Homebrew Tap Update
         if: ${{ !contains(github.ref, '-') }}
