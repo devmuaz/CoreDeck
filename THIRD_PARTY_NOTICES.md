@@ -6,6 +6,10 @@ CoreDeck is MIT licensed. The components below are distributed with it, or used 
 
 [Dear ImGui](https://github.com/ocornut/imgui) is Copyright (c) 2014-2026 Omar Cornut and contributors, licensed under the MIT License. See `extern/imgui/LICENSE.txt`.
 
+## imgui_rich_md
+
+[imgui_rich_md](https://github.com/pthom/imgui_rich_md) renders release notes. It includes [imgui_md](https://github.com/mekhontsev/imgui_md) and uses [MD4C](https://github.com/mity/md4c) for Markdown parsing. All three are MIT licensed. See `assets/Markdown-LICENSE.txt` in the distributed application. The renderer also includes [stb_image](https://github.com/nothings/stb) under its public domain option.
+
 ## GLFW
 
 [GLFW](https://github.com/glfw/glfw) is Copyright (c) 2002-2006 Marcus Geelnard and Copyright (c) 2006-2019 Camilla Löwy, licensed under the zlib License. See `extern/glfw/LICENSE.md`.
@@ -32,7 +36,7 @@ macOS and Windows builds copy this shared library next to CoreDeck when it is no
 
 ## JetBrains Mono
 
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is Copyright (c) JetBrains and contributors and is licensed under the SIL Open Font License 1.1. The Regular and Bold files ship in `assets/fonts`.
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is Copyright (c) JetBrains and contributors and is licensed under the SIL Open Font License 1.1. See `assets/fonts/JetBrainsMono-OFL.txt`.
 
 ## Noto Sans CJK
 

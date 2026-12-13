@@ -50,6 +50,7 @@ add_library(coredeck_gui STATIC
 
 target_precompile_headers(coredeck_gui PRIVATE ${CMAKE_SOURCE_DIR}/src/pch.h)
 target_link_libraries(coredeck_gui PUBLIC coredeck_app coredeck_core imgui)
+target_link_libraries(coredeck_gui PRIVATE RichMd::RichMd)
 
 if(WIN32)
     target_link_libraries(coredeck_gui PRIVATE dwmapi)

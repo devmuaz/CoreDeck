@@ -3,7 +3,14 @@
 //
 
 #include "imgui.h"
+#include "imgui_rich_md/rich_md.h"
+#include "imgui_rich_md/rich_md_host.h"
 
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <string_view>
 #include <utility>
 
 #include "gui/shell/update_dialog.h"
@@ -18,50 +25,47 @@
 
 namespace CoreDeck::Gui {
     namespace {
-        void RenderReleaseNotes(const std::string &notes) {
+        using MarkdownFontAsset = std::pair<std::string_view, const char *>;
+        constexpr MarkdownFontAsset MARKDOWN_FONTS[] = {
+            {"fonts/Roboto/Roboto-Regular.ttf", "JetBrainsMono-Regular.ttf"},
+            {"fonts/Roboto/Roboto-Bold.ttf", "JetBrainsMono-Bold.ttf"},
+            {"fonts/Roboto/Roboto-RegularItalic.ttf", "JetBrainsMono-Italic.ttf"},
+            {"fonts/Roboto/Roboto-BoldItalic.ttf", "JetBrainsMono-BoldItalic.ttf"},
+            {"fonts/Inconsolata-Medium.ttf", "JetBrainsMono-Regular.ttf"},
+        };
+        constexpr const char *CJK_FONT = "NotoSansCJKsc-Regular.otf";
+
+        void RenderReleaseNotes(const std::string &notes, const float lineSpacing) {
             if (notes.empty()) {
                 return;
             }
 
             const float lineHeight = ImGui::GetTextLineHeightWithSpacing();
             ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, ImGui::GetStyle().FrameRounding);
-            ImGui::BeginChild("##ReleaseNotes", ImVec2(0, lineHeight * 12.0F), 1, ImGuiWindowFlags_HorizontalScrollbar);
-
-            size_t start = 0;
-            while (start <= notes.size()) {
-                const size_t end = notes.find('\n', start);
-                std::string line = notes.substr(start, end == std::string::npos ? std::string::npos : end - start);
-                if (!line.empty() && line.back() == '\r') {
-                    line.pop_back();
-                }
-
-                std::string trimmed = line;
-                size_t leading = 0;
-                while (leading < trimmed.size() && (trimmed.at(leading) == ' ' || trimmed.at(leading) == '\t')) {
-                    ++leading;
-                }
-                trimmed.erase(0, leading);
-
-                if (trimmed.empty()) {
-                    ImGui::Spacing();
-                } else if (trimmed.starts_with("### ")) {
-                    ImGui::TextColored(HexColor(Colors::POSITIVE), "%s", trimmed.substr(4).c_str());
-                } else if (trimmed.starts_with("## ")) {
-                    ImGui::TextColored(HexColor(Colors::POSITIVE), "%s", trimmed.substr(3).c_str());
-                } else if (trimmed.starts_with("# ")) {
-                    ImGui::TextColored(HexColor(Colors::POSITIVE), "%s", trimmed.substr(2).c_str());
-                } else if (trimmed.starts_with("- ") || trimmed.starts_with("* ")) {
-                    ImGui::Bullet();
-                    ImGui::SameLine();
-                    ImGui::TextWrapped(" %s", trimmed.substr(2).c_str());
+            if (ImGui::BeginChild(
+                    "##ReleaseNotes",
+                    ImVec2(0, lineHeight * 12.0F),
+                    ImGuiChildFlags_Borders,
+                    ImGuiWindowFlags_HorizontalScrollbar
+                )) {
+                if (RichMd::GetCurrentContext()) {
+                    auto &style = RichMd::GetStyle();
+                    style.linkColor = ImGui::GetStyleColorVec4(ImGuiCol_TextLink);
+                    style.linkUnderline = style.linkColor;
+                    style.linkUnderlineHovered = HexColor(Colors::ACCENT_INFO_SOFT);
+                    style.codeColor = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+                    style.admonitionColors[0] = HexColor(Colors::ACCENT_INFO);
+                    style.admonitionColors[1] = HexColor(Colors::POSITIVE);
+                    style.admonitionColors[2] = HexColor(Colors::ACCENT_INFO_SOFT);
+                    style.admonitionColors[3] = HexColor(Colors::WARNING);
+                    style.admonitionColors[4] = HexColor(Colors::NEGATIVE);
+                    ImGui::PushStyleVarY(ImGuiStyleVar_ItemSpacing, ImGui::GetStyle().ItemSpacing.y * lineSpacing);
+                    ImGui::PushStyleVarX(ImGuiStyleVar_FramePadding, ImGui::GetStyle().FramePadding.x * 0.25F);
+                    RichMd::RenderRaw(notes);
+                    ImGui::PopStyleVar(2);
                 } else {
-                    ImGui::TextWrapped("%s", trimmed.c_str());
+                    ImGui::TextWrapped("%s", notes.c_str());
                 }
-
-                if (end == std::string::npos) {
-                    break;
-                }
-                start = end + 1;
             }
 
             ImGui::EndChild();
@@ -106,18 +110,70 @@ namespace CoreDeck::Gui {
                 update.RestartConfirmOpen = true;
             }
             if (update.RestartConfirmOpen && SimpleDialog({
-                    .Id = "RestartToUpdateDialog",
-                    .IsOpen = update.RestartConfirmOpen,
-                    .Title = Platform::Tr("Restart to Update"),
-                    .Message = Platform::Tr("Restarting CoreDeck will stop the AVDs that are still running."),
-                    .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Restart"),
-                    .CancelButtonTitle = Platform::Tr("Later"),
-                    .Tone = Tone::Warning,
-                    .CloseOnConfirm = true,
-                }) == DialogResult::Confirmed) {
+                                                 .Id = "RestartToUpdateDialog",
+                                                 .IsOpen = update.RestartConfirmOpen,
+                                                 .Title = Platform::Tr("Restart to Update"),
+                                                 .Message = Platform::Tr("Restarting CoreDeck will stop the AVDs that are still running."),
+                                                 .ConfirmButtonTitle = Platform::Tr("Stop AVDs and Restart"),
+                                                 .CancelButtonTitle = Platform::Tr("Later"),
+                                                 .Tone = Tone::Warning,
+                                                 .CloseOnConfirm = true,
+                                             }) == DialogResult::Confirmed) {
                 Platform::MacUpdater::Restart();
             }
         }
+    }
+
+    void InitReleaseNotesMarkdown(const std::string &assetsDirectory, const float fontSize) {
+        const auto fonts = std::filesystem::path(std::u8string(assetsDirectory.begin(), assetsDirectory.end())) / "fonts";
+        if (!std::ranges::all_of(MARKDOWN_FONTS, [&fonts](const auto &font) {
+                std::error_code error;
+                return std::filesystem::is_regular_file(fonts / font.second, error);
+            })) {
+            return;
+        }
+
+        RichMd::HostServices host;
+        host.ReadAsset = [fonts](const std::string &asset) -> RichMd::AssetBytes {
+            const auto *font = std::ranges::find(MARKDOWN_FONTS, std::string_view(asset), &MarkdownFontAsset::first);
+            const char *name = font != std::end(MARKDOWN_FONTS) ? font->second : nullptr;
+            if (asset == CJK_FONT) {
+                name = CJK_FONT;
+            }
+            if (!name) {
+                return std::nullopt;
+            }
+            std::ifstream file(fonts / name, std::ios::binary | std::ios::ate);
+            const std::streamsize size = file.tellg();
+            if (size <= 0) {
+                return std::nullopt;
+            }
+            std::vector<uint8_t> bytes(static_cast<size_t>(size));
+            file.seekg(0);
+            if (!file.read(reinterpret_cast<char *>(bytes.data()), size)) {
+                return std::nullopt;
+            }
+            return bytes;
+        };
+        RichMd::SetHostServices(host);
+
+        RichMd::MarkdownOptions options;
+        options.fontOptions.regularSize = fontSize;
+        std::error_code error;
+        if (std::filesystem::is_regular_file(fonts / CJK_FONT, error)) {
+            options.fontOptions.mergeFonts.emplace_back(CJK_FONT);
+        }
+        options.callbacks.OnOpenLink = [](const std::string &url) {
+            if (url.starts_with("https://") || url.starts_with("http://")) {
+                Platform::OpenUrl(url.c_str());
+            }
+        };
+        options.callbacks.OnImage = {};
+        RichMd::CreateContext(options);
+    }
+
+    void ShutdownReleaseNotesMarkdown() {
+        RichMd::DestroyContext();
     }
 
     void BuildUpdateDialog(Context &context) {
@@ -136,7 +192,7 @@ namespace CoreDeck::Gui {
             ImGui::TextColored(HexColor(Colors::WARNING), "v%s", Platform::BuildInfo::VERSION);
             ImGui::Spacing();
 
-            RenderReleaseNotes(context.Dialogs.Update.LatestNotes);
+            RenderReleaseNotes(context.Dialogs.Update.LatestNotes, 0.4F);
 
             ImGui::Spacing();
             ImGui::Separator();

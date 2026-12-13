@@ -36,6 +36,13 @@ else()
     )
 endif()
 
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${COREDECK_MARKDOWN_LICENSE}"
+    "${_coredeck_runtime_assets}/Markdown-LICENSE.txt"
+    VERBATIM
+)
+
 if(APPLE AND NOT Intl_IS_BUILT_IN)
     set_property(TARGET ${PROJECT_NAME}
         APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks"

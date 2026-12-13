@@ -44,6 +44,47 @@ add_library(imgui STATIC
 target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
 target_link_libraries(imgui PUBLIC glfw OpenGL::GL)
 
+include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
+set(_rich_md_version 1.1.0)
+set(_md4c_revision f9e5eb232b95b737373ae706648cb75bd259ed1a)
+FetchContent_Declare(imgui_richmd_md4c
+    URL "https://codeload.github.com/mity/md4c/tar.gz/${_md4c_revision}"
+    URL_HASH SHA256=61a3fe09f1c325d738777fb08cf959162bacda5888de0f7578e82a39df473780
+    SOURCE_SUBDIR no_cmake
+)
+FetchContent_Declare(imgui_rich_md
+    URL "https://codeload.github.com/pthom/imgui_rich_md/tar.gz/refs/tags/v${_rich_md_version}"
+    URL_HASH SHA256=1cec819d0944deec19268dd40c54db712d87a132170fff7eaa8dc2c0ca268412
+)
+set(IMGUI_RICHMD_WITH_MERMAID OFF)
+set(IMGUI_RICHMD_WITH_DOWNLOAD_IMAGES OFF)
+set(IMGUI_RICHMD_EMBED_ASSETS OFF)
+FetchContent_MakeAvailable(imgui_richmd_md4c imgui_rich_md)
+
+set(
+    COREDECK_MARKDOWN_LICENSE
+    "${CMAKE_BINARY_DIR}/generated/Markdown-LICENSE.txt"
+)
+set(_markdown_license_text "")
+foreach(_license IN ITEMS
+    "${imgui_rich_md_SOURCE_DIR}/LICENSE"
+    "${imgui_rich_md_SOURCE_DIR}/imgui_rich_md/LICENSE.imgui_md"
+    "${imgui_richmd_md4c_SOURCE_DIR}/LICENSE.md"
+)
+    file(READ "${_license}" _license_text)
+    string(APPEND _markdown_license_text "${_license_text}\n")
+endforeach()
+file(
+    CONFIGURE
+    OUTPUT "${COREDECK_MARKDOWN_LICENSE}"
+    CONTENT "${_markdown_license_text}"
+    @ONLY
+)
+
 set(REFLECTCPP_BUILD_SHARED OFF CACHE BOOL "" FORCE)
 set(REFLECTCPP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 coredeck_add_extern(

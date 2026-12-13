@@ -396,6 +396,7 @@ namespace CoreDeck::Gui {
 
         const float dpi = (m_FontPixelScale > 0.0F) ? m_FontPixelScale : 1.0F;
         constexpr float BASE_TEXT_SIZE = 16.0F;
+        constexpr float BASE_MD_TEXT_SIZE = 14.0F;
         constexpr float BASE_ICON_SIZE = 12.0F;
         constexpr float BASE_GLYPH_MIN_ADVANCE = 16.0F;
         static constexpr ImWchar ICON_RANGES[] = {0xf000, 0xf8ff, 0};
@@ -419,6 +420,8 @@ namespace CoreDeck::Gui {
 
             io.Fonts->AddFontFromFileTTF(iconFontPath.c_str(), BASE_ICON_SIZE * dpi, &iconConfig, ICON_RANGES);
         }
+
+        InitReleaseNotesMarkdown(assetsDir, BASE_MD_TEXT_SIZE * dpi);
     }
 
     void Application::m_ApplyDpiScale() {
@@ -461,6 +464,7 @@ namespace CoreDeck::Gui {
             ImGui::GetStyle().FontScaleDpi = 1.0F;
 
             ImGuiIO &io = ImGui::GetIO();
+            ShutdownReleaseNotesMarkdown();
             io.Fonts->Clear();
             self->m_LoadFonts();
             io.Fonts->Build();
@@ -601,6 +605,7 @@ namespace CoreDeck::Gui {
 
     void Application::m_Shutdown() {
         m_Tray.reset();
+        ShutdownReleaseNotesMarkdown();
         if (m_ImGuiBackendsInitialized) {
             ImGui_ImplOpenGL3_Shutdown();
             ImGui_ImplGlfw_Shutdown();

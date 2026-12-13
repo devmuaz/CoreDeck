@@ -123,6 +123,7 @@ if(NOT APPLE)
     )
     install(
         FILES ${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md
+        "${COREDECK_MARKDOWN_LICENSE}"
         DESTINATION assets
     )
     install(
