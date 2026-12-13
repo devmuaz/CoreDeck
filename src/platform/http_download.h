@@ -5,10 +5,10 @@
 #ifndef COREDECK_PLATFORM_HTTP_DOWNLOAD_H
 #define COREDECK_PLATFORM_HTTP_DOWNLOAD_H
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <optional>
-#include <stop_token>
 #include <string>
 
 namespace CoreDeck::Platform {
@@ -18,7 +18,7 @@ namespace CoreDeck::Platform {
         const std::string &url,
         const std::string &userAgent,
         const std::string &acceptHeader = "",
-        const std::stop_token &stop = {}
+        const std::atomic_bool &cancelRequested = {false}
     );
 
     bool HttpDownloadToFile(

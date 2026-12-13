@@ -268,8 +268,11 @@ namespace CoreDeck::App {
         }
     }
 
-    std::optional<RemoteRelease> QueryRemoteNewerVersion(const bool includeBetaReleases, const std::stop_token &stop) {
-        if (stop.stop_requested()) {
+    std::optional<RemoteRelease> QueryRemoteNewerVersion(
+        const bool includeBetaReleases,
+        const std::atomic_bool &cancelRequested
+    ) {
+        if (cancelRequested.load()) {
             return std::nullopt;
         }
         const std::string userAgent = Platform::StrConcat(USER_AGENT_PREFIX, Platform::BuildInfo::VERSION);
@@ -277,7 +280,7 @@ namespace CoreDeck::App {
 
         std::optional<RemoteRelease> remote;
         if (includeBetaReleases) {
-            if (auto fetched = Platform::HttpGetString(GITHUB_RELEASES_URL, userAgent, ACCEPT, stop)) {
+            if (auto fetched = Platform::HttpGetString(GITHUB_RELEASES_URL, userAgent, ACCEPT, cancelRequested)) {
                 std::string body = std::move(fetched.value());
                 TrimInPlace(body);
                 if (!body.empty()) {
@@ -287,7 +290,7 @@ namespace CoreDeck::App {
         }
 
         if (!remote) {
-            auto fetched = Platform::HttpGetString(GITHUB_LATEST_RELEASE_URL, userAgent, ACCEPT, stop);
+            auto fetched = Platform::HttpGetString(GITHUB_LATEST_RELEASE_URL, userAgent, ACCEPT, cancelRequested);
             if (!fetched) {
                 return std::nullopt;
             }
@@ -299,7 +302,7 @@ namespace CoreDeck::App {
             remote = detail::ParseLatestRelease(body);
         }
 
-        if (!remote || stop.stop_requested()) {
+        if (!remote || cancelRequested.load()) {
             return std::nullopt;
         }
         if (detail::CompareSemanticVersion(remote.value().Version, Platform::BuildInfo::VERSION) <= 0) {

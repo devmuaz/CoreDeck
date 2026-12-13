@@ -34,7 +34,7 @@
 #include <GLFW/glfw3.h>
 #if defined(_WIN32) || (defined(__APPLE__) && defined(__clang__))
 #include <GLFW/glfw3native.h>
-#elif defined(__APPLE__)
+#elif __APPLE__
 // glfw3native.h pulls in Apple headers that use blocks, which GCC cannot parse.
 #include <objc/objc.h>
 extern "C" id glfwGetCocoaWindow(GLFWwindow *window);
@@ -628,7 +628,7 @@ namespace CoreDeck::Gui {
         auto &update = m_Context.Dialogs.Update;
         const bool enabled = m_Context.Prefs.AppUpdatesEnabled;
         if (!enabled) {
-            m_UpdateCheckStop.request_stop();
+            m_UpdateCheckCancelRequested.store(true);
             update.RequestManualUpdateCheck = false;
             update.Open = false;
             update.UpToDateOpen = false;
@@ -642,7 +642,7 @@ namespace CoreDeck::Gui {
             std::optional<App::RemoteRelease> newer = m_UpdateCheckFuture.get();
             update.UpdateCheckInFlight = false;
 
-            if (enabled && !m_UpdateCheckStop.stop_requested()) {
+            if (enabled && !m_UpdateCheckCancelRequested.load()) {
                 if (newer) {
                     update.CanDownloadInApp = Platform::MacUpdater::CanDownload(newer->Version, newer->Assets);
                     update.LatestVersion = std::move(newer->Version);
@@ -660,15 +660,18 @@ namespace CoreDeck::Gui {
         m_UpdateCheckWasManual = std::exchange(update.RequestManualUpdateCheck, false);
         if (enabled && (checkOnLaunch || m_UpdateCheckWasManual)) {
             update.UpdateCheckInFlight = true;
-            m_UpdateCheckStop = std::stop_source{};
+            m_UpdateCheckCancelRequested.store(false);
             const bool includeBetaReleases = m_Context.Prefs.IncludeBetaReleases;
-            m_UpdateCheckFuture = std::async(std::launch::async, [includeBetaReleases, stop = m_UpdateCheckStop.get_token()]() -> std::optional<App::RemoteRelease> {
-                try {
-                    return App::QueryRemoteNewerVersion(includeBetaReleases, stop);
-                } catch (...) {
-                    return std::nullopt;
+            m_UpdateCheckFuture = std::async(
+                std::launch::async,
+                [includeBetaReleases, &cancelRequested = m_UpdateCheckCancelRequested]() -> std::optional<App::RemoteRelease> {
+                    try {
+                        return App::QueryRemoteNewerVersion(includeBetaReleases, cancelRequested);
+                    } catch (...) {
+                        return std::nullopt;
+                    }
                 }
-            });
+            );
         }
     }
 

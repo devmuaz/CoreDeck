@@ -10,9 +10,9 @@
 #include "gui/shell/context.h"
 #include "platform/system_tray.h"
 
+#include <atomic>
 #include <future>
 #include <optional>
-#include <stop_token>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -20,6 +20,7 @@
 struct GLFWwindow;
 
 namespace CoreDeck::Gui {
+
     class Application {
     public:
         Application(const Application &) = delete;
@@ -72,16 +73,11 @@ namespace CoreDeck::Gui {
         bool m_GlfwInitialized = false;
         bool m_ImGuiContextCreated = false;
         bool m_ImGuiBackendsInitialized = false;
-
-        // Scale applied to ImGui style/sizes (1.0 on macOS, native on Win/Linux).
         float m_DpiScale = 1.0F;
-
-        // Multiplier used when rasterizing fonts (matches the framebuffer pixel density).
         float m_FontPixelScale = 1.0F;
-
         std::string m_AppliedWindowPage;
+        std::atomic_bool m_UpdateCheckCancelRequested{false};
         std::future<std::optional<App::RemoteRelease>> m_UpdateCheckFuture;
-        std::stop_source m_UpdateCheckStop;
         bool m_AutoUpdateCheckStarted = false;
         bool m_UpdateCheckWasManual = false;
     };

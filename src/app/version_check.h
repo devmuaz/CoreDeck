@@ -5,8 +5,8 @@
 #ifndef COREDECK_APP_VERSION_CHECK_H
 #define COREDECK_APP_VERSION_CHECK_H
 
+#include <atomic>
 #include <optional>
-#include <stop_token>
 #include <string>
 #include <vector>
 
@@ -17,7 +17,10 @@ namespace CoreDeck::App {
         std::vector<std::string> Assets;
     };
 
-    std::optional<RemoteRelease> QueryRemoteNewerVersion(bool includeBetaReleases, const std::stop_token &stop = {});
+    std::optional<RemoteRelease> QueryRemoteNewerVersion(
+        bool includeBetaReleases,
+        const std::atomic_bool &cancelRequested = {false}
+    );
 
     namespace detail { // NOLINT(readability-identifier-naming)
         int CompareSemanticVersion(const std::string &newVersion, const std::string &currentVersion);

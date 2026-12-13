@@ -331,9 +331,9 @@ namespace CoreDeck::Platform {
         const std::string &url,
         const std::string &userAgent,
         const std::string &acceptHeader,
-        const std::stop_token &stop
+        const std::atomic_bool &cancelRequested
     ) {
-        if (stop.stop_requested()) {
+        if (cancelRequested.load()) {
             return std::nullopt;
         }
         std::string body;
@@ -346,10 +346,10 @@ namespace CoreDeck::Platform {
                 body.append(data, size);
                 return true;
             },
-            [&stop](uint64_t, uint64_t) { return !stop.stop_requested(); },
+            [&cancelRequested](uint64_t, uint64_t) { return !cancelRequested.load(); },
             error
         );
-        if (!ok || stop.stop_requested()) {
+        if (!ok || cancelRequested.load()) {
             return std::nullopt;
         }
         return body;
