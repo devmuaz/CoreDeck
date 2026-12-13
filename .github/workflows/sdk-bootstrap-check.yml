@@ -3,7 +3,7 @@ name: SDK Bootstrap Check
 on:
   schedule:
     # 06:00 UTC on the 1st of each month.
-    - cron: '0 6 1 * *'
+    - cron: "0 6 1 * *"
   workflow_dispatch:
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-latest, macos-latest, ubuntu-latest, ubuntu-24.04-arm ]
+        os: [windows-latest, macos-latest, ubuntu-latest, ubuntu-24.04-arm]
 
     steps:
       - name: Checkout code
@@ -28,7 +28,7 @@ jobs:
         if: matrix.os != 'windows-latest'
         uses: jwlawson/actions-setup-cmake@v2
         with:
-          cmake-version: '3.23.0'
+          cmake-version: "3.23.0"
 
       - name: Install host dependencies
         shell: bash
@@ -38,7 +38,7 @@ jobs:
         shell: bash
         env:
           BUILD_TYPE: Release
-          BUILD_TESTS: 'true'
+          BUILD_TESTS: "true"
         run: bash ./.github/scripts/shared/configure-cmake.sh
 
       - name: Build tests
@@ -46,5 +46,5 @@ jobs:
 
       - name: Download and verify the pinned archive
         env:
-          COREDECK_TEST_NETWORK: '1'
+          COREDECK_TEST_NETWORK: "1"
         run: ctest --test-dir build --build-config Release -L network --output-on-failure

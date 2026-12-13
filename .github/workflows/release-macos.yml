@@ -51,7 +51,7 @@ jobs:
           build-type: Release
           version-ref: ${{ github.ref_name }}
           osx-architectures: ${{ matrix.cmake_osx_architectures }}
-          use-ccache: 'true'
+          use-ccache: "true"
           ccache-key: ${{ matrix.os }}-${{ matrix.artifact_name }}
           sentry-dsn: ${{ secrets.SENTRY_DSN }}
           sparkle-public-key: ${{ !contains(github.ref_name, '-') && vars.COREDECK_SPARKLE_PUBLIC_KEY || '' }}

@@ -1,4 +1,4 @@
-## [Unreleased]
+## [v0.18.0](https://github.com/devmuaz/CoreDeck/releases/tag/v0.18.0) — 2026-12-13
 
 - Introduce Sparkle for in-app updates on macOS. Choose **Restart to Update** in the menu bar when an update is ready. To opt out, turn off **App Updates** in General settings
 

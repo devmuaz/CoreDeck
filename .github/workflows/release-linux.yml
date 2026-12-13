@@ -34,7 +34,7 @@ jobs:
         with:
           build-type: Release
           version-ref: ${{ github.ref_name }}
-          use-ccache: 'true'
+          use-ccache: "true"
           ccache-key: ${{ matrix.os }}-${{ matrix.artifact_name }}
           sentry-dsn: ${{ secrets.SENTRY_DSN }}
 

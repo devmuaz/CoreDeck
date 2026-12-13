@@ -28,7 +28,7 @@ jobs:
         uses: ./.github/actions/cmake-build
         with:
           build-type: ${{ matrix.build_type }}
-          build-tests: 'true'
+          build-tests: "true"
           sentry-dsn: ${{ secrets.SENTRY_DSN }}
 
       - name: Run tests
