@@ -1,5 +1,7 @@
 ## Unreleased
 
+- List installed system images first, scroll to newly installed images, and keep the list visible after a removal
+- Show the correct progress and result when uninstalling a system image (thanks [@flysoftsystems](https://github.com/flysoftsystems), [#86](https://github.com/devmuaz/CoreDeck/issues/86))
 - Show formatted release notes in the update window with clickable links, highlighted notices, and clearer lists
 
 ## [v0.18.0](https://github.com/devmuaz/CoreDeck/releases/tag/v0.18.0) — 2026-12-13

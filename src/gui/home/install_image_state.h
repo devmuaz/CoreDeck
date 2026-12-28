@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <future>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -36,9 +37,11 @@ namespace CoreDeck::Gui {
 
         AsyncLoad Prefetch;
 
-        std::atomic<bool> Installing{false};
         std::shared_ptr<Core::InstallProgressData> Progress;
         std::future<bool> InstallFuture;
+        std::future<bool> RemovalFuture;
+        std::optional<bool> RemovalSucceeded;
+
         bool AwaitingLicenseConsent = false;
         std::atomic<bool> LicenseBusy{false};
         std::future<Core::SdkLicenseQuery> LicenseCheckFuture;

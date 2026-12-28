@@ -82,20 +82,20 @@ namespace CoreDeck::Gui {
             return MatchesImageCategory(img, category) && MatchesImageFilter(img, filter);
         }
 
+        void ClearImageFeedback(ImageInstallationState &work) {
+            work.Progress.reset();
+            work.RemovalSucceeded.reset();
+            work.LicenseError.clear();
+        }
+
         void StartInstall(Context &context, const std::string &pkgPath) {
             auto &work = context.Dialogs.InstallImage.State;
             work.Progress = std::make_shared<Core::InstallProgressData>();
-            work.Installing = true;
             const auto progress = work.Progress;
             const Core::SdkInfo sdk = context.Host.Sdk;
-            work.InstallFuture = std::async(
-                std::launch::async,
-                [&context, sdk, pkgPath, progress] {
-                    const bool ok = Core::InstallSystemImage(sdk, pkgPath, progress);
-                    context.Dialogs.InstallImage.State.Installing = false;
-                    return ok;
-                }
-            );
+            work.InstallFuture = std::async(std::launch::async, [sdk, pkgPath, progress] {
+                return Core::InstallSystemImage(sdk, pkgPath, progress);
+            });
         }
 
         bool SelectInstalledSystemImage(Context &context, const std::string &packagePath) {
@@ -131,7 +131,12 @@ namespace CoreDeck::Gui {
                 );
             }
 
-            context.Dialogs.InstallImage.State.RemoteImages = Core::ListRemoteSystemImages(context.Host.Sdk, images);
+            // Installed images sort first, so the selected row can move after an install or removal.
+            auto &work = context.Dialogs.InstallImage.State;
+            const std::string package = work.RemoteImages.at(static_cast<std::size_t>(work.SelectedImage)).PackagePath;
+            Core::UpdateSystemImageCatalog(work.RemoteImages, images);
+            const auto selected = std::ranges::find(work.RemoteImages, package, &Core::RemoteSystemImage::PackagePath);
+            work.SelectedImage = selected == work.RemoteImages.end() ? -1 : static_cast<int>(selected - work.RemoteImages.begin());
         }
 
         struct VisibleImageChoice {
@@ -173,6 +178,8 @@ namespace CoreDeck::Gui {
             InstallSucceeded,
             InstallFailed,
             Removing,
+            UninstallSucceeded,
+            UninstallFailed,
             CheckingLicenses,
             Loading,
             NoRemoteImages,
@@ -189,44 +196,29 @@ namespace CoreDeck::Gui {
 
         InstallImageStatusView ResolveInstallImageStatus(const Context &context) {
             const auto &work = context.Dialogs.InstallImage.State;
-            const bool isLoading = !work.Prefetch.Ready.load();
-            const bool isInstalling = work.Installing.load();
-            const bool removalBusy = context.Dialogs.CreateAvd.State.SystemImageRemoval.Busy.load();
-            const bool licenseBusy = work.LicenseBusy.load();
-            const VisibleImageChoice selection = CurrentVisibleImage(context);
-
+            if (work.RemovalFuture.valid()) {
+                return {.Status = InstallImageStatus::Removing};
+            }
+            if (work.LicenseBusy) {
+                return {.Status = InstallImageStatus::CheckingLicenses};
+            }
             if (!work.LicenseError.empty()) {
                 return {.Status = InstallImageStatus::LicenseError, .Detail = work.LicenseError};
             }
-
+            if (work.RemovalSucceeded.has_value()) {
+                return {.Status = *work.RemovalSucceeded ? InstallImageStatus::UninstallSucceeded : InstallImageStatus::UninstallFailed};
+            }
             if (work.Progress) {
-                bool finished = false;
-                bool succeeded = false;
-                std::string statusText;
-                {
-                    const std::scoped_lock lock(work.Progress->Mutex);
-                    finished = work.Progress->Finished;
-                    succeeded = work.Progress->Succeeded;
-                    statusText = work.Progress->StatusText;
+                const std::scoped_lock lock(work.Progress->Mutex);
+                if (!work.Progress->Finished) {
+                    return {.Status = InstallImageStatus::Installing, .Detail = work.Progress->StatusText};
                 }
-                if (isInstalling) {
-                    return {.Status = InstallImageStatus::Installing, .Detail = std::move(statusText)};
-                }
-                if (finished && !statusText.empty()) {
-                    return {
-                        .Status = succeeded ? InstallImageStatus::InstallSucceeded : InstallImageStatus::InstallFailed,
-                        .Detail = std::move(statusText),
-                    };
-                }
+                return {
+                    .Status = work.Progress->Succeeded ? InstallImageStatus::InstallSucceeded : InstallImageStatus::InstallFailed,
+                    .Detail = work.Progress->StatusText,
+                };
             }
-
-            if (removalBusy) {
-                return {.Status = InstallImageStatus::Removing};
-            }
-            if (licenseBusy) {
-                return {.Status = InstallImageStatus::CheckingLicenses};
-            }
-            if (isLoading) {
+            if (!work.Prefetch.Ready) {
                 return {.Status = InstallImageStatus::Loading};
             }
             if (work.RemoteImages.empty()) {
@@ -235,6 +227,7 @@ namespace CoreDeck::Gui {
             if (CountVisibleImages(context) == 0) {
                 return {.Status = InstallImageStatus::NoMatches};
             }
+            const VisibleImageChoice selection = CurrentVisibleImage(context);
             if (selection.Visible && selection.Installed) {
                 return {.Status = InstallImageStatus::Installed};
             }
@@ -264,6 +257,12 @@ namespace CoreDeck::Gui {
                     return;
                 case InstallImageStatus::Removing:
                     StatusBar(Tone::Info, Platform::Tr("Removing the system image."));
+                    return;
+                case InstallImageStatus::UninstallSucceeded:
+                    StatusBar(Tone::Positive, Platform::Tr("Uninstall completed."));
+                    return;
+                case InstallImageStatus::UninstallFailed:
+                    StatusBar(Tone::Negative, Platform::Tr("Uninstall failed."));
                     return;
                 case InstallImageStatus::CheckingLicenses:
                     StatusBar(Tone::Info, Platform::Tr("Checking licenses..."));
@@ -335,16 +334,19 @@ namespace CoreDeck::Gui {
     }
 
     void OpenInstallImageDialog(Context &context) {
-        context.Dialogs.InstallImage.State.SelectedImage = -1;
-        context.Dialogs.InstallImage.State.SelectedCategory = ImageCategory::PhoneTablet;
-        context.Dialogs.InstallImage.State.SearchFilter[0] = '\0';
-        context.Dialogs.InstallImage.State.Progress.reset();
-        context.Dialogs.InstallImage.State.Prefetch.Ready = false;
-        context.Dialogs.InstallImage.State.Prefetch.Loading = true;
+        auto &work = context.Dialogs.InstallImage.State;
+        work.SelectedImage = -1;
+        work.SelectedCategory = ImageCategory::PhoneTablet;
+        work.SearchFilter[0] = '\0';
+        work.AwaitingLicenseConsent = false;
+        work.PendingPackagePath.clear();
+        ClearImageFeedback(work);
+        work.Prefetch.Ready = false;
+        work.Prefetch.Loading = true;
         context.Dialogs.InstallImage.Open = true;
 
         const Core::SdkInfo sdk = context.Host.Sdk;
-        context.Dialogs.InstallImage.State.Prefetch.Future = std::async(std::launch::async, [&context, sdk] {
+        work.Prefetch.Future = std::async(std::launch::async, [&context, sdk] {
             const auto localImages = Core::ListSystemImages(sdk);
             auto remoteImages = Core::ListRemoteSystemImages(sdk, localImages);
             context.Dialogs.CreateAvd.State.SystemImages = localImages;
@@ -357,16 +359,12 @@ namespace CoreDeck::Gui {
     // NOLINTNEXTLINE(readability-function-size)
     void BuildInstallImageDialog(Context &context) {
         if (context.Dialogs.InstallImage.Open) {
+            auto &work = context.Dialogs.InstallImage.State;
             const std::string title = Platform::TrWindow("Install System Image", "InstallImageDialog");
-            const bool installing = context.Dialogs.InstallImage.State.Installing.load();
-            const bool removalBusy = context.Dialogs.CreateAvd.State.SystemImageRemoval.Busy.load();
-            bool *pOpen = (installing || removalBusy) ? nullptr : &context.Dialogs.InstallImage.Open;
+            const bool busy = work.InstallFuture.valid() || work.RemovalFuture.valid() || work.LicenseBusy;
+            bool *pOpen = busy ? nullptr : &context.Dialogs.InstallImage.Open;
 
             if (BeginCenteredModal(title.c_str(), pOpen, EmV(100.0F, 28.0F), WINDOW_AUTO_RESIZE_FLAGS)) {
-                auto &work = context.Dialogs.InstallImage.State;
-                auto &removal = context.Dialogs.CreateAvd.State.SystemImageRemoval;
-                const bool isInstalling = installing;
-
                 if (work.LicenseCheckFuture.valid() &&
                     work.LicenseCheckFuture.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
                     const Core::SdkLicenseQuery query = work.LicenseCheckFuture.get();
@@ -448,25 +446,30 @@ namespace CoreDeck::Gui {
 
                 const bool isLoading = !work.Prefetch.Ready.load();
 
-                if (!isInstalling && work.InstallFuture.valid() && work.InstallFuture.wait_for(std::chrono::seconds(0)) == std::future_status::ready && work.InstallFuture.get())
-
-                {
+                const bool installSucceeded = work.InstallFuture.valid() &&
+                                              work.InstallFuture.wait_for(std::chrono::seconds(0)) == std::future_status::ready &&
+                                              work.InstallFuture.get();
+                if (installSucceeded) {
                     RefreshSystemImageLists(context);
                 }
 
-                if ((removalBusy && removal.Future.valid()) && (removal.Future.wait_for(std::chrono::seconds(0)) == std::future_status::ready)) {
-                    const bool removed = removal.Future.get();
-                    removal.Busy = false;
-                    if (removed) {
+                if (work.RemovalFuture.valid() && work.RemovalFuture.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+                    work.RemovalSucceeded = work.RemovalFuture.get();
+                    if (*work.RemovalSucceeded) {
                         RefreshSystemImageLists(context);
                     }
                 }
 
-                if (isInstalling || removalBusy) {
-                    ImGui::BeginDisabled();
-                }
+                const bool isInstalling = work.InstallFuture.valid();
+                const bool removalBusy = work.RemovalFuture.valid();
+                const bool licenseBusy = work.LicenseBusy.load();
+                const bool operationBusy = isInstalling || removalBusy || licenseBusy;
+                ImGui::BeginDisabled(operationBusy);
 
                 SearchField("##RemoteImageSearch", Platform::Tr("Search for a system image by name"), work.SearchFilter, sizeof(work.SearchFilter));
+                if (ImGui::IsItemEdited()) {
+                    ClearImageFeedback(work);
+                }
 
                 ImGui::Spacing();
                 ImGui::TextDisabled("%s", Platform::Tr("Categories"));
@@ -486,6 +489,7 @@ namespace CoreDeck::Gui {
                 if (CategoryChipRow(categoryLabels, IM_ARRAYSIZE(categoryLabels), selectedCategory)) {
                     work.SelectedCategory = static_cast<ImageCategory>(selectedCategory);
                     work.SelectedImage = -1;
+                    ClearImageFeedback(work);
                 }
 
                 ImGui::Spacing();
@@ -505,7 +509,7 @@ namespace CoreDeck::Gui {
                         ImGui::TableSetupColumn(Platform::Tr("Status"), ImGuiTableColumnFlags_WidthStretch, 1.2F);
                         ImGui::TableHeadersRow();
 
-                        if (!work.RemoteImages.empty()) {
+                        if (!isLoading) {
                             for (int i = 0; std::cmp_less(i, work.RemoteImages.size()); i++) {
                                 const auto &img = work.RemoteImages.at(static_cast<std::size_t>(i));
                                 if (!MatchesImageFilters(img, work.SearchFilter, work.SelectedCategory)) {
@@ -524,11 +528,15 @@ namespace CoreDeck::Gui {
                                     "##RemoteImage",
                                     std::to_string(i)
                                 );
-                                if (ImGui::Selectable(label.c_str(), isSelected, ImGuiSelectableFlags_SpanAllColumns, ImVec2(0.0F, 0.0F))) {
+                                if (ImGui::Selectable(label.c_str(), isSelected, ImGuiSelectableFlags_SpanAllColumns, ImVec2(0.0F, 0.0F)) && !isSelected) {
                                     work.SelectedImage = i;
+                                    ClearImageFeedback(work);
                                 }
                                 if (isSelected) {
                                     ImGui::SetItemDefaultFocus();
+                                    if (installSucceeded) {
+                                        ImGui::SetScrollHereY();
+                                    }
                                 }
 
                                 ImGui::TableNextColumn();
@@ -555,9 +563,7 @@ namespace CoreDeck::Gui {
                     EndPickerTable(tableOpen);
                 }
 
-                if (isInstalling || removalBusy) {
-                    ImGui::EndDisabled();
-                }
+                ImGui::EndDisabled();
 
                 if (isInstalling && work.Progress) {
                     ImGui::Spacing();
@@ -584,14 +590,12 @@ namespace CoreDeck::Gui {
                 const VisibleImageChoice selection = CurrentVisibleImage(context);
                 const bool hasVisibleSelection = selection.Visible;
                 const bool selectedInstalled = selection.Installed;
-                const bool canUseSelected = !isLoading && !isInstalling && !removalBusy && selectedInstalled;
+                const bool canUseSelected = !isLoading && !operationBusy && selectedInstalled;
                 const bool canRemove = canUseSelected;
-                const bool canInstall = !isLoading && !isInstalling && !removalBusy && hasVisibleSelection && !selectedInstalled;
+                const bool canInstall = !isLoading && !operationBusy && hasVisibleSelection && !selectedInstalled;
 
                 const float halfWidth = EqualButtonWidth(2);
                 const float thirdWidth = EqualButtonWidth(3);
-
-                const bool licenseBusy = work.LicenseBusy.load();
 
                 if (selectedInstalled || removalBusy) {
                     if (removalBusy) {
@@ -611,9 +615,9 @@ namespace CoreDeck::Gui {
                         NegativeButton(Platform::Tr("Removing..."), true, ImVec2(thirdWidth, 0), true);
                     } else if (NegativeButton(Platform::Tr("Remove Image"), canRemove, ImVec2(thirdWidth, 0))) {
                         const std::string pkg = work.RemoteImages.at(static_cast<std::size_t>(work.SelectedImage)).PackagePath;
-                        removal.Busy = true;
+                        ClearImageFeedback(work);
                         const Core::SdkInfo sdk = context.Host.Sdk;
-                        removal.Future = std::async(std::launch::async, [sdk, pkg] {
+                        work.RemovalFuture = std::async(std::launch::async, [sdk, pkg] {
                             try {
                                 return Core::UninstallSystemImage(sdk, pkg);
                             } catch (...) {
@@ -623,7 +627,7 @@ namespace CoreDeck::Gui {
                     }
 
                     ImGui::SameLine();
-                    if (PrimaryButton(Platform::Tr("Close"), !isInstalling && !removalBusy, ImVec2(thirdWidth, 0))) {
+                    if (PrimaryButton(Platform::Tr("Close"), !operationBusy, ImVec2(thirdWidth, 0))) {
                         work.Progress.reset();
                         context.Dialogs.InstallImage.Open = false;
                     }
@@ -645,7 +649,7 @@ namespace CoreDeck::Gui {
                     if (PositiveButton(Platform::Tr("Install"), canInstall, ImVec2(halfWidth, 0))) {
                         const auto &img = work.RemoteImages.at(static_cast<std::size_t>(work.SelectedImage));
                         work.PendingPackagePath = img.PackagePath;
-                        work.LicenseError.clear();
+                        ClearImageFeedback(work);
                         work.LicenseBusy = true;
                         const Core::SdkInfo sdk = context.Host.Sdk;
                         work.LicenseCheckFuture = std::async(std::launch::async, [sdk] {
@@ -654,7 +658,7 @@ namespace CoreDeck::Gui {
                     }
 
                     ImGui::SameLine();
-                    if (PrimaryButton(Platform::Tr("Close"), !isInstalling && !removalBusy, ImVec2(halfWidth, 0))) {
+                    if (PrimaryButton(Platform::Tr("Close"), !operationBusy, ImVec2(halfWidth, 0))) {
                         work.Progress.reset();
                         context.Dialogs.InstallImage.Open = false;
                     }

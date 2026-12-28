@@ -54,6 +54,12 @@ namespace CoreDeck::Core {
         const std::vector<SystemImage> &installedImages
     );
 
+    // Keep known downloads and include installed packages missing from the SDK Manager listing.
+    void UpdateSystemImageCatalog(
+        std::vector<RemoteSystemImage> &catalog,
+        const std::vector<SystemImage> &installedImages
+    );
+
     // sdkmanager draws progress in a fixed 80-column line and deletes the rest,
     // so a long archive name arrives clipped ("Downloading arm64-v8a-playstore-ps").
     // A clipped download or unzip label is replaced with the package being installed.

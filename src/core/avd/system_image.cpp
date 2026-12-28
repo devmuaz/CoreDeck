@@ -172,18 +172,8 @@ namespace CoreDeck::Core {
         const std::vector<SystemImage> &installedImages
     ) {
         std::vector<RemoteSystemImage> results;
-        const auto output = RunSdkManager(sdk, {"--list"});
-        if (!output) {
-            return results;
-        }
-
-        std::unordered_set<std::string> installedSet;
-        for (const auto &img: installedImages) {
-            installedSet.insert(CanonicalSystemImagePackagePath(img.PackagePath));
-        }
-
         std::unordered_set<std::string> seenPackages;
-        std::istringstream stream(*output);
+        std::istringstream stream(RunSdkManager(sdk, {"--list"}).value_or(""));
         std::string line;
         while (std::getline(stream, line)) {
             auto parsed = ParseRemoteSystemImageLine(line);
@@ -194,23 +184,42 @@ namespace CoreDeck::Core {
                 continue;
             }
 
-            parsed->IsInstalled = installedSet.contains(parsed->PackagePath);
             results.push_back(std::move(*parsed));
         }
 
-        std::ranges::sort(results, [](const RemoteSystemImage &a, const RemoteSystemImage &b) {
+        UpdateSystemImageCatalog(results, installedImages);
+        return results;
+    }
+
+    void UpdateSystemImageCatalog(
+        std::vector<RemoteSystemImage> &catalog,
+        const std::vector<SystemImage> &installedImages
+    ) {
+        std::unordered_set<std::string> remaining;
+        for (const auto &image: installedImages) {
+            remaining.insert(CanonicalSystemImagePackagePath(image.PackagePath));
+        }
+        for (auto &image: catalog) {
+            image.IsInstalled = remaining.erase(image.PackagePath) != 0;
+        }
+        for (const auto &package: remaining) {
+            if (auto image = ParseRemoteSystemImageLine(package)) {
+                image->IsInstalled = true;
+                catalog.push_back(std::move(*image));
+            }
+        }
+
+        std::ranges::sort(catalog, [](const RemoteSystemImage &a, const RemoteSystemImage &b) {
+            if (a.IsInstalled != b.IsInstalled) {
+                return a.IsInstalled;
+            }
             const int apiA = static_cast<int>(std::strtol(a.ApiLevel.c_str(), nullptr, 10));
             const int apiB = static_cast<int>(std::strtol(b.ApiLevel.c_str(), nullptr, 10));
             if (apiA != apiB) {
                 return apiA > apiB;
             }
-            if (a.IsInstalled != b.IsInstalled) {
-                return a.IsInstalled;
-            }
             return a.DisplayName < b.DisplayName;
         });
-
-        return results;
     }
 
     std::string DescribeInstallProgress(const std::string &packagePath, const std::string &sdkStatus) {

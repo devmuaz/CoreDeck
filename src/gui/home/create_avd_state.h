@@ -47,7 +47,6 @@ namespace CoreDeck::Gui {
         int LastDeviceForSkinAuto = -1;
 
         AsyncLoad Prefetch;
-        AsyncWork<bool> SystemImageRemoval;
     };
 }
 
